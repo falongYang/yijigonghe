@@ -86,7 +86,7 @@
         <div class="cc-id">
           <label for="cc-name">指挥官代号 · 本机档案</label>
           <input id="cc-name" type="text" maxlength="12" autocomplete="off" autocapitalize="off"
-                 spellcheck="false" placeholder="输入代号" aria-describedby="cc-hint">
+                 spellcheck="false" placeholder="输入代号" aria-describedby="cc-storage cc-hint">
         </div>
         <button id="cc-toggle" class="cc-fold" type="button" aria-label="档案详情" aria-controls="cc-body" aria-expanded="false" title="展开 / 收起战绩">⌄</button>
       </div>
@@ -102,7 +102,8 @@
         </div>
         <input id="cc-file" type="file" accept="application/json,.json" class="hidden" aria-label="选择档案备份文件">
       </div>
-      <p id="cc-hint" class="cc-hint" role="status">代号仅保存在本机 · 不上传</p>
+      <p id="cc-storage" class="cc-storage" role="status"></p>
+      <p id="cc-hint" class="cc-hint" role="status"></p>
     </aside>
   </div>
 
@@ -154,7 +155,7 @@
       <button id="btn-fullscreen" class="ghost sm" title="全屏 / 退出全屏">全屏</button>
       <button id="btn-help-hud" class="ghost sm" title="玩法说明">?</button>
       <button id="btn-atlas" class="ghost sm" title="战术全图与战场纪事 (L)">战术图</button>
-      <button id="btn-camera-view" class="ghost sm" type="button" title="切换镜头视角 (Shift + 空格)">视角 · 标准</button>
+      <button id="btn-camera-view" class="ghost sm" type="button" title="切换镜头视角 (Shift + 空格)" aria-keyshortcuts="Shift+Space">视角 <strong id="camera-view-label">标准</strong></button>
       <button id="btn-era" class="ghost sm" title="纪元演进面板 (Y)">纪元谱</button>
       <button id="btn-menu" class="ghost sm" title="暂停 / 菜单 (P)">⏸ 菜单</button>
       <button id="btn-restart" class="ghost sm">重开</button>

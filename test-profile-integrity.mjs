@@ -25,4 +25,24 @@ for (const [games,wins,losses] of [[0,99,99],[3,99,99],[5,2,99],[-1,-2,-3]]) {
 assert.equal(Profile.importText(before).ok,true);
 assert.equal(Profile.exportText(),before,'合法备份完整往返');
 assert.equal(Profile.importText(JSON.stringify({name:'旧档案',games:2,wins:1})).ok,true);
-console.log('Profile integrity checks passed');
+const legacy = JSON.stringify({name: '旧档案', games: 2, wins: 1, createdAt: 1600000000000});
+const persisted = Profile.importText(legacy).profile;
+assert.equal(Profile.isSessionOnly(), false);
+const {Profile: afterRefresh} = await import('./MVP_Web/js/profile.js?refresh');
+assert.deepEqual(afterRefresh.get(), persisted);
+
+globalThis.localStorage.setItem = () => { throw new Error('Storage write blocked'); };
+assert.equal(Profile.setName('会话代号').ok, true);
+assert.equal(Profile.isSessionOnly(), true);
+const exported = JSON.parse(Profile.exportText());
+assert.equal(exported.profile.name, '会话代号');
+assert.equal(afterRefresh.get().name, persisted.name);
+assert.equal('storageBroken' in exported.profile, false);
+
+globalThis.localStorage.getItem = () => { throw new Error('Storage read blocked'); };
+const {Profile: blocked} = await import('./MVP_Web/js/profile.js?blocked');
+assert.ok(blocked.get().name);
+assert.equal(blocked.isSessionOnly(), true);
+assert.deepEqual(blocked.importText(legacy).profile, persisted);
+assert.equal(JSON.parse(blocked.exportText()).profile.games, 2);
+console.log('Profile integrity and storage fallback checks passed');

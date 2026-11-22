@@ -135,6 +135,8 @@ export function summary(p) {
 }
 
 export const Profile = {
+  /** 当前档案的存储状态。此状态不参与备份格式。 */
+  isSessionOnly() { return storageBroken; },
   /** 返回规范化档案副本（含 isNew 标记，不写盘）。 */
   get() { return state(); },
   /** 设定代号：非法输入返回 {ok:false,error}，绝不写盘。 */

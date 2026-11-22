@@ -91,9 +91,9 @@ export class UI {
         const filtered = v !== input.value.trim();
         const valid = v.length >= 2 && !filtered;
         hint.textContent = v.length < 2
-          ? `代号至少 2 个字符 · ${v.length}/12 · 仅保存在本机`
+          ? `代号至少 2 个字符 · ${v.length}/12`
           : filtered ? `已过滤特殊字符 · ${v.length}/12 · 按 Enter 保存`
-            : `按 Enter 或点击别处保存 · ${v.length}/12 · 仅保存在本机`;
+            : `按 Enter 或点击别处保存 · ${v.length}/12`;
         hint.classList.toggle('cc-invalid', !valid);
       });
     }
@@ -186,7 +186,7 @@ export class UI {
         reset.textContent = '重置战绩'; reset.classList.remove('armed');
         this._profile = Profile.reset();
         this._renderProfile();
-        this.toast('战绩已重置，指挥官代号保留');
+        this._profileFeedback('战绩已重置，指挥官代号保留');
       };
     }
     this._renderProfile();
@@ -195,7 +195,7 @@ export class UI {
   _saveProfileName(raw) {
     const input = document.getElementById('cc-name');
     const hint = document.getElementById('cc-hint');
-    if (hint) { hint.textContent = '代号仅保存在本机 · 不上传'; hint.classList.remove('cc-invalid'); }
+    if (hint) { hint.textContent = ''; hint.classList.remove('cc-invalid'); }
     if (cleanName(raw) === this._profile.name) { if (input) input.value = this._profile.name; return; }
     const r = Profile.setName(raw);
     if (!r.ok) {
@@ -205,7 +205,7 @@ export class UI {
     } else {
       this._profile = r.profile;
       this._profileNew = false;
-      this.toast('指挥官代号已保存：' + r.name);
+      this._profileFeedback((Profile.isSessionOnly() ? '代号已更新：' : '代号已保存：') + r.name);
       Sound.play('select');
     }
     this._renderProfile();
@@ -214,6 +214,13 @@ export class UI {
   _renderProfile() {
     const p = this._profile && this._profile.name ? this._profile : (this._profile = Profile.get());
     const s = summary(p), b = s.badge;
+    const storage = document.getElementById('cc-storage');
+    if (storage) {
+      const sessionOnly = Profile.isSessionOnly();
+      const message = sessionOnly ? '档案仅在本次会话保留 · 刷新前可导出备份' : '档案已保存到本机';
+      if (storage.textContent !== message) storage.textContent = message;
+      storage.classList.toggle('is-session', sessionOnly);
+    }
     const setVar = (node, v) => { if (node && node.style && node.style.setProperty) node.style.setProperty('--cc-color', v); };
     setVar(document.getElementById('commander-card'), b.color);
     const badge = document.getElementById('cc-badge');
@@ -1358,6 +1365,7 @@ export class UI {
       else {
         const bits = [`<span class="ep-cc">${rec.badge.glyph} ${rec.profile.name}</span>`,
           `本局已计入档案 · ${rec.summary.games} 局 / 胜率 ${rec.summary.winRate}%`];
+        if (Profile.isSessionOnly()) bits.push('本次会话保留，返回菜单可导出');
         if (rec.newBestWin) bits.push('<span class="ep-hl">★ 最快取胜新纪录</span>');
         if (rec.rankUp) bits.push(`<span class="ep-hl">✦ 徽记晋升 · ${rec.badge.label}</span>`);
         ep.innerHTML = bits.join('<span class="ep-sep">·</span>');

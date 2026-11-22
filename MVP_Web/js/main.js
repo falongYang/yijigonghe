@@ -173,7 +173,7 @@ function startGame(spId, sel = {}) {
     world.startIntro(introTo);
   }
   game.speed = 1; game.paused = false; acc = 0;
-  groupTap.reset(); viewPresetIdx = 0; cameraViewButton.textContent = '视角 · 标准';   // 换局清掉上一局的连击计时与视角预设序号
+  groupTap.reset(); viewPresetIdx = 0; renderViewPreset(VIEW_PRESET_KEYS[viewPresetIdx]);   // 换局清掉上一局的连击计时与视角预设序号
   document.querySelectorAll('#speeds .tbtn').forEach(x => x.classList.toggle('on', x.dataset.s === '1'));
   ui.hideStart();
   ui.showPause(false);
@@ -725,7 +725,12 @@ function playerSel() { return [...sim.selected].filter(id => { const u = sim.get
 const groupTap = createDoubleTap();
 let viewPresetIdx = 0;
 const cameraViewButton = document.getElementById('btn-camera-view');
+const cameraViewLabel = document.getElementById('camera-view-label');
 cameraViewButton.onclick = cycleViewPreset;
+
+function renderViewPreset(key) {
+  cameraViewLabel.textContent = VIEW_PRESETS[key].label;
+}
 
 function cycleViewPreset() {
   if (!game.running || game.paused || game.tutOpen || sim.ended) return;
@@ -733,7 +738,7 @@ function cycleViewPreset() {
   const key = VIEW_PRESET_KEYS[viewPresetIdx];
   world.setViewPreset(key);
   const label = VIEW_PRESETS[key].label;
-  cameraViewButton.textContent = `视角 · ${label}`;
+  renderViewPreset(key);
   ui.toast(`镜头视角：${label}（Shift + 空格继续切换）`);
 }
 
