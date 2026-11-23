@@ -515,12 +515,27 @@ function switchNearbyUnit(fromId, toId) {
 /** 指令落点标记：移动=指向箭头、攻击=准星、维修=十字、集结=菱形；
  *  颜色沿用青=移动 / 橙=攻击 / 蓝=集结 / 金=追加路径点与维修。 */
 function orderFx(x, z, color, kind = 'move', dir = 0) {
-  if (['move', 'attack'].includes(kind)) {
-    game.operationGuide?.confirmOrder(sim, UNITS);
-    const accepted = playerSel().filter(id => { const u = sim.getUnit(id); return u.order === 'manual' && ['move', 'attackmove', 'attack'].includes(u.state); }).length;
-    if (accepted) ui.toast(`指令已接收 · ${accepted} 个单位${kind === 'attack' ? '进攻' : '移动'}`);
-  }
   world.addEffect('order' + kind[0].toUpperCase() + kind.slice(1), { x, y: 0.4, z }, { color, dir });
+}
+/** 按本次实际接收指令的单位显示确认，地图与场景共用。 */
+function confirmBattleOrder(ids, x, z, action, dir = 0) {
+  if (!ids.length) return false;
+  const { label, color, effect } = {
+    move: { label: '移动', color: 0x7ef0c8, effect: 'move' },
+    append: { label: '追加路径点', color: 0xffd27f, effect: 'move' },
+    attackMove: { label: '攻击移动', color: 0xffb070, effect: 'move' },
+    attack: { label: '攻击', color: 0xffb070, effect: 'attack' },
+  }[action];
+  game.operationGuide?.confirmOrder(sim, UNITS, ids);
+  ui.toast(`${label} · ${ids.length} 只单位已接令`);
+  orderFx(x, z, color, effect, dir);
+  if (action !== 'attack') Sound.play('move', { x, z });
+  return true;
+}
+function attackTarget(ids, target) {
+  if (!confirmBattleOrder(sim.commandAttack(ids, target.id), target.x, target.z, 'attack')) {
+    ui.toast('所选单位无法攻击此目标');
+  }
 }
 /** 战术标记：Alt + 左键点地面，地面脉冲环 + 光柱，小地图同步。 */
 function placePing(x, y) {
@@ -546,29 +561,28 @@ function commandAt(x, y) {
   if (!ids.length) return;
   if (hit && hit.kind === 'unit') {
     const t = sim.getUnit(hit.id);
-    if (t && t.side !== SIDES.PLAYER) { sim.commandAttack(ids, t.id); orderFx(t.x, t.z, 0xffb070, 'attack'); return; }
+    if (t && t.side !== SIDES.PLAYER) { attackTarget(ids, t); return; }
   }
   if (hit && hit.kind === 'building') {
     const t = sim.getBuilding(hit.id);
-    if (t && t.side !== SIDES.PLAYER) { sim.commandAttack(ids, t.id); orderFx(t.x, t.z, 0xffb070, 'attack'); return; }
+    if (t && t.side !== SIDES.PLAYER) { attackTarget(ids, t); return; }
     // 选中工蚁右键己方受损巢室 → 派去维修（消耗矿物）
     if (t && t.side === SIDES.PLAYER && t.hp < t.maxHp - 0.5) {
       if (sim.commandRepair(ids, t.id)) { Sound.play('build'); orderFx(t.x, t.z, 0xffd27f, 'repair'); }
+      else ui.toast('无法维修此建筑，请选中工蚁并确认建筑已完工');
       return;
     }
   }
   if (hit && hit.kind === 'obstacle') {        // 右键战术掩体 → 下令攻击（清除通路/获取视野）
     const t = sim.getObstacle(hit.id);
-    if (t) { sim.commandAttack(ids, t.id); orderFx(t.x, t.z, 0xffb070, 'attack'); return; }
+    if (t) { attackTarget(ids, t); return; }
   }
   const g = world.screenToGround(x, y);
   if (g) {
     const lead = sim.getUnit(ids[0]);
     const dir = lead ? Math.atan2(g.z - lead.z, g.x - lead.x) : 0;
-    sim.commandMove(ids, g.x, g.z, { append: game.shift });
-    Sound.play('move', { x: g.x, z: g.z });
-    orderFx(g.x, g.z, game.shift ? 0xffd27f : 0x7ef0c8, 'move', dir);
-    if (game.shift) ui.toast('已追加路径点（单位将依次经过）');
+    const accepted = sim.commandMove(ids, g.x, g.z, { append: game.shift });
+    confirmBattleOrder(accepted, g.x, g.z, game.shift ? 'append' : 'move', dir);
   }
 }
 /** 小地图战术指令：右键 / 一次性「下令」态共用。
@@ -582,20 +596,15 @@ function orderFromMinimap(x, z, opts = {}) {
   if (!game.running || game.paused || game.tutOpen || sim.ended) { ui.toast('战局未进行，无法从地图下令'); return; }
   const ids = playerSel();
   if (!ids.length) { ui.toast('先选中单位，再从小地图下令'); return; }
-  if (opts && opts.attackMove) {
-    sim.commandAttackMove(ids, tx, tz);
-    orderFx(tx, tz, 0xffb070);
-    Sound.play('move', { x: tx, z: tz });
-    ui.toast('攻击移动指令已下达');
-    ui.markMapOrder(tx, tz, 'attack');
-    return;
+  const append = !!opts?.append;
+  const attackMove = !!opts?.attackMove;
+  const accepted = attackMove
+    ? sim.commandAttackMove(ids, tx, tz)
+    : sim.commandMove(ids, tx, tz, { append });
+  const action = attackMove ? 'attackMove' : append ? 'append' : 'move';
+  if (confirmBattleOrder(accepted, tx, tz, action)) {
+    ui.markMapOrder(tx, tz, attackMove ? 'attack' : action);
   }
-  const append = !!(opts && opts.append);
-  sim.commandMove(ids, tx, tz, { append });
-  orderFx(tx, tz, append ? 0xffd27f : 0x7ef0c8, 'move');
-  Sound.play('move', { x: tx, z: tz });
-  ui.markMapOrder(tx, tz, append ? 'append' : 'move');
-  ui.toast(append ? '已追加路径点（单位将依次经过）' : `已下令前往 (${Math.round(tx)}, ${Math.round(tz)})`);
 }
 function placeBuild(x, y) {
   const g = world.screenToGround(x, y);
@@ -708,7 +717,7 @@ function onKey(e) {
   const cam = world.cam;
   if (k === 'a') {
     const ids = playerSel(), g = world.screenToGround(lastMouse.x, lastMouse.y);
-    if (ids.length && g) { sim.commandAttackMove(ids, g.x, g.z); orderFx(g.x, g.z, 0xffb070); Sound.play('move', { x: g.x, z: g.z }); }
+    if (ids.length && g) confirmBattleOrder(sim.commandAttackMove(ids, g.x, g.z), g.x, g.z, 'attackMove');
   }
   if (k === 's') sim.commandStop(playerSel());
   if (k === 'h') holdUnits(playerSel());
