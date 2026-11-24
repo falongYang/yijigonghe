@@ -5,6 +5,7 @@ try {
 for(const w of [0,.5,1]) {
  Math.random=()=>.5;
  const s=new Simulation();s.reset('SP01',{mode:'campaign',chapter:0,difficulty:'normal'});
+ s._random=()=>.5;
  s._ai.waveReinforce=w;s._ai.diff={...s._ai.diff,waveReinforce:w};
  for(let i=0;i<40;i++)s._makeUnit('E','s1',0,-40);
  s._ai.attackTimer=0;s._tickAI(.05);assert.equal(s.stats.E.waves,1);

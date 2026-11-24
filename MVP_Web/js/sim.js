@@ -88,6 +88,7 @@ export class Simulation {
     this.objective = null;            // 场景目标（reset 时按 opts 装配）
     this.tradeDone = 0;               // 资源贸易累计次数
     this.refined = { P: false, E: false };  // 精炼巢室：全军强化标记
+    this._rng = 123456789;
     this._fxRng = 1;                  // 战斗细节专用确定性随机流（不占用 AI 的 Math.random 序列）
     this._lastRaidLogAt = -99;        // 掠夺播报节流
     this.weatherTimeline = [];        // 动态战场：天气阶段（遭遇战恒空）
@@ -114,6 +115,8 @@ export class Simulation {
     this._tlSeq = 0;                  // 时间线自增序号（不用 RNG）
     this._tlState = null;             // 时间线去重 / 连杀 / 优势方状态（reset 时重建）
   }
+
+  _random() { let x = this._rng; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; this._rng = x >>> 0; return this._rng / 4294967296; }
 
   on(fn) { this.listeners.push(fn); }
   _emit(type, payload = {}) { for (const fn of this.listeners) fn(type, payload); }
@@ -320,6 +323,7 @@ export class Simulation {
       comeback: { P: false, E: false },
       hqThreat: { P: false, E: false },
     };
+    this._rng = 123456789;
     this._fxRng = 1;         // 战斗掷骰确定性复位
     this.tradeDone = 0;
     this.refined = { P: false, E: false };
@@ -559,7 +563,7 @@ export class Simulation {
     const accent = side === SIDES.ENEMY ? this.archetype.color : 0x000000;
     const sig = (side === SIDES.ENEMY && base.sig && base.archetypeOnly === this.archetype.id) ? base.sig : null;
     // 初始朝向仍只消耗一次 Math.random（与改造前逐字一致），phase 紧随其后，AI 随机流不受影响。
-    const h0 = Math.random() * 6.28;
+    const h0 = this._random() * 6.28;
     const u = {
       id: this.nextId++, side, type, caste: e.caste, domain: e.domain, armor: e.armor, ability: e.ability,
       x, z, hp: e.hp, maxHp: e.hp, dmg: e.dmg, range: e.range, atkcd: e.atkcd, melee: e.melee,
@@ -574,7 +578,7 @@ export class Simulation {
       level: opts.level || 1, elite: !!opts.elite, xp: 0, accent, sig,
       state: 'idle', target: null, waypoints: [], nodeId: null, homeId: null,
       heading: h0, moving: false, atkTimer: 0,
-      order: 'auto', lastAttacker: null, burrowed: false, revealed: false, revealT: 0, phase: Math.random() * 6.28, defendUntil: 0,
+      order: 'auto', lastAttacker: null, burrowed: false, revealed: false, revealT: 0, phase: this._random() * 6.28, defendUntil: 0,
       // 行动细节：阵型 / 巡逻路径 / 驻守锚点
       formation: 'auto', patrol: null, patrolIdx: 0, holdX: null, holdZ: null,
       buff: { dmg: 1, tank: 1, spd: 1, t: 0 },
@@ -1806,7 +1810,7 @@ export class Simulation {
       item.t -= dt * speedMul;
       if (item.t <= 0) {
         b.queue.shift();
-        const a = Math.random() * 6.28, r = b.size + 4;
+        const a = this._random() * 6.28, r = b.size + 4;
         const nx = clamp(b.x + Math.cos(a) * r, -HALF_W + 4, HALF_W - 4);
         const nz = clamp(b.z + Math.sin(a) * r, -HALF_H + 4, HALF_H - 4);
         const u = this._makeUnit(b.side, item.type, nx, nz);
@@ -2571,6 +2575,7 @@ export class Simulation {
   }
 
   _checkEnd() {
+    if (this.ended) return;
     const pHQ = this.buildings.find(b => b.side === SIDES.PLAYER && b.type === 'hq');
     const eHQ = this.buildings.find(b => b.side === SIDES.ENEMY && b.type === 'hq');
     const win = (reason) => {
@@ -2693,7 +2698,7 @@ export class Simulation {
         // 保证性：达到专属兵种纪元后，先强制补足配额（sigTarget），其后保持 ~45% 比例混编。
         if (b.type === 'barracks' && sig && this.era[E] >= UNITS[sig].tech) {
           const sigTarget = 5 + Math.floor(this.era[E] * 1.5);
-          if (ai.sigCount < sigTarget || Math.random() < 0.45) ut = sig;
+          if (ai.sigCount < sigTarget || this._random() < 0.45) ut = sig;
         }
         const airThreat = this.units.some(u => u.side === SIDES.PLAYER && u.hp > 0
           && u.domain === 'air' && this._sideSees(E, u));
@@ -2725,8 +2730,8 @@ export class Simulation {
 
     ai.abilityTimer -= dt;
     if (ai.abilityTimer <= 0 && soldiers.length > 4) {
-      ai.abilityTimer = (20 + Math.random() * 8) * diff.thinkMul;
-      if (Math.random() < arch.abilityUse) {
+      ai.abilityTimer = (20 + this._random() * 8) * diff.thinkMul;
+      if (this._random() < arch.abilityUse) {
         const smart = diff.abilitySmart || 0;
         // 基础候选：2 增益 + 3 主攻（easy/normal 逐字保持旧列表，零平衡影响）。
         // hard 专属的「涡卷 / 俯冲轰炸」采用隔轮置顶轮换：每轮 abilityTimer 至多放 1 个且 break 即止，
@@ -2755,7 +2760,7 @@ export class Simulation {
             pt = offensive && !pool.length ? null : this._bestCluster(pool, offensive ? 9 : 12);
           } else {
             const army = soldiers.filter(s => dist(s.x, s.z, PLAYER_BASE.x, PLAYER_BASE.z) < 60);
-            pt = army.length ? army[Math.floor(Math.random() * army.length)] : soldiers[0];
+            pt = army.length ? army[Math.floor(this._random() * army.length)] : soldiers[0];
           }
           if (pt && this.castAbility(E, k, pt.x, pt.z)) {
             if (smart > 0 && this.stats) this.stats[E].smartCasts++;
@@ -2800,7 +2805,7 @@ export class Simulation {
     if (ai.attackTimer <= 0 && soldiers.filter(s => s.order !== 'manual').length >= reqNow) {
       const [lo, hi] = arch.attackInterval;
       // 持续波次档拉长组波间隔，避免「每 20s 全军压上」把对局在 100s 内打完
-      ai.attackTimer = (lo + Math.random() * (hi - lo)) * diff.thinkMul * (1 + 0.6 * ai.waveReinforce);
+      ai.attackTimer = (lo + this._random() * (hi - lo)) * diff.thinkMul * (1 + 0.6 * ai.waveReinforce);
       if (this.stats) this.stats[E].waves++;
       // 波次门槛：原先误取 arch.soldierReqMax（undefined）→ NaN，使 `>= reqNow` 恒假，
       // AI 首波后不再组织进攻。现在改为显式难度配置：
