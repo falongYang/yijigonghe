@@ -29,7 +29,7 @@ try {
             moving:false,heading:0,feel:{facing:0,gait:0,step:0,windup:0,recoil:0},target:null,carrying:0};
           s.units.push(u);
         }
-        s.selected.clear();w.cam.tx=0;w.cam.tz=38;w.syncFrame(s,true);
+        s.selected.clear();w.cam.tx=0;w.cam.tz=38;w.syncFrame(s,false);
         for(const [,m]of w.unitMeshes)m.spawnAt=w.time-2;
         const ext=w.renderer.getContext().getExtension('WEBGL_debug_renderer_info');
         return {species,units:s.units.map(u=>({id:u.id,type:u.type,side:u.side})),gpu:ext?w.renderer.getContext().getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown'};
@@ -47,7 +47,7 @@ try {
       const {sim:s,world:w}=window.__ANT_EPOCH__.game;
       const hq=s.buildings.find(b=>b.side==='P'&&b.type==='hq');s.selectedBuilding=hq.id;
       w.cam.tx=hq.x;w.cam.tz=hq.z;w.cam.dist=42;w._camT.dist=42;
-      w.syncFrame(s,true);
+      w.syncFrame(s,false);
     });
     await page.waitForTimeout(300);
     await page.screenshot({path:`${out}/${width}-hq-detail.png`});
@@ -55,7 +55,7 @@ try {
     await page.waitForTimeout(700);
     const states=await page.evaluate(()=>{
       const {sim:s,world:w}=window.__ANT_EPOCH__.game;const u=s.units[0];
-      s.selectedBuilding=null;s.selected.add(u.id);u.hp=u.maxHp*.5;u.flash=.2;u.underFire=1;w.syncFrame(s,true);
+      s.selectedBuilding=null;s.selected.add(u.id);u.hp=u.maxHp*.5;u.flash=.2;u.underFire=1;w.syncFrame(s,false);
       const m=w.unitMeshes.get(u.id);return {selected:m.ring.visible,bar:m.bar.visible,hit:m.alertRing.visible};
     });
     assert.deepEqual(states,{selected:true,bar:true,hit:true});

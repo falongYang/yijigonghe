@@ -13,6 +13,7 @@ import { FX_BUILDERS } from './fx.js';
 import { installLocomotion, updateLocomotion } from './locomotion.js';
 import { buildAntGeometry, buildBuildingGeometry } from './ants.js';
 import { markAntBack, installTeamTint, buildFactionRing } from './ant-markings.js';
+import { advanceUnitMotion } from './unit-motion.js';
 import { CAM_DIST_MIN, CAM_DIST_MAX, VIEW_PRESETS, focusDistance } from './camera-focus.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -2002,6 +2003,7 @@ export class World {
     // 每个单位独立克隆材质：便于受击闪白（自发光）与地下潜行半透各自独立
     let bodyMat = this._antMat[u.side].clone();
     installLocomotion(bodyMat);
+    bodyMat.userData.locomotion.antHeadPivot.value = geo.userData.headPivot;
     installTeamTint(bodyMat, u.side === SIDES.PLAYER ? 0x7ef0ff : 0xffb070);
     const isClone = true;
     const accent = u.accent || null;
@@ -2067,6 +2069,7 @@ export class World {
       eye.scale.setScalar(e.r);
       eye.castShadow = false; eye.receiveShadow = false;
       eye.raycast = () => {};   // 眼点不参与拾取，避免干扰单位选中
+      eye.userData.antEye = e;
       body.add(eye);
     }
 
@@ -2353,7 +2356,18 @@ export class World {
   _syncUnit(u, force, sel, isTarget = false, simTime = 0) {
     const m = this.unitMeshes.get(u.id);
     if (!m) return;
-    updateLocomotion(m.body?.material, u, this.time);
+    const motion = advanceUnitMotion(m.motion, u, this.time, this._frameDt || 0, { frozen: !!this._motionFrozen, reduced: !!this._reducedMotion });
+    m.motion = motion;
+    updateLocomotion(m.body?.material, u, this.time, motion);
+    const pivot = m.body.geometry.userData.headPivot;
+    if (pivot) {
+      const angle = -motion.work * .06, co = Math.cos(angle), si = Math.sin(angle);
+      for (const child of m.body.children) {
+        const eye=child.userData.antEye;if(!eye)continue;
+        const dx=eye.x-pivot.x,dy=eye.y-pivot.y;
+        child.position.set(pivot.x+co*dx-si*dy,pivot.y+si*dx+co*dy,eye.z);
+      }
+    }
     // A 侧手感只读层（facing / step / windup / recoil），缺失时全部走既有硬编码表现
     const feel = u.feel || null;
     m.group.position.x = u.x;
@@ -2385,12 +2399,12 @@ export class World {
       const mag = Number(ph.mag) || 0;
       m.group.position.x += (Number(ph.dx) || 0) * mag * env * 1.6;
       m.group.position.z += (Number(ph.dz) || 0) * mag * env * 1.6;
-      m.group.position.y += Math.abs(Math.sin(this.time * 26 + u.id)) * 0.16 * env;
+      if (!this._reducedMotion) m.group.position.y += Math.abs(Math.sin(this.time * 26 + u.id)) * 0.16 * env;
       hitstopK = clamp((Number(ph.hitstopT) || 0) / 0.06, 0, 1);
       m.hitEnv = env;
       m.hitColor = ph.color != null ? ph.color : 0xffffff;
       // 非玩家可见范围内的重击也给出轻微镜头冲击（取较大者，不叠加刷屏）
-      if (ph.shakeT > 0 && (u.side === SIDES.PLAYER || sel) && Number(ph.shake) > 0.12) {
+      if (!this._reducedMotion && ph.shakeT > 0 && (u.side === SIDES.PLAYER || sel) && Number(ph.shake) > 0.12) {
         this.shake(Math.min(2.2, Number(ph.shake) * 6));
       }
     } else {
@@ -2435,22 +2449,22 @@ export class World {
 
     // —— 呼吸 + 行走腿部起伏 + 攻击前冲（受击顿帧期间冻结姿态，产生「打中了一下」的停顿感） ——
     const animK = 1 - hitstopK;
-    const breath = 1 + Math.sin(this.time * 2.2 + u.id) * 0.035 * animK;
+    const breath = motion.breath;
     // 步态优先用 A 侧 feel.step（按移速确定性累加相位、按域/兵种 bob 幅度），
     // 比原本全体同频的硬编码正弦更有层次；缺失时回落到原公式。
-    const step = (feel && Number.isFinite(feel.step)) ? clamp(Number(feel.step), -0.25, 0.25) : null;
+    const step = Math.sin(motion.gait * Math.PI * 2) * .07;
     // 姿态（u.posture）：10 态参数平滑过渡；顿帧期间冻结过渡，与呼吸/步频同步
-    const pp = POSTURE_POSE[u.posture] || POSTURE_POSE.idle;
+    const pp = motion.action === 'stunned' ? POSTURE_POSE.idle
+      : motion.action === 'carry' ? POSTURE_POSE.carry
+      : motion.action === 'harvest' || motion.action === 'build' ? POSTURE_POSE.work
+      : POSTURE_POSE[u.posture] || POSTURE_POSE.idle;
     const pm = m.pose || (m.pose = { lean: 0, crouch: 0, sway: 0, scale: 1, bob: 1 });
     const pk = animK > 0 ? 1 - Math.pow(0.02, clamp(this._frameDt || 0.016, 0, 0.1)) : 0;
     for (const key in pm) pm[key] += (pp[key] - pm[key]) * pk;
     // 已接敌且静止输出（u.engaged）：极轻微的体量脉动，让对峙更有张力
     const engaged = u.engaged === true;
     const breatheInFight = engaged ? 1 + Math.sin(this.time * 7.5 + u.id) * 0.02 * animK : 1;
-    const walkTarget = u.moving ? 1 : 0;
-    m.walkBlend ??= walkTarget;
-    const walkK = 1 - Math.exp(-12 * (this._frameDt || 0) * animK);
-    m.walkBlend += (walkTarget - m.walkBlend) * walkK;
+    m.walkBlend = motion.walk;
     const walk = (step != null ? step : Math.sin(this.time * 16 + u.id) * 0.07) * m.walkBlend * animK * pm.bob;
     const bodyScale = pop * pm.scale * breatheInFight;
     m.body.scale.set(
@@ -2459,33 +2473,20 @@ export class World {
       bodyScale * (1 - Math.abs(walk) * 0.3));
     m.body.rotation.z = walk * 0.5 + pm.lean
       + (pm.sway ? Math.sin(this.time * 3.1 + u.id) * pm.sway * 0.12 * animK : 0);
-    // 攻击前冲：刚发动攻击（atkTimer 接近满）时向头部(+X)小幅度突刺
-    let lunge = 0;
-    if (u.state === 'attack' && u.atkcd && u.atkTimer > u.atkcd * 0.66) {
-      const p = (u.atkTimer - u.atkcd * 0.66) / (u.atkcd * 0.34);
-      lunge = Math.sin(p * Math.PI) * 1.1 * animK;
-    }
-    // 起手 / 后坐：A 侧 _strikeFeel 置位、_tickFeel 衰减，直接映射成后拉蓄力 → 前冲回弹，
-    // 让攻击「打出去」的节奏与兵种规格一致（远程后坐更明显）
-    if (feel) {
-      const wnd = clamp(Number(feel.windup) || 0, 0, 0.4);
-      const rec = clamp(Number(feel.recoil) || 0, 0, 1);
-      if (wnd > 0) lunge -= 0.42 * (wnd / 0.22) * animK;
-      if (rec > 0) lunge += 0.82 * rec * rec * animK;
-    }
+    // 仅消费真实起手/释放快照，不用冷却计时器循环播放攻击。
+    const lunge = motion.attack;
     m.body.position.x = lunge;
     // 每帧先建立待机底姿态，随后叠加攻击与受击，避免覆盖后仰。
     m.body.rotation.x = (!u.moving && u.state !== 'attack')
       ? Math.sin(this.time * 1.6 + u.id) * 0.05 * animK : 0;
     // 攻击姿态差异：近战啃咬绕竖轴小幅摆头；远程/喷吐先微微后仰蓄力再弹回
-    if (u.state === 'attack') {
+    if (motion.action === 'attack') {
       const isMelee = u.dtype === 'bite';
       if (isMelee) {
-        m.body.rotation.y = Math.sin(this.time * 26 + u.id) * 0.22 * animK;
+        m.body.rotation.y = motion.jaw * .18;
       } else {
         m.body.rotation.y = 0;
-        const charge = u.atkcd ? clamp(1 - (u.atkTimer < u.atkcd * 0.66 ? u.atkTimer / (u.atkcd * 0.66) : 0), 0, 1) : 0;
-        m.body.rotation.x += -0.22 * charge * Math.sin(this.time * 16 + u.id * 2) * animK;
+        m.body.rotation.z += motion.jaw * .12;
       }
     } else {
       m.body.rotation.y = 0;
@@ -2503,7 +2504,7 @@ export class World {
 
     // 受击应激：以 u.flash 为衰减包络，身体后缩 + 高频抖动 + 被击得微微弹起
     m.body.position.y = Number(m.body.geometry?.userData?.stanceHeight) || 0;
-    if (u.flash > 0) {
+    if (u.flash > 0 && !this._reducedMotion) {
       const f = clamp(u.flash / 0.16, 0, 1);
       m.body.rotation.z += Math.sin(this.time * 82 + u.id * 3.1) * 0.2 * f;
       m.body.rotation.x += Math.sin(this.time * 61 + u.id) * 0.09 * f;
@@ -2520,14 +2521,16 @@ export class World {
         m.cargo.material.color.setHex(hex);
         m.cargo.material.emissive.setHex(hex);
         m.cargo.scale.setScalar(0.55 + 0.85 * load);
-        m.cargo.position.y = 1.55 + Math.sin(this.time * (u.moving ? 15 : 3) + u.id) * (u.moving ? 0.12 : 0.06);
+        const eyes = m.body.geometry.userData.eyes;
+        m.cargo.position.x = m.body.position.x + (eyes?.[0]?.x || 1) + .7;
+        m.cargo.position.y = m.body.position.y + (eyes?.[0]?.y || 1);
         m.cargo.rotation.y = this.time * 1.2 + u.id;
       }
     }
 
     // 受击闪光：本体自发光 + 轻微放大。有 A 侧 phys 快照时改用伤害类型色
     // （撕咬暖黄 / 酸液翠绿 / 轰炸橙红 / 灵能紫），让「被什么打中」一眼可辨。
-    if (u.flash > 0) {
+    if (u.flash > 0 && !this._reducedMotion) {
       const hc = m.hitEnv > 0 ? m.hitColor : 0xffffff;
       if (hc === 0xffffff) m.body.material.emissive.setRGB(1, 1, 1);
       else m.body.material.emissive.setHex(hc);
@@ -2542,7 +2545,7 @@ export class World {
       m.body.material.emissive.setRGB(0, 0, 0);
       m.body.material.emissiveIntensity = 0;
     }
-    if (u.flash > 0) m.body.scale.multiplyScalar(1 + u.flash * 0.6);
+    if (u.flash > 0 && !this._reducedMotion) m.body.scale.multiplyScalar(1 + u.flash * 0.6);
 
     // —— 老兵阶梯（读 A 侧 u.vetTier，纯外观：光晕环 + 微缩放，不改任何属性） ——
     const vt = u.vetTier;
@@ -2655,7 +2658,7 @@ export class World {
     }
     // 移动踏尘 / 水波 / 气泡尾迹：仅在单位移动且未潜地时，按每单位节流（约每 0.32s 一次）生成，
     // 避免每帧刷特效导致画面杂乱与性能浪费；空域单位悬空 >3 时留气泡尾迹，近水/水陆单位留涟漪，其余留尘土。
-    if (u.moving && u.domain !== 'underground') {
+    if (!this._motionFrozen && motion.moving && u.domain !== 'underground') {
       m._footT = (m._footT || 0) - (this._frameDt || 0.016);
       if (m._footT <= 0) {
         m._footT = 0.32;
@@ -2666,6 +2669,7 @@ export class World {
     }
     m.bar.quaternion.copy(this.camera.quaternion);
     m.bar.quaternion.premultiply(m.group.quaternion.clone().invert());
+    m.hasSyncedPose = true;
   }
 
   /** 选中单位时按等级显示星点（Lv2–Lv5 各一颗，Lv1 不显示）。 */
@@ -2716,6 +2720,7 @@ export class World {
     if (!m) return;
     const constructing = b.state === 'constructing';
     if (constructing) {
+      m.mesh.scale.y = .12 + .88 * clamp(Number(b.buildProg) || 0, 0, 1);
       // 施工中：青色蓝图进度条 + 半透幽灵 + 自发光脉冲 + 青色脚手架环
       m.bar.visible = true;
       m.fill.material.color.set(0x7ef0ff);
@@ -2729,6 +2734,7 @@ export class World {
       m.ring.material.color.set(0x7ef0ff);
       m.ring.scale.setScalar((BUILDINGS[b.type].size || 5) / 2.6 * (1 + 0.06 * Math.sin(this.time * 4 + b.id)));
     } else {
+      m.mesh.scale.y = 1;
       const ratio = clamp(b.hp / b.maxHp, 0, 1);
       m.bar.visible = ratio < 0.999 || selected;
       m.fill.material.color.setHSL(0.33 * ratio, 0.7, 0.5);
@@ -2815,6 +2821,9 @@ export class World {
   /** 每帧：同步全部单位/建筑的可视状态（位置/血条/选择环），并回收已消失实体。
    *  frozen=true 时（暂停）不生成新的扬尘，避免特效因时间冻结而无法回收。 */
   syncFrame(sim, frozen = false) {
+    this._motionFrozen = frozen;
+    if (!this._motionMedia && typeof window !== 'undefined') this._motionMedia = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    this._reducedMotion = !!this._motionMedia?.matches;
     // A 侧阵亡演出快照（只读，按 life 自动回收）：按 id 索引供 removeUnit 参数化演出
     if (sim && typeof sim.activeCorpses === 'function') {
       const cs = sim.activeCorpses() || [];
@@ -2842,7 +2851,12 @@ export class World {
       if (!this.unitMeshes.has(u.id)) this.spawnUnit(u);
       const selected = sim.selected.has(u.id);
       const isTarget = targetIds.has(u.id);
-      this._syncUnit(u, false, selected, isTarget, sim.time);
+      const mesh = this.unitMeshes.get(u.id);
+      if (!frozen || !mesh.hasSyncedPose) this._syncUnit(u, false, selected, isTarget, sim.time);
+      else {
+        mesh.ring.visible = selected;
+        mesh.bar.quaternion.copy(this.camera.quaternion).premultiply(mesh.group.quaternion.clone().invert());
+      }
       const mh = this.unitMeshes.get(u.id);
       mh.group.visible = u.side !== SIDES.ENEMY || !!u.visible;   // 超视距敌方隐藏
       if (mh.group.visible && mh.bar.visible) {
@@ -3447,7 +3461,7 @@ export class World {
   }
   /** 触发摄像机冲击震屏：取较大者，避免连续小冲击被大冲击覆盖时反而变小。
    *  幅度单位为世界单位，约 0.4s 内可见衰减；典型值：克制/重创 1.4、能力 2.5、建筑损毁 4、纪元跃迁 5。 */
-  shake(mag) { if (Number.isFinite(mag) && mag > this._shake) this._shake = mag; }
+  shake(mag) { if (!this._reducedMotion && Number.isFinite(mag) && mag > this._shake) this._shake = mag; }
   /** A 侧 battleIntensityAt() 局部战斗热度（0..1）：只记录，渲染时做持续微推近。
    *  主循环降频调用；非法入参按 0 处理，绝不改动相机目标与滚轮缩放。 */
   setBattleHeat(v) {

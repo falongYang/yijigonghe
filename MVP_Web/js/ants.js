@@ -79,6 +79,10 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
   const S = size * castScale;
 
   const parts = [];
+  const hinged = (geometry, pivot, code) => {
+    if (geometry) geometry.userData.antHinge = [pivot.x, pivot.y, pivot.z, code];
+    return geometry;
+  };
   const isSoldier = caste.startsWith('soldier');
   const isQueen = caste === 'queen';
 
@@ -97,9 +101,10 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
   // 胸（并胸腹节）
   parts.push(blob(thoX, 0.07 * S, 0, 0.40 * S, 1.22, 1.0, 0.96, 8));
   // 头
-  parts.push(blob(headX, 0.10 * S, 0, headR, 1.0, 0.96, headZ / headR));
+  const headPivot = V(headX - headR * .6, .10 * S, 0);
+  parts.push(hinged(blob(headX, 0.10 * S, 0, headR, 1.0, 0.96, headZ / headR),headPivot,5));
   // 口器座（头前下方突起）
-  parts.push(blob(headX + 0.16 * S, -0.05 * S, 0, 0.15 * S, 1.0, 0.9, 1.0, 8));
+  parts.push(hinged(blob(headX + 0.16 * S, -0.05 * S, 0, 0.15 * S, 1.0, 0.9, 1.0, 8),headPivot,5));
   // 螯针（兵蚁3 / 蚁后尾部尖刺）
   if (caste === 'soldier3' || isQueen) parts.push(cyl(V(gasterX - 0.5 * S, 0.02 * S, 0), V(gasterX - 0.86 * S, 0.06 * S, 0), 0.0, 0.10 * S));
 
@@ -146,7 +151,7 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
   }
   // 复眼：头部两侧半球（同材质靠位置/弧度辨识；world.js 另叠加深色发光眼点）
   const eyeR = 0.15 * S, eyeX = headX + 0.02 * S, eyeY = 0.17 * S, eyeZ = headZ * .62 / 1.18;
-  for (const side of [-1, 1]) parts.push(blob(eyeX, eyeY, side * eyeZ, eyeR, 1, 1, 1, 8));
+  for (const side of [-1, 1]) parts.push(hinged(blob(eyeX, eyeY, side * eyeZ, eyeR, 1, 1, 1, 8),headPivot,5));
   // 大颚（钳形）：每侧两节弯向中线形成夹钳
   const jawScale = caste === 'soldier3' ? 1.9 : (isSoldier ? 1.55 : 1.0);
   const jawBaseX = headX + 0.14 * S, jawY = -0.06 * S;
@@ -156,8 +161,9 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
     const z0 = side * 0.12 * S;
     const mid = V(jawBaseX + jawLen * 0.5, jawY + 0.06 * S, side * (0.12 + jawSpread) * S);
     const tip = V(jawBaseX + jawLen, jawY - 0.02 * S, side * (0.12 + jawSpread * 0.42) * S);
-    parts.push(cyl(V(jawBaseX, jawY, z0), mid, 0.07 * S * jawScale, 0.05 * S * jawScale));
-    parts.push(cyl(mid, tip, 0.05 * S * jawScale, 0.012 * S));
+    const pivot=V(jawBaseX,jawY,z0),code=side>0?6:7;
+    parts.push(hinged(cyl(pivot, mid, 0.07 * S * jawScale, 0.05 * S * jawScale),pivot,code));
+    parts.push(hinged(cyl(mid, tip, 0.05 * S * jawScale, 0.012 * S),pivot,code));
   }
   // 背刺（品种特征）
   for (let i = 0; i < sp.spines; i++) {
@@ -261,6 +267,7 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
     caste,
     domain,
     torsoSize: torsoSize.multiply(V(sx, sy, sz)),
+    headPivot: headPivot.multiply(V(sx,sy,sz)),
     stanceHeight: 0.44 * S * sy,
     eyes: [
       { x: eyeX * sx, y: eyeY * sy, z: eyeZ * sz, r: eyeR * Math.min(sx, sy, sz) },

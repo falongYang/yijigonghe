@@ -14,15 +14,16 @@ const has = (s, re, m) => ok(re.test(s), m);
 
 console.log('— 1) 接线审计 —');
 const w = read('MVP_Web/js/world.js');
+const motion = read('MVP_Web/js/unit-motion.js');
 const html = read('MVP_Web/index.html');
 has(w, /const feel = u\.feel \|\| null/, '读取 A 侧手感只读层');
 has(w, /Number\.isFinite\(feel\.facing\)/, '朝向用 feel.facing');
 has(w, /u\.heading，旧行为完全等价|缺失时回落到 u\.heading/, 'heading 回落说明');
-has(w, /Number\.isFinite\(feel\.step\)/, '步态用 feel.step');
-has(w, /clamp\(Number\(feel\.step\), -0\.25, 0\.25\)/, '步态相位限幅');
-has(w, /Number\(feel\.windup\)/, '起手用 feel.windup');
-has(w, /Number\(feel\.recoil\)/, '后坐用 feel.recoil');
-has(w, /step != null \? step : Math\.sin/, '无 feel 时回落原步频公式');
+has(w, /Math\.sin\(motion\.gait/, '步态只用渲染层实际位移相位');
+has(motion, /distance\/3/, '步态按实际路程推进');
+has(motion, /u\.strike\.remaining/, '起手读真实strike');
+has(motion, /u\.feel\?\.recoil/, '后坐读真实释放包络');
+has(motion, /distance>1e-5/, '零位移不推进步相');
 has(html, /转身速率、步频起伏、起手蓄力与后坐回弹/, '帮助页补充手感说明');
 has(w, /this\._daySpec = info\.day \|\| null/, '逐章昼夜快照来自 sceneInfo().day');
 has(w, /Number\.isFinite\(ds\.intensity\)/, '昼夜明暗由 A 侧 intensity 驱动');
@@ -79,23 +80,25 @@ if (World && THREE) {
     const expectHead = Math.atan2(-Math.sin(1.2), Math.cos(1.2));
     ok(Math.abs(m.heading - expectFeel * Math.min(1, 0.016 * 11)) < Math.abs(m.heading - expectHead * Math.min(1, 0.016 * 11)),
       '朝向优先跟随 feel.facing（域/兵种限速）');
-    ok(Math.abs(m.body.rotation.z - 0.2 * 0.5) < 1e-9, '步态起伏使用 feel.step');
+    ok(m.body.rotation.z === 0, '首次采样无位移，不使用待机也会累加的feel.step');
+    f.time+=.016;u.x+=.2;f._syncUnit(u,false,false);
+    ok(m.motion.gait>0 && m.body.rotation.z!==0, '实际移动推进步相和起伏');
   }
   {
     const f = makeWorld(), m = makeUnitMesh(); f.unitMeshes.set(1, m);
     f._syncUnit(base({ moving: true, heading: 1.2 }), false, false);   // 无 feel
-    ok(m.body.rotation.z !== 0.1, '无 feel 时回落到原有硬编码步频');
-    ok(Math.abs(m.body.rotation.z) <= 0.035, '回落步频幅度仍在原范围内');
+    ok(m.body.rotation.z === 0, '无feel且无实际位移时不原地滑步');
+    ok(Math.abs(m.body.rotation.z) <= 0.035, '静态步态幅度保持有限');
   }
   {
     // 起手 / 后坐：同一攻击状态下，feel 包络改变前冲位移
-    const mkAtk = (feel) => {
+    const mkAtk = (feel, strike = null) => {
       const f = makeWorld(), m = makeUnitMesh(); f.unitMeshes.set(1, m);
-      f._syncUnit(base({ state: 'attack', atkcd: 1, atkTimer: 0.85, feel }), false, false);
+      f._syncUnit(base({ state: 'attack', atkcd: 1, atkTimer: 0.85, feel, strike }), false, false);
       return m.body.position.x;
     };
     const noFeel = mkAtk(undefined);
-    const windup = mkAtk({ facing: 0, step: 0, windup: 0.22, recoil: 0 });
+    const windup = mkAtk({ facing: 0, step: 0, windup: 0.22, recoil: 0 }, {remaining:.1});
     const recoil = mkAtk({ facing: 0, step: 0, windup: 0, recoil: 1 });
     ok(windup < noFeel, '起手蓄力时向后拉');
     ok(recoil > noFeel, '开火后坐时向前冲');

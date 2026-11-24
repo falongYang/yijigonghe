@@ -1,0 +1,126 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "motions": [
+      {
+        "id": 2000,
+        "type": "worker",
+        "action": "harvest",
+        "attack": 0,
+        "work": 0.9927248649942302,
+        "stride": 0
+      },
+      {
+        "id": 2001,
+        "type": "worker",
+        "action": "carry",
+        "attack": 0,
+        "work": 0,
+        "stride": 0
+      },
+      {
+        "id": 2002,
+        "type": "s2",
+        "action": "attack",
+        "attack": -0.2625,
+        "work": 0,
+        "stride": 0
+      },
+      {
+        "id": 2003,
+        "type": "s2",
+        "action": "attack",
+        "attack": 0.5248,
+        "work": 0,
+        "stride": 0
+      },
+      {
+        "id": 2004,
+        "type": "s3",
+        "action": "stunned",
+        "attack": 0,
+        "work": 0,
+        "stride": 0
+      },
+      {
+        "id": 2005,
+        "type": "worker",
+        "action": "build",
+        "attack": 0,
+        "work": 0.9927248649942302,
+        "stride": 0
+      }
+    ],
+    "constructionScale": 0.47200000000000003,
+    "pauseFrozen": true,
+    "reduced": {
+      "hit": 0,
+      "shake": 0,
+      "emissive": 0
+    },
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "motions": [
+      {
+        "id": 2000,
+        "type": "worker",
+        "action": "harvest",
+        "attack": 0,
+        "work": 0.9728432590569482,
+        "stride": 0
+      },
+      {
+        "id": 2001,
+        "type": "worker",
+        "action": "carry",
+        "attack": 0,
+        "work": 0,
+        "stride": 0
+      },
+      {
+        "id": 2002,
+        "type": "s2",
+        "action": "attack",
+        "attack": -0.2625,
+        "work": 0,
+        "stride": 0
+      },
+      {
+        "id": 2003,
+        "type": "s2",
+        "action": "attack",
+        "attack": 0.5248,
+        "work": 0,
+        "stride": 0
+      },
+      {
+        "id": 2004,
+        "type": "s3",
+        "action": "stunned",
+        "attack": 0,
+        "work": 0,
+        "stride": 0
+      },
+      {
+        "id": 2005,
+        "type": "worker",
+        "action": "build",
+        "attack": 0,
+        "work": 0.9728432590569482,
+        "stride": 0
+      }
+    ],
+    "constructionScale": 0.47200000000000003,
+    "pauseFrozen": true,
+    "reduced": {
+      "hit": 0,
+      "shake": 0,
+      "emissive": 0
+    },
+    "errors": []
+  }
+]
