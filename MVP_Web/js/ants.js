@@ -122,7 +122,8 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
   const torsoBounds = new THREE.Box3();
   for (const part of parts) if (part) { part.computeBoundingBox(); torsoBounds.union(part.boundingBox); }
   const torsoSize = torsoBounds.getSize(V(0, 0, 0));
-  const profile = { worker: [1, .38, .32], soldier2: [1.15, .45, .38], soldier3: [1.4, .65, .45] }[caste];
+  const domainProfile = caste === 'soldier' ? {air:[1.1,.40,.35],sea:[1.2,.55,.32],underground:[1.1,.45,.30]}[domain] : null;
+  const profile = domainProfile || { worker: [1, .38, .32], soldier2: [1.15, .45, .38], soldier3: [1.4, .65, .45] }[caste];
   const workerLength = (1.16 + .62 * 1.28 + .70 + .30 + hr * .34) * size;
   const shapeScale = profile ? V(workerLength * profile[0] / torsoSize.x,
     workerLength * profile[2] / torsoSize.y, workerLength * profile[1] / torsoSize.z) : V(1, 1, 1);
@@ -138,6 +139,7 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
       const leg = [cyl(V(bx, 0.0, side * 0.20 * S), knee, 0.055 * S, 0.045 * S),
         cyl(knee, ankle, 0.045 * S, 0.03 * S), cyl(ankle, foot, 0.03 * S, 0.012 * S)];
       for (const g of leg) { g.userData.antHinge = [bx, 0, side * 0.20 * S, (i + (side > 0 ? 1 : 0)) % 2 + 1]; parts.push(g); }
+      if (domain === 'sea') parts.push(hinged(blob(foot.x,foot.y,foot.z,.18*S,1.1,.18,1.8,8),V(bx,0,side*.20*S),(i+(side>0?1:0))%2+1));
     }
   }
   // 触角：每侧两段弯曲上扬
@@ -183,17 +185,8 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
   }
 
   // —— 四域环境特征 ——
-  if (domain === 'air') {
-    // 飞行蚁：两对半透明膜翅 + 翅脉
-    for (const side of [-1, 1]) {
-      for (const pp of [0.06, -0.34]) {
-        const w = blob((0.02 + pp) * S, 0.42 * S, side * 0.36 * S, 0.46 * S, 2.0, 0.10, 0.62, 8);
-        parts.push(w);
-        parts.push(cyl(V((0.02 + pp) * S, 0.43 * S, side * 0.18 * S), V((0.02 + pp - 0.30) * S, 0.40 * S, side * 0.52 * S), 0.012 * S, 0.005 * S));
-        parts.push(cyl(V((0.02 + pp) * S, 0.43 * S, side * 0.18 * S), V((0.02 + pp + 0.22) * S, 0.40 * S, side * 0.56 * S), 0.012 * S, 0.005 * S));
-      }
-    }
-  } else if (domain === 'sea') {
+  // 空军膜翅由world共享几何叠加两对，避免静态与动态翅膀重复。
+  if (domain === 'sea') {
     // 水栖蚁：尾鳍（带鳍条）+ 背鳍（流线型）
     const tailX = gasterX - 0.5 * S;
     parts.push(blob(tailX, 0.04 * S, 0, 0.30 * S, 0.5, 0.95, 1.5, 8));
@@ -267,6 +260,7 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
     caste,
     domain,
     torsoSize: torsoSize.multiply(V(sx, sy, sz)),
+    workerLength: workerLength * renderScale,
     headPivot: headPivot.multiply(V(sx,sy,sz)),
     stanceHeight: 0.44 * S * sy,
     eyes: [

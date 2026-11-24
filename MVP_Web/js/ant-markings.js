@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {DOMAIN_MARKS} from './domain-visuals.js';
 
 /** Shared per-geometry dorsal mask; no extra mesh, texture or draw call. */
 export function markAntBack(source, nest = false) {
@@ -63,4 +64,16 @@ export function buildFactionRing(enemy = false) {
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.computeVertexNormals();
   arc.dispose();return geo;
+}
+
+export function buildDomainRing(enemy, domain) {
+  const ring=buildFactionRing(enemy);
+  const flat=ring.index?ring.toNonIndexed():ring;
+  const points=(DOMAIN_MARKS[domain]||DOMAIN_MARKS.land).points;
+  const shape=new THREE.Shape(points.map(([x,y])=>new THREE.Vector2(x,y)));
+  const glyph=new THREE.ShapeGeometry(shape);
+  const glyphFlat=glyph.toNonIndexed();
+  const positions=[...flat.getAttribute('position').array,...glyphFlat.getAttribute('position').array];
+  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.computeVertexNormals();
+  ring.dispose();if(flat!==ring)flat.dispose();glyph.dispose();glyphFlat.dispose();return geometry;
 }

@@ -1,0 +1,39 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "privacy": {
+        "neverSpawned": true,
+        "hiddenFxSuppressed": true,
+        "revealed": true,
+        "hiddenAgain": true,
+        "noRaycast": true,
+        "noHiddenTracer": true,
+        "noCorpse": true,
+        "dryNoWater": true,
+        "wetRippleOnly": true,
+        "airGroundShadow": true
+      },
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "privacy": {
+        "neverSpawned": true,
+        "hiddenFxSuppressed": true,
+        "revealed": true,
+        "hiddenAgain": true,
+        "noRaycast": true,
+        "noHiddenTracer": true,
+        "noCorpse": true,
+        "dryNoWater": true,
+        "wetRippleOnly": true,
+        "airGroundShadow": true
+      },
+      "errors": []
+    }
+  ],
+  "stimuli": []
+}

@@ -3,6 +3,7 @@
  * 对 sim 状态只读；新增表现侧反馈只改本文件。
  * 契约：新增事件若需呈现，在此加一个 case；不要改已有 case 的字段读取。
  */
+import {pointVisualVisible} from './domain-visuals.js';
 const ABILITY_NAMES = {
   a_frenzy: '狂暴', a_harden: '甲壳硬化', a_acidpool: '酸液覆盖', a_whirl: '涡卷',
   a_venom: '毒雾', a_dive: '俯冲轰炸', a_bomb: '滑翔轰炸', a_burrow: '钻地突袭',
@@ -16,6 +17,7 @@ export function viewListener(ctx) {
   let lastAlarm = -Infinity;  // 巢室告急日志提升为 HUD 高危提示的节流（初值 -Infinity：开局首条告警不被误拦）
   let lastCrit = -Infinity;   // 克制 / 重创 3D 爆闪节流，避免大规模会战每帧叠特效
   return (t, p) => {
+    if(['dmg','death','ability'].includes(t) && p.side!==SIDES.PLAYER && p.victim!==SIDES.PLAYER && !pointVisualVisible(game?.sim,p))return;
     switch (t) {
       case 'log': {
         ui.addLog(p);

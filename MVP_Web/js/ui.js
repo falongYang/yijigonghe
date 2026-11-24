@@ -13,6 +13,7 @@ import { SIDES, UNIT_INTENT } from './rts.js';
 import { Sound } from './audio.js';
 import { drawScouting } from './scouting.js';
 import { BattlefieldAtlas } from './atlas.js';
+import {unitVisualVisible,DOMAIN_MARKS} from './domain-visuals.js';
 import { timelineHTML, victoryReason } from './battle-report.js';
 import { Profile, cleanName, fmtTime, summary } from './profile.js';
 
@@ -1963,7 +1964,10 @@ export class UI {
       title.textContent = BUILDINGS[b.type].name + '（敌方）';
       body.innerHTML = `<div class="kv"><span>耐久</span><b>${Math.ceil(b.hp)}/${b.maxHp}</b></div>`;
     } else if (s.selected.size > 0) {
-      const units = [...s.selected].map(id => s.getUnit(id)).filter(Boolean);
+      const units = [...s.selected].map(id => s.getUnit(id)).filter(u=>u&&unitVisualVisible(u));
+      if(!units.length) {
+        title.textContent='目标已失去视野';body.innerHTML='<div class="muted">重新发现目标后可查看状态。</div>';this._unitKey=null;return;
+      }
       const counts = {};
       for (const u of units) counts[u.type] = (counts[u.type] || 0) + 1;
       // 兵种能力键（取第一个战斗单位的 ability）
@@ -2040,7 +2044,7 @@ export class UI {
     const armorCN = { soft: '软甲', chitin: '几丁', armored: '重甲', flying: '飞行', shell: '甲壳' };
     const dtypeCN = { bite: '撕咬', acid: '酸液', sting: '毒针', pierce: '穿刺', bomb: '轰炸', psi: '灵能' };
     const stateCN = { idle: '待命', move: '移动', attack: '交战', attackmove: '攻击移动', harvest: '采集中', return: '返巢卸货', repair: '维修中' };
-    const dom = DOMAINS[u.domain] ? DOMAINS[u.domain].key : u.domain;
+    const dom = DOMAIN_MARKS[u.domain]?.label || u.domain;
     const lv = u.level || 1;
     const need = lv < MAX_LEVEL ? (XP_PER_LEVEL[lv + 1] || 0) : 0;
     const xpPct = need ? Math.min(100, Math.round((u.xp || 0) / need * 100)) : 100;
@@ -2148,6 +2152,8 @@ export class UI {
         <div><span>护甲</span><b>${armorCN[e.armor] || e.armor}</b></div><div><span>携带</span><b>${e.carry || '—'}</b></div>
       </div>
       <div class="unit-weapon">${combatTags(def).join(' / ')} · ${w.name || '—'} · ${dtypeCN[e.dtype] || e.dtype}${e.splash ? ` · 溅射 ${e.splash}` : ''}</div>
+      <div class="kv"><span>采集权限</span><b>${def.role==='econ' ? `${DOMAINS[u.domain]?.key || u.domain}资源` : '不可采集'}</b></div>
+      <div class="kv"><span>武器对空</span><b>${w.air ? '可对空' : '不可对空（武器无对空权限）'}</b></div>
       ${counter}
       ${traitsHtml}
       ${terrainHtml}
@@ -2484,7 +2490,7 @@ export class UI {
       g.fillRect(toX(b.x) - sz / 2, toY(b.z) - sz / 2, sz, sz);
     }
     for (const u of s.units) {
-      if (u.side === SIDES.ENEMY && u.type !== 'hq' && !u.visible) continue;
+      if (!unitVisualVisible(u)) continue;
       g.fillStyle = u.side === SIDES.PLAYER
         ? (s.selected.has(u.id) ? '#ffffff' : '#9fe8ff')
         : '#ff5a3a';

@@ -1,8 +1,9 @@
 import { MAP, SIDES, UNITS, DOMAINS, BUILDINGS, RESOURCES, TERRAIN } from './rts.js';
 import { drawScouting } from './scouting.js';
 import { timelineHTML, timeLabel } from './battle-report.js';
+import {unitVisualVisible} from './domain-visuals.js';
 const COLORS = { land:'#b8ca83', sea:'#64c8e0', air:'#d0baff', underground:'#d4a66e' };
-export function atlasVisible(entity) { return entity.side === SIDES.PLAYER || entity.type === 'hq' || entity.visible === true; }
+export function atlasVisible(entity) { return entity.type === 'hq' || (entity.domain ? unitVisualVisible(entity) : entity.side === SIDES.PLAYER || entity.visible === true); }
 export function atlasPoint(clientX, clientY, rect) {
   if (!(rect.width > 0) || !(rect.height > 0)) return {x:0,z:0};
   const x = Math.max(0,Math.min(1,(clientX-rect.left)/rect.width));

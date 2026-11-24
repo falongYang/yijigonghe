@@ -12,8 +12,9 @@ import { ERAS } from './data.js';
 import { FX_BUILDERS } from './fx.js';
 import { installLocomotion, updateLocomotion } from './locomotion.js';
 import { buildAntGeometry, buildBuildingGeometry } from './ants.js';
-import { markAntBack, installTeamTint, buildFactionRing } from './ant-markings.js';
+import { markAntBack, installTeamTint, buildFactionRing, buildDomainRing } from './ant-markings.js';
 import { advanceUnitMotion } from './unit-motion.js';
+import { unitVisualVisible, isWaterTerrain, pointVisualVisible } from './domain-visuals.js';
 import { CAM_DIST_MIN, CAM_DIST_MAX, VIEW_PRESETS, focusDistance } from './camera-focus.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -814,8 +815,16 @@ export class World {
     const tr = (sim && typeof sim.activeTracers === 'function') ? sim.activeTracers() : null;
     if (!tr) { if (this._tracerMeshes.size) this._clearTracers(); return; }
     const seen = new Set();
+    const hiddenTargets=new Set((sim.units||[]).filter(u=>!unitVisualVisible(u)).map(u=>u.id));
+    const targetsByTracer=new Map((sim.projectiles||[]).map(p=>[p.tracer,p.targetId]));
     for (const r of tr) {
       if (!r || !r.from || !r.to) continue;
+      if(hiddenTargets.has(targetsByTracer.get(r)))continue;
+      if(sim.scouting?.isVisible) {
+        let visible=true;
+        for(let i=0;i<=4;i++)if(!sim.scouting.isVisible(r.from.x+(r.to.x-r.from.x)*i/4,r.from.z+(r.to.z-r.from.z)*i/4)){visible=false;break;}
+        if(!visible)continue;
+      }
       let m = this._tracerMeshes.get(r);
       if (!m) { m = this._makeTracer(r); this._tracerMeshes.set(r, m); }
       const k = Math.max(0, Math.min(1, r.t / r.life));
@@ -1167,6 +1176,10 @@ export class World {
     this.barFillGeo = new THREE.PlaneGeometry(3.0, 0.42);
     this.ringGeo = new THREE.RingGeometry(2.4, 3.0, 32);
     this.factionGeos = { friendly: buildFactionRing(), enemy: buildFactionRing(true) };
+    this.domainGeos = Object.fromEntries(['land','air','sea','underground'].flatMap(domain=>[false,true].map(enemy=>[`${domain}|${enemy}`,buildDomainRing(enemy,domain)])));
+    const sign=new THREE.Shape([new THREE.Vector2(-.18,.8),new THREE.Vector2(.18,.8),new THREE.Vector2(.1,-.2),new THREE.Vector2(-.1,-.2)]);
+    const dot=new THREE.Shape([new THREE.Vector2(-.16,-.4),new THREE.Vector2(.16,-.4),new THREE.Vector2(.16,-.7),new THREE.Vector2(-.16,-.7)]);
+    this.revealGeo=new THREE.ShapeGeometry([sign,dot]);
   }
 
   // ---------------------------------------------------------------- 品种/纪元
@@ -1978,7 +1991,7 @@ export class World {
   /** 渲染 sim 当帧产生的战斗/技能特效（此前被主循环丢弃，是战斗不可见的根因）。 */
   consumeEffects(sim) {
     if (!sim.effects.length) return;
-    for (const e of sim.effects) this.addEffect(e.type, e.pos, e.opts);
+    for (const e of sim.effects) if(pointVisualVisible(sim,e.pos)) this.addEffect(e.type, e.pos, e.opts);
     sim.effects.length = 0;
   }
 
@@ -2018,13 +2031,18 @@ export class World {
     const group = new THREE.Group();
     group.add(body);
     const factionGeo = this.factionGeos[u.side === SIDES.PLAYER ? 'friendly' : 'enemy'];
-    const factionRing = new THREE.Mesh(factionGeo, new THREE.MeshBasicMaterial({
+    const factionRing = new THREE.Mesh(this.domainGeos[`${u.domain}|${u.side !== SIDES.PLAYER}`] || factionGeo, new THREE.MeshBasicMaterial({
       color: u.side === SIDES.PLAYER ? 0x7ef0ff : 0xffb070,
       side: THREE.DoubleSide, transparent: true, opacity: .85, depthWrite: false,
     }));
     factionRing.rotation.x = -Math.PI / 2; factionRing.position.y = .1;
     factionRing.scale.setScalar((RING_R[u.caste] || 2.6) / 2.7 * .72);
     factionRing.raycast = () => {}; group.add(factionRing);
+    let revealIcon=null;
+    if(u.domain==='underground') {
+      revealIcon=new THREE.Mesh(this.revealGeo,new THREE.MeshBasicMaterial({color:0xb8dfff,depthTest:false,depthWrite:false,side:THREE.DoubleSide}));
+      revealIcon.position.y=UNIT_HEIGHT[u.caste]||5.2;revealIcon.visible=false;revealIcon.raycast=()=>{};group.add(revealIcon);
+    }
 
     // 贴地软阴影：每个单位脚下一块低成本半透圆盘，让蚁体「落」在地面上而非悬空
     const shadow = new THREE.Mesh(this._shadowGeo, new THREE.MeshBasicMaterial({ color: 0x0a0a06, transparent: true, opacity: 0.30, depthWrite: false }));
@@ -2052,9 +2070,9 @@ export class World {
     // 地下单位「出土/入土」土堆：潜行时地面留一个微微隆起的土丘，破土瞬间收拢
     let mound = null;
     if (u.domain === 'underground') {
-      mound = new THREE.Mesh(new THREE.SphereGeometry(1.9, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2),
-        new THREE.MeshStandardMaterial({ color: 0x5a4a34, roughness: 1, transparent: true, opacity: 0.85 }));
-      mound.scale.set(1, 0.34, 1);
+      mound = new THREE.Mesh(new THREE.RingGeometry(1.6,1.9,24,1,.4,Math.PI*2-.8),
+        new THREE.MeshBasicMaterial({ color: 0xd4a66e, side:THREE.DoubleSide, transparent: true, opacity: 0.85, depthWrite:false }));
+      mound.rotation.x=-Math.PI/2;
       mound.position.y = 0.06;
       mound.visible = false;
       mound.raycast = () => {};
@@ -2076,15 +2094,14 @@ export class World {
     // 飞行蚁：叠加一对可独立扇动的半透明膜翅（按几何尺度定位，随身体呼吸/前冲一同运动）
     let wings = null;
     if (u.domain === 'air') {
-      const sp = u.side === SIDES.PLAYER ? this.playerSp : this.enemySp;
-      const castScale = { worker: 1.0, soldier: 1.22, soldier2: 1.18, soldier3: 1.5, queen: 1.7 }[u.caste] || 1.0;
-      const Sg = (0.42 + sp.lenMm / 22) * castScale;
+      const length = geo.userData.workerLength;
       const pivot = new THREE.Group();
-      for (const side of [-1, 1]) {
+      for (const side of [-1, 1]) for(const pair of [0,1]) {
         const wm = new THREE.Mesh(this._wingGeo, this._wingMat);
-        wm.scale.set(1.85 * Sg, 0.10 * Sg, 1.0 * Sg);
-        wm.position.set(0.02 * Sg, 0.46 * Sg, side * 0.34 * Sg);
+        wm.scale.set((pair ? .30 : .42)*length, .015*length, .267*length);
+        wm.position.set((pair?-.18:.12)*length, geo.userData.torsoSize.y*.5, side*.435*length);
         wm.rotation.y = side * 0.18;
+        wm.userData.wingSide=side;
         wm.castShadow = false; wm.receiveShadow = false;
         wm.raycast = () => {};   // 翅不参与拾取
         pivot.add(wm);
@@ -2163,7 +2180,7 @@ export class World {
     group.position.set(u.x, this._groundY(u.x, u.z), u.z);
     this.scene.add(group);
     this.unitMeshes.set(u.id, { group, body, bar, fill, ring, factionRing, eliteRing, statusRing, vetRing, cmdRing, alertRing,
-      pips: null, wings, cargo, mound, shadow,
+      pips: null, wings, cargo, mound, shadow, revealIcon,
       burrowMix: u.burrowed ? 1 : 0, side: u.side, caste: u.caste, bodyIsClone: isClone, accent, spawnAt: this.time,
       heading: u.heading || 0, bank: 0, knock: 0, hitEnv: 0, hitColor: 0xffffff, vetTier: 0, cmdSeq: 0,
       moraleK: 1, intentKey: 'hold' });
@@ -2180,10 +2197,12 @@ export class World {
     this.unitMeshes.delete(id);
     const i = this.pickables.indexOf(m.body);
     if (i >= 0) this.pickables.splice(i, 1);
+    if (m.group?.visible === false) { this._disposeUnitMesh(m); return; }
     // 演出期间隐藏血条 / 选择环 / 状态环 / 货载等 UI 层，避免穿插穿帮
     if (m.bar) m.bar.visible = false;
     if (m.ring) m.ring.visible = false;
     if (m.factionRing) m.factionRing.visible = false;
+    if (m.revealIcon) m.revealIcon.visible = false;
     if (m.eliteRing) m.eliteRing.visible = false;
     if (m.statusRing) m.statusRing.visible = false;
     if (m.vetRing) m.vetRing.visible = false;
@@ -2256,6 +2275,7 @@ export class World {
     if (m.fill) m.fill.material.dispose();
     if (m.ring) m.ring.material.dispose();
     if (m.factionRing) m.factionRing.material.dispose();
+    if (m.revealIcon) m.revealIcon.material.dispose();
     if (m.eliteRing) m.eliteRing.material.dispose();
     if (m.bar) m.bar.children[0].material.dispose();   // 血条底
     if (m.pips) {                            // 5 颗星点共享一份 pipGeo，只 dispose 一次
@@ -2383,7 +2403,7 @@ export class World {
       if (m.mound) {
         m.mound.visible = m.burrowMix > 0.06;
         m.mound.position.y = -y + 0.06;   // 抵消 group 下沉，土丘始终贴地
-        m.mound.scale.set(1, 0.34 + 0.22 * (1 - m.burrowMix), 1);
+        m.mound.scale.setScalar(1);
         m.mound.material.opacity = 0.85 * m.burrowMix;
       }
     }
@@ -2423,7 +2443,8 @@ export class World {
     m.heading += dh * Math.min(1, this._frameDt * 11);
     m.group.rotation.y = m.heading;
     // 行进中转向时整体侧倾（视觉转弯倾摆），静止回正；死亡演出时由 _updateDying 覆盖
-    const bankTarget = u.moving ? clamp(-dh * 9, -0.34, 0.34) : 0;
+    const bankLimit = u.domain === 'air' ? Math.PI/15 : .34;
+    const bankTarget = u.moving && !u.stunT ? clamp(-dh * 9, -bankLimit, bankLimit) : 0;
     m.bank += (bankTarget - m.bank) * Math.min(1, this._frameDt * 8);
     m.group.rotation.z = m.bank;
     // 潜行下沉时把血条/光环/等级星点抬回地面；出土后复位，避免 UI 一起钻进土里
@@ -2446,6 +2467,7 @@ export class World {
     const burrowFade = isUg ? (1 - m.burrowMix * 0.9) : 1;
     m.body.material.opacity = fullOp * fade * burrowFade;
     m.body.material.transparent = isUg || age < 0.32;
+    m.body.visible = !(isUg && m.burrowMix > .7 && !u.revealed);
 
     // —— 呼吸 + 行走腿部起伏 + 攻击前冲（受击顿帧期间冻结姿态，产生「打中了一下」的停顿感） ——
     const animK = 1 - hitstopK;
@@ -2496,9 +2518,9 @@ export class World {
     if (m.wings) {
       const rate = u.moving ? 34 : 19;
       const amp = u.moving ? 0.78 : 0.5;
-      m.wings.rotation.x = Math.sin(this.time * rate + (u.id % 11)) * amp;
+      for(const wing of m.wings.children) wing.rotation.x = wing.userData.wingSide * Math.sin(this.time * rate + (u.id % 11)) * amp;
     }
-    if (u.domain === 'sea') {
+    if (u.domain === 'sea' && isWaterTerrain(u)) {
       m.body.rotation.z += Math.sin(this.time * 3 + u.id) * (u.moving ? 0.2 : 0.1);
     }
 
@@ -2647,6 +2669,8 @@ export class World {
     if (m.shadow) {
       if (u.domain === 'air') {
         const h = Math.max(0, m.group.position.y);
+        m.shadow.position.y=.05-y;
+        if(m.factionRing)m.factionRing.position.y=.1-y;
         m.shadow.scale.setScalar((RING_R[u.caste] || 2.6) * 1.15 * (1 + h * 0.05));
         m.shadow.material.opacity = 0.30 * clamp(1 - h * 0.045, 0.08, 1);
       } else if (u.domain === 'underground') {
@@ -2658,17 +2682,21 @@ export class World {
     }
     // 移动踏尘 / 水波 / 气泡尾迹：仅在单位移动且未潜地时，按每单位节流（约每 0.32s 一次）生成，
     // 避免每帧刷特效导致画面杂乱与性能浪费；空域单位悬空 >3 时留气泡尾迹，近水/水陆单位留涟漪，其余留尘土。
-    if (!this._motionFrozen && motion.moving && u.domain !== 'underground') {
+    if (!this._motionFrozen && motion.moving && unitVisualVisible(u) && u.domain !== 'underground') {
       m._footT = (m._footT || 0) - (this._frameDt || 0.016);
       if (m._footT <= 0) {
-        m._footT = 0.32;
-        if (u.domain === 'air') { if (m.group.position.y > 3) this._footBubble(u.x, u.z); }
-        else if (u.terrain === 'water' || u.terrain === 'shore') this._footRipple(u.x, u.z);
+        m._footT = isWaterTerrain(u) ? .4 : .32;
+        if (u.domain === 'air') { /* 飞行不生成水泡。 */ }
+        else if (isWaterTerrain(u)) this._footRipple(u.x, u.z);
         else this._footDust(u.x, u.z);
       }
     }
     m.bar.quaternion.copy(this.camera.quaternion);
     m.bar.quaternion.premultiply(m.group.quaternion.clone().invert());
+    if(m.revealIcon) {
+      m.revealIcon.visible=!!u.revealed;
+      m.revealIcon.quaternion.copy(this.camera.quaternion).premultiply(m.group.quaternion.clone().invert());
+    }
     m.hasSyncedPose = true;
   }
 
@@ -2848,6 +2876,10 @@ export class World {
     const priorityBars = [];
     const recentBars = [];
     for (const u of sim.units) {
+      if (!unitVisualVisible(u)) {
+        const hidden=this.unitMeshes.get(u.id);if(hidden)hidden.group.visible=false;
+        continue;
+      }
       if (!this.unitMeshes.has(u.id)) this.spawnUnit(u);
       const selected = sim.selected.has(u.id);
       const isTarget = targetIds.has(u.id);
@@ -2858,7 +2890,7 @@ export class World {
         mesh.bar.quaternion.copy(this.camera.quaternion).premultiply(mesh.group.quaternion.clone().invert());
       }
       const mh = this.unitMeshes.get(u.id);
-      mh.group.visible = u.side !== SIDES.ENEMY || !!u.visible;   // 超视距敌方隐藏
+      mh.group.visible = unitVisualVisible(u);
       if (mh.group.visible && mh.bar.visible) {
         (selected || isTarget ? priorityBars : recentBars).push(mh);
       }
@@ -2880,23 +2912,7 @@ export class World {
     this._syncRally(sim);
     this._syncOrders(sim);
     if (!frozen) {
-      // 移动扬尘：每 ~0.1s 抽样若干正在移动的非飞行单位，低画质时减少生成
-      const dustCap = this._quality >= 2 ? 5 : (this._quality === 1 ? 2 : 0);
-      this._footAcc += 0.0166;
-      if (this._footAcc >= 0.1) {
-        this._footAcc = 0;
-        let n = 0;
-        for (const u of sim.units) {
-          if (n >= dustCap) break;
-          if (u.moving && u.domain !== 'air' && Math.random() < 0.22) {
-            const q = this._zones ? zoneAt(this._zones, u.x, u.z) : null;
-            if (q && q.type === 'mire') this._footBubble(u.x, u.z);
-            else if (q && q.type === 'water') this._footRipple(u.x, u.z);
-            else this._footDust(u.x, u.z);
-            n++;
-          }
-        }
-      }
+      // 脚步统一由_syncUnit按真实位移节流，避免旧抽样循环重复生成水波。
       // 受损冒烟：血量偏低的单位/建筑间歇飘出烟粒，作为持续受损反馈
       this._smokeAcc += 0.0166;
       if (this._smokeAcc >= 0.42 && this._quality >= 1) {
@@ -2904,7 +2920,7 @@ export class World {
         let s = 0;
         for (const u of sim.units) {
           if (s >= 3) break;
-          if (u.hp / u.maxHp < 0.4 && Math.random() < 0.5) { this.addEffect('smoke', { x: u.x, y: this._groundY(u.x,u.z) + 2.6, z: u.z }); s++; }
+          if (unitVisualVisible(u) && !u.burrowed && u.hp / u.maxHp < 0.4 && Math.random() < 0.5) { this.addEffect('smoke', { x: u.x, y: this._groundY(u.x,u.z) + 2.6, z: u.z }); s++; }
         }
         for (const b of sim.buildings) {
           if (s >= 5) break;
@@ -2913,7 +2929,7 @@ export class World {
           const smokeP = (vs && Number.isFinite(vs.smoke))
             ? 0.15 + clamp(Number(vs.smoke), 0, 1) * 0.62
             : (b.hp / b.maxHp < 0.5 ? 0.5 : 0);
-          if (b.state !== 'constructing' && smokeP > 0 && Math.random() < smokeP) {
+          if ((b.side === SIDES.PLAYER || b.visible===true) && b.state !== 'constructing' && smokeP > 0 && Math.random() < smokeP) {
             this.addEffect('smoke', { x: b.x, y: this._groundY(b.x,b.z) + b.size * 0.7, z: b.z }); s++;
           }
         }
