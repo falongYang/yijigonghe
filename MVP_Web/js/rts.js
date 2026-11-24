@@ -93,6 +93,7 @@ export function zoneAt(zones, x, z) {
 
 /** 中立信息素井：避开深水、靠近战线中轴的争夺点；部分章节 2 个。 */
 export function mapWells(cfg) {
+  if (Array.isArray(cfg?.wells)) return cfg.wells.map(w => ({ ...w }));
   const seed = _seedOf(cfg);
   const cand = [[0, 0], [-34, 6], [34, -6], [0, 24], [0, -24], [-46, -18], [46, 18],
     [-68, 34], [68, -34], [-70, -6], [70, 6], [0, 48], [0, -48], [-40, 44], [40, -44]];
@@ -125,6 +126,7 @@ export const WELL = { rate: 1.5, capture: 0.075 };  // 归属方每秒信息素 
 /** 战术掩体（可破坏）：避开水域/双方巢区/资源点/信息素井，确定性散布 5 个岩石或断木。
  *  作为中立阻挡物——单位无法直接穿过（sim 软碰撞绕行），可被主动攻击摧毁，摧毁后通路/视野改变。 */
 export function mapObstacles(cfg) {
+  if (Array.isArray(cfg?.obstacles)) return cfg.obstacles.map(o => ({ ...o }));
   const seed = _seedOf(cfg);
   const waters = (cfg && cfg.water) || [];
   const nodes = (cfg && cfg.nodes) || [];

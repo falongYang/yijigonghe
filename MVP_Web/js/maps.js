@@ -78,6 +78,7 @@ export const MAP_THEMES = MAP_RULES.map((rules, i) => {
 // 遭遇战默认地图（取第 0 章配置）
 export const SKIRMISH_MAP = MAP_THEMES[0];
 export function getMapConfig(mode, chapter) {
+  if (mode === 'skirmish' && chapter === 6) return TWIN_WINGS_CANDIDATE;
   if (mode === 'campaign' && chapter != null) return MAP_THEMES[chapter % MAP_THEMES.length];
   return SKIRMISH_MAP;
 }
@@ -505,3 +506,27 @@ export function minimapZonesFor(mode, chapter) {
   return { edge: { w: MAP.W, h: MAP.H }, water, hazards, features };
 }
 
+
+
+// Opt-in candidate: #auto?sp=SP01&m=skirmish&c=6. Campaign and default remain unchanged.
+export const TWIN_WINGS_CANDIDATE = {
+  ...SKIRMISH_MAP,
+  name: '焦土双翼（候选）', tag: '独立规则候选',
+  desc: '对称双翼资源布局；水盘不阻断陆路，中央单井需主动争夺。',
+  water: [{ x: -58, z: 16, r: 14 }, { x: 58, z: -16, r: 14 }],
+  nodes: [
+    { x: -12, z: 26, amt: 560, domain: 'land', res: 'bio' },
+    { x: 12, z: -26, amt: 560, domain: 'land', res: 'bio' },
+    { x: 0, z: 0, amt: 900, domain: 'land', res: 'bio' },
+    { x: -58, z: 16, amt: 640, domain: 'sea', res: 'bio' },
+    { x: 58, z: -16, amt: 640, domain: 'sea', res: 'bio' },
+    { x: -42, z: -40, amt: 520, domain: 'air', res: 'bio' },
+    { x: 42, z: 40, amt: 520, domain: 'air', res: 'bio' },
+    { x: -44, z: 10, amt: 700, domain: 'underground', res: 'min' },
+    { x: 44, z: -10, amt: 700, domain: 'underground', res: 'min' },
+  ],
+  wells: [{ id: 'well0', name: '信息素井', x: 14, z: 0, r: 11 }],
+  obstacles: [[-24,18],[24,-18],[-24,-18],[24,18]].map(([x,z],i) => ({
+    id: `ob${i}`, x, z, r: 3, kind: 'rock', rot: 0, hp: 166,
+  })),
+};

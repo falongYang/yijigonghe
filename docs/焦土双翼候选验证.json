@@ -1,0 +1,4694 @@
+{
+  "candidate": "焦土双翼（候选）",
+  "entry": "#auto?sp=SP01&m=skirmish&c=6",
+  "coordinates": {
+    "nodes": [
+      {
+        "x": -12,
+        "z": 26,
+        "amt": 560,
+        "domain": "land",
+        "res": "bio"
+      },
+      {
+        "x": 12,
+        "z": -26,
+        "amt": 560,
+        "domain": "land",
+        "res": "bio"
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "amt": 900,
+        "domain": "land",
+        "res": "bio"
+      },
+      {
+        "x": -58,
+        "z": 16,
+        "amt": 640,
+        "domain": "sea",
+        "res": "bio"
+      },
+      {
+        "x": 58,
+        "z": -16,
+        "amt": 640,
+        "domain": "sea",
+        "res": "bio"
+      },
+      {
+        "x": -42,
+        "z": -40,
+        "amt": 520,
+        "domain": "air",
+        "res": "bio"
+      },
+      {
+        "x": 42,
+        "z": 40,
+        "amt": 520,
+        "domain": "air",
+        "res": "bio"
+      },
+      {
+        "x": -44,
+        "z": 10,
+        "amt": 700,
+        "domain": "underground",
+        "res": "min"
+      },
+      {
+        "x": 44,
+        "z": -10,
+        "amt": 700,
+        "domain": "underground",
+        "res": "min"
+      }
+    ],
+    "water": [
+      {
+        "x": -58,
+        "z": 16,
+        "r": 14
+      },
+      {
+        "x": 58,
+        "z": -16,
+        "r": 14
+      }
+    ],
+    "wells": [
+      {
+        "id": "well0",
+        "name": "信息素井",
+        "x": 14,
+        "z": 0,
+        "r": 11
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "ob0",
+        "x": -24,
+        "z": 18,
+        "r": 3,
+        "kind": "rock",
+        "rot": 0,
+        "hp": 166
+      },
+      {
+        "id": "ob1",
+        "x": 24,
+        "z": -18,
+        "r": 3,
+        "kind": "rock",
+        "rot": 0,
+        "hp": 166
+      },
+      {
+        "id": "ob2",
+        "x": -24,
+        "z": -18,
+        "r": 3,
+        "kind": "rock",
+        "rot": 0,
+        "hp": 166
+      },
+      {
+        "id": "ob3",
+        "x": 24,
+        "z": 18,
+        "r": 3,
+        "kind": "rock",
+        "rot": 0,
+        "hp": 166
+      }
+    ]
+  },
+  "mainWidth": 40.7,
+  "sideWidth": 12.7,
+  "gathering": [
+    32.395950364204474,
+    32.395950364204474
+  ],
+  "main": [
+    73.76,
+    73.76
+  ],
+  "routeChecks": 880,
+  "rows": [
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "land",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "land",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "land",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "land",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "land",
+      "target": 4,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "land",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "land",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "land",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400404
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "land",
+      "target": 8,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "land",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "land",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "sea",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "sea",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "sea",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "sea",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "sea",
+      "target": 4,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "sea",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "sea",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "sea",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400404
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "sea",
+      "target": 8,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "sea",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "sea",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "air",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "air",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "air",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "air",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "air",
+      "target": 4,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "air",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "air",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "air",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "air",
+      "target": 8,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "air",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "air",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "underground",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "underground",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "underground",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "underground",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "underground",
+      "target": 4,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "underground",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "underground",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "underground",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "underground",
+      "target": 8,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "underground",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "underground",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 4,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400404
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 8,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "land",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "land",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "land",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "land",
+      "target": 3,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "land",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "land",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "land",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "land",
+      "target": 7,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "land",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400405
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "land",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "land",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "sea",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "sea",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "sea",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "sea",
+      "target": 3,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "sea",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "sea",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "sea",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "sea",
+      "target": 7,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "sea",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400405
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "sea",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "sea",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "air",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "air",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "air",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "air",
+      "target": 3,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "air",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "air",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "air",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "air",
+      "target": 7,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "air",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "air",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "air",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "underground",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "underground",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "underground",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "underground",
+      "target": 3,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "underground",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "underground",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "underground",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "underground",
+      "target": 7,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "underground",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "underground",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "underground",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 3,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 7,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400405
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "initial",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "land",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "land",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "land",
+      "target": 2,
+      "lengths": [
+        46.41095099458331,
+        42.13656392270346
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "land",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "land",
+      "target": 4,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "land",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "land",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "land",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400404
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "land",
+      "target": 8,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "land",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "land",
+      "target": 10,
+      "lengths": [
+        87.78087548503241,
+        83.50648841315257
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "sea",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "sea",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "sea",
+      "target": 2,
+      "lengths": [
+        46.41095099458331,
+        42.13656392270346
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "sea",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "sea",
+      "target": 4,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "sea",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "sea",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "sea",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400404
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "sea",
+      "target": 8,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "sea",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "sea",
+      "target": 10,
+      "lengths": [
+        87.78087548503241,
+        83.50648841315257
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "air",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "air",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "air",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "air",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "air",
+      "target": 4,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "air",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "air",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "air",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "air",
+      "target": 8,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "air",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "air",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "underground",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "underground",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "underground",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "underground",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "underground",
+      "target": 4,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "underground",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "underground",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "underground",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "underground",
+      "target": 8,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "underground",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "underground",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 2,
+      "lengths": [
+        46.41095099458331,
+        42.13656392270346
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 4,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400404
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 8,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 10,
+      "lengths": [
+        87.78087548503241,
+        83.50648841315257
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "land",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "land",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "land",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "land",
+      "target": 3,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "land",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "land",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "land",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "land",
+      "target": 7,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "land",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400405
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "land",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "land",
+      "target": 10,
+      "lengths": [
+        87.83036325568882,
+        83.50648841315257
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "sea",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "sea",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "sea",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "sea",
+      "target": 3,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "sea",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "sea",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "sea",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "sea",
+      "target": 7,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "sea",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400405
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "sea",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "sea",
+      "target": 10,
+      "lengths": [
+        87.83036325568882,
+        83.50648841315257
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "air",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "air",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "air",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "air",
+      "target": 3,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "air",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "air",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "air",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "air",
+      "target": 7,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "air",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "air",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "air",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "underground",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "underground",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "underground",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "underground",
+      "target": 3,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "underground",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "underground",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "underground",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "underground",
+      "target": 7,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "underground",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "underground",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "underground",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 3,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 7,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400405
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "building-added",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 10,
+      "lengths": [
+        87.83036325568882,
+        83.50648841315257
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 4,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400404
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 8,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 4,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400404
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 8,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 4,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 8,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 4,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 8,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 4,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400404
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 8,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 3,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 7,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400405
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 3,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 7,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400405
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 3,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 7,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 3,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 7,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 3,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 7,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400405
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "building-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 4,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400404
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 8,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "land",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 4,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400404
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 8,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "sea",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 4,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 8,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "air",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 4,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 8,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "underground",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 0,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 1,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 3,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 4,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 5,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 6,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 7,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400404
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 8,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "P",
+      "domain": "surfaced",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 3,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 7,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400405
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "land",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 3,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 7,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400405
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "sea",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 3,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 7,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "air",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        72.87478576297839
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        23.220990504282977
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 2,
+      "lengths": [
+        45.88,
+        45.88
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 3,
+      "lengths": [
+        84.8123481575649,
+        84.8123481575649
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        65.24426718110948
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        42.40960268618418
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        95.60007531377786
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 7,
+      "lengths": [
+        71.12365569907104,
+        71.12365569907104
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        56.774769044004046
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        47.968472979656134
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "underground",
+      "target": 10,
+      "lengths": [
+        91.76,
+        91.76
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 0,
+      "lengths": [
+        72.87478576297839,
+        68.54478576297839
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 1,
+      "lengths": [
+        23.220990504282977,
+        18.890990504282975
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 2,
+      "lengths": [
+        45.88,
+        41.550000000000004
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 3,
+      "lengths": [
+        84.9334224392571,
+        80.6126201352757
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 4,
+      "lengths": [
+        65.24426718110948,
+        60.91426718110948
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 5,
+      "lengths": [
+        42.40960268618418,
+        38.07960268618418
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 6,
+      "lengths": [
+        95.60007531377786,
+        91.27007531377787
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 7,
+      "lengths": [
+        71.25598217172832,
+        66.93427962278088
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 8,
+      "lengths": [
+        56.774769044004046,
+        52.44476904400405
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 9,
+      "lengths": [
+        47.968472979656134,
+        43.638472979656136
+      ]
+    },
+    {
+      "change": "obstacle-destroyed",
+      "side": "E",
+      "domain": "surfaced",
+      "target": 10,
+      "lengths": [
+        87.43,
+        83.10000000000001
+      ]
+    }
+  ],
+  "wellProbe": {
+    "owner": "P",
+    "contest": true,
+    "playerProduction": 10.124999999999993
+  },
+  "matches": [
+    {
+      "difficulty": "easy",
+      "seed": 17,
+      "time": 106.3499999999961,
+      "ended": "lose",
+      "harvested": {
+        "P": 2581,
+        "E": 6351
+      },
+      "waves": 1,
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "wellEvents": []
+    },
+    {
+      "difficulty": "easy",
+      "seed": 73,
+      "time": 106.69999999999608,
+      "ended": "lose",
+      "harvested": {
+        "P": 2552,
+        "E": 6279
+      },
+      "waves": 1,
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "wellEvents": []
+    },
+    {
+      "difficulty": "easy",
+      "seed": 211,
+      "time": 109.9999999999959,
+      "ended": "lose",
+      "harvested": {
+        "P": 2146,
+        "E": 6696
+      },
+      "waves": 1,
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "wellEvents": []
+    },
+    {
+      "difficulty": "normal",
+      "seed": 17,
+      "time": 93.59999999999683,
+      "ended": "lose",
+      "harvested": {
+        "P": 1856,
+        "E": 6527
+      },
+      "waves": 2,
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "wellEvents": []
+    },
+    {
+      "difficulty": "normal",
+      "seed": 73,
+      "time": 88.14999999999714,
+      "ended": "lose",
+      "harvested": {
+        "P": 1885,
+        "E": 5541
+      },
+      "waves": 2,
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "wellEvents": []
+    },
+    {
+      "difficulty": "normal",
+      "seed": 211,
+      "time": 92.2999999999969,
+      "ended": "lose",
+      "harvested": {
+        "P": 1827,
+        "E": 6128
+      },
+      "waves": 2,
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "wellEvents": []
+    },
+    {
+      "difficulty": "hard",
+      "seed": 17,
+      "time": 83.09999999999742,
+      "ended": "lose",
+      "harvested": {
+        "P": 1682,
+        "E": 6948
+      },
+      "waves": 2,
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "wellEvents": []
+    },
+    {
+      "difficulty": "hard",
+      "seed": 73,
+      "time": 84.14999999999736,
+      "ended": "lose",
+      "harvested": {
+        "P": 1624,
+        "E": 6914
+      },
+      "waves": 2,
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "wellEvents": []
+    },
+    {
+      "difficulty": "hard",
+      "seed": 211,
+      "time": 85.2999999999973,
+      "ended": "lose",
+      "harvested": {
+        "P": 1624,
+        "E": 7234
+      },
+      "waves": 2,
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "wellEvents": []
+    }
+  ]
+}
