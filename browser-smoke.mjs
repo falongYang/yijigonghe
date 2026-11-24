@@ -20,9 +20,11 @@ await page.evaluate(()=>{
 assert.ok(await page.evaluate(()=>{const g=window.__ANT_EPOCH__.game;return !g.world.keys.w&&!g.shift&&!g.world.dragPan&&!g.world.edge.active;}),'blur releases camera and modifier input');
 assert.ok((await page.locator('#domain-rules').textContent()).includes('侦测'),'help derives domain rules');
 await page.evaluate(()=>{const g=window.__ANT_EPOCH__.game;g.sim.selectedBuilding=g.sim.buildings.find(b=>b.side==='P'&&b.type==='hq').id;});
-await page.waitForTimeout(100);
+await page.waitForFunction(()=>window.__ANT_EPOCH__.game.world.detectionRing?.visible, null, {timeout:10000});
 assert.ok(await page.evaluate(()=>window.__ANT_EPOCH__.game.world.detectionRing?.visible),'selected HQ displays detection radius');
 await page.evaluate(()=>{window.__ANT_EPOCH__.game.sim.selectedBuilding=null;});
+await page.waitForFunction(()=>window.__ANT_EPOCH__.game.world.detectionRing?.visible === false, null, {timeout:10000});
+assert.equal(await page.evaluate(()=>window.__ANT_EPOCH__.game.world.detectionRing.visible),false,'deselect hides detection radius');
 await page.evaluate(()=>{const s=window.__ANT_EPOCH__.game.sim,u=s._makeUnit('P','s2',0,0);s.selected=new Set([u.id]);});
 await page.waitForTimeout(150);
 assert.ok((await page.locator('#sel-body').textContent()).includes('对空'),'selected acid unit card derives anti-air label');
@@ -55,8 +57,12 @@ await page.setViewportSize({width:844,height:390});await page.waitForTimeout(300
 await page.screenshot({path:join(tmpdir(),'yijigonghe-navigation-mobile.png')});
 const separateRows=await page.evaluate(()=>{const a=document.querySelector('#res').getBoundingClientRect(), b=document.querySelector('#topright').getBoundingClientRect();return a.top>=b.bottom;});
 assert.ok(separateRows, 'narrow-screen resources do not overlap controls');
+// Leave a visible ring in the old match to verify reset removes it.
+await page.evaluate(()=>{const g=window.__ANT_EPOCH__.game;g.sim.selected.clear();g.sim.selectedBuilding=g.sim.buildings.find(b=>b.side==='P'&&b.type==='hq').id;});
+await page.waitForFunction(()=>window.__ANT_EPOCH__.game.world.detectionRing?.visible, null, {timeout:10000});
 // Exercise the actual UI hook that starts campaign matches (not #auto alone).
 await page.evaluate(()=>window.__ANT_EPOCH__.game.ui.hooks.onStart('SP01',{mode:'campaign',chapter:1,difficulty:'easy',archetype:'defensive'}));
+assert.equal(await page.evaluate(()=>window.__ANT_EPOCH__.game.world.detectionRing.visible),false,'new match clears previous detection radius');
 assert.ok(await page.evaluate(()=>{const s=window.__ANT_EPOCH__.game.sim;return s.mode==='campaign'&&s.chapter===1&&s.difficulty.id==='easy';}), 'menu selection reaches simulation');
 await page.evaluate(()=>{const {game:g}=window.__ANT_EPOCH__;g.paused=true;g.world.intro=null;document.querySelector('#map-brief').classList.add('hidden');const s=g.sim;const u=s._makeUnit('P','s1',0,0);s.selected.clear();s.selected.add(u.id);s._tl('milestone',0,0,{side:'P',text:'中央高台已建立侦察点'});});
 await page.keyboard.press('h');

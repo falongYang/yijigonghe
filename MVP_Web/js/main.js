@@ -142,6 +142,11 @@ function prefersReducedMotion() {
 
 function startGame(spId, sel = {}) {
   const { mode = 'skirmish', chapter = 0, archetype = null, difficulty = 'normal' } = sel;
+  resetTransientInput(game, world, world.canvas);
+  clearPendingAction(game, world, ui);
+  ui.disarmMinimapOrder?.();
+  document.getElementById('help')?.classList.add('hidden');
+  document.getElementById('end')?.classList.add('hidden');
   Sound.init(); // 首次用户手势：解锁音频
   Sound.startAmbient();   // 蚁巢环境氛围音（低音量持续嗡鸣）
   game.nearbySelection = null;
@@ -869,6 +874,7 @@ function togglePause() {
   game.paused = !game.paused;
   ui.showPause(game.paused);
   if (game.paused) {
+    resetTransientInput(game, world, world.canvas);
     // 暂停时清掉尚未确认的放置/瞄准态，避免恢复后误触发
     clearPendingAction(game, world, ui);
     ui.disarmMinimapOrder?.();
@@ -876,6 +882,10 @@ function togglePause() {
   Sound.play('select');
 }
 function gotoMenu() {
+  resetTransientInput(game, world, world.canvas);
+  game.tutOpen = false;
+  document.getElementById('tutorial')?.classList.add('hidden');
+  ui.atlas?.close();
   Sound.stopAmbient();
   clearPendingAction(game, world, ui);
   ui.disarmMinimapOrder?.();
