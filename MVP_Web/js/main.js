@@ -1,3 +1,4 @@
+import { saveBattle, loadBattle } from './battle-save.js';
 import { OperationGuide, guideText } from './operation-guide.js';
 import { resetTransientInput, clearPendingAction } from './input-state.js';
 /* 主入口：装配 sim / world / ui，处理输入、相机、主循环，并把指令回灌给模拟层。 */
@@ -71,6 +72,40 @@ function boot() {
     game.ui = ui;
     world._onMapName = cfg => ui.setMapName(cfg);
     installBridge(sim, { game, ui, world, Sound, SIDES });
+    const saveButton = document.createElement('button');
+    saveButton.id = 'pause-save'; saveButton.textContent = '保存战局到本机';
+    document.querySelector('.pause-btns').append(saveButton);
+    const continueButton = document.createElement('button');
+    continueButton.id = 'btn-continue'; continueButton.textContent = '继续本机存档';
+    document.getElementById('btn-start').after(continueButton);
+    const saveError = err => ui.toast(({ INVALID_DATA: '存档损坏，无法恢复', UNSUPPORTED_VERSION: '不支持此存档版本', STORAGE_DENIED: '本机存储被拒绝或空间不足', NOT_FOUND: '本机尚无战局存档' })[err.code] || '存档操作失败');
+    saveButton.onclick = () => {
+      try {
+        if (!game.running || sim.ended) { ui.toast('仅可保存进行中的战局'); return; }
+        sim.battleId ||= crypto.randomUUID(); sim.settlementId ||= sim.battleId + ':end';
+        sim.localUI = { speed: game.speed, groups: game.groups };
+        saveBattle(sim); ui.toast('战局已保存到本机');
+      } catch (err) { saveError(err); }
+    };
+    continueButton.onclick = () => {
+      try { loadBattle(); location.hash = '#continue'; location.reload(); } catch (err) { saveError(err); }
+    };
+    if (location.hash === '#continue') {
+      history.replaceState(null, '', location.pathname + location.search);
+      try {
+        const restored = loadBattle();
+        if (restored.ended) throw { code: 'INVALID_DATA' };
+        if (!restored.battleId || !restored.settlementId) {
+          restored.battleId = crypto.randomUUID();
+          restored.settlementId = restored.battleId + ':end';
+          saveBattle(restored);
+        }
+        sim.listeners.length = 0;
+        sim = restored; game.sim = sim; ui.sim = sim;
+        installBridge(sim, { game, ui, world, Sound, SIDES });
+        startGame(sim.sp.P.id, { mode: sim.mode, chapter: sim.chapter, restored: true });
+      } catch (err) { saveError(err); }
+    }
     bindInput();
     bindRuntimeGuards();
     window.__ANT_EPOCH__ = { game, VERSION: '2.1-四域' };
@@ -151,7 +186,12 @@ function startGame(spId, sel = {}) {
   Sound.startAmbient();   // 蚁巢环境氛围音（低音量持续嗡鸣）
   game.nearbySelection = null;
   lastPick = { t: 0, id: null };
-  sim.reset(spId, { mode, chapter, archetype, difficulty });
+  if (!sel.restored) {
+    sim.reset(spId, { mode, chapter, archetype, difficulty });
+    sim.battleId = crypto.randomUUID();
+    sim.settlementId = sim.battleId + ':end';
+  }
+  ui._endRecSig = null; ui._endRec = null;
   ui.mapOrderMark = null;
   ui.atlas?.close();
   world.resetBattle();
@@ -161,7 +201,7 @@ function startGame(spId, sel = {}) {
   // 地图装饰点位：A 侧确定性布点（纯视觉，避开资源/水域/巢区/危害），每局重建一次
   world.buildDecor(typeof sim.decorPoints === 'function' ? sim.decorPoints() : null);
   // loadMap 会重设背景/雾/天空，故纪元主题色必须在其后应用；开局直接到位
-  world.setEra(0, true);
+  world.setEra(sel.restored ? sim.era.P : 0, true);
   ui.setMapName(sim.map);
   // 首次引导为全屏覆盖层，简报卡等引导结束后再弹出，避免被遮挡
   if (mode === 'campaign' && chapter === 0) { game.tutOpen = false; document.getElementById('tutorial')?.classList.add('hidden'); ui.showMapBrief(sim.map); }
@@ -193,6 +233,13 @@ function startGame(spId, sel = {}) {
   ui.toast(tip);
   game.running = true;
   setupOperationGuide();
+  if (sel.restored) {
+    game.tutOpen = false;
+    document.getElementById('tutorial')?.classList.add('hidden');
+    game.speed = sim.localUI?.speed || 1; game.groups = sim.localUI?.groups || {};
+    game.paused = true; ui.showPause(true);
+    ui.toast('战局已恢复，点击继续游戏后下令');
+  }
 }
 
 function beginBuild(type) {

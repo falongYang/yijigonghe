@@ -62,13 +62,14 @@ export function badgeOf(p) {
 function defaults() {
   return {
     name: '', createdAt: 0, games: 0, wins: 0, losses: 0, kills: 0,
-    bestWinSec: 0, longestSec: 0, recent: [],
+    bestWinSec: 0, longestSec: 0, recent: [], settlements: [],
   };
 }
 
 function normalize(d) {
   const p = defaults();
   if (!d || typeof d !== 'object' || Array.isArray(d)) return p;
+  p.settlements = Array.isArray(d.settlements) ? [...new Set(d.settlements.filter(x => typeof x === 'string'))] : [];
   p.name = cleanName(d.name);
   p.createdAt = int(d.createdAt, 0, 4102444800000);   // 上限 2100 年，挡住离谱时间戳
   p.games = int(d.games); p.wins = int(d.wins, 0, p.games);
@@ -152,6 +153,9 @@ export const Profile = {
   record(res) {
     const r = res && typeof res === 'object' ? res : {};
     const p = normalize(state());
+    if (r.settlementId && p.settlements.includes(r.settlementId)) {
+      return { profile: p, badge: badgeOf(p), summary: summary(p), alreadyApplied: true, rankUp: false, newBestWin: false };
+    }
     const before = badgeOf(p).tier;
     const win = !!r.win;
     const sec = int(r.seconds, 0, 86400 * 7);
@@ -172,11 +176,17 @@ export const Profile = {
       at: Date.now(),
     });
     p.recent = p.recent.slice(0, MAX_RECENT);
-    write(p);
+    if (r.settlementId) p.settlements.push(r.settlementId);
+    let persisted = true;
+    if (r.settlementId) {
+      try { localStorage.setItem(KEY, JSON.stringify(p)); memory = p; }
+      catch { persisted = false; memory = p; storageBroken = true; }
+    } else write(p);
     const after = badgeOf(p);
     return {
       profile: { ...p, isNew: false },
       badge: after,
+      persisted,
       rankUp: after.tier > before,
       newBestWin,
       summary: summary(p),
@@ -204,7 +214,9 @@ export const Profile = {
     if (!('name' in src) && !('games' in src) && !('recent' in src)) {
       return { ok: false, error: '档案内容缺少必要字段' };
     }
+    const ledger = normalize(state()).settlements;
     const p = normalize(src);               // 收敛所有字段，挡住被篡改 / 半写入的数据
+    p.settlements = [...new Set([...ledger, ...p.settlements])];
     if (!p.name) p.name = guestName();      // 代号被清空时补一个访客代号
     if (!p.createdAt) p.createdAt = Date.now();
     write(p);
@@ -214,6 +226,7 @@ export const Profile = {
   reset() {
     const old = normalize(state());
     const p = defaults();
+    p.settlements = old.settlements;
     p.name = old.name || guestName();
     p.createdAt = Date.now();
     write(p);

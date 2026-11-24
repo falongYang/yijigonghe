@@ -310,6 +310,7 @@ export class UI {
     const sig = `${Math.round(Number(s.time) || 0)}|${win}|${Math.round(Number(st && st.kills) || 0)}`;
     if (this._endRecSig === sig && this._endRec) return this._endRec;
     const rec = Profile.record({
+      settlementId: s.settlementId,
       win,
       seconds: Math.round(Number(s.time) || 0),
       kills: Math.round(Number(st && st.kills) || 0),
@@ -318,6 +319,7 @@ export class UI {
       species: String((s.sp && s.sp.P && (s.sp.P.name || s.sp.P.id)) || ''),
       difficulty: String((s.difficulty && s.difficulty.name) || ''),
     });
+    if (rec.persisted === false) this.toast('战绩存储失败，本次仅保留于当前页面；请检查本机存储权限或空间');
     this._endRecSig = sig;
     this._endRec = rec;
     this._profile = rec.profile;
