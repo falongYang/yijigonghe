@@ -1,3 +1,4 @@
+import { createBattleId, ensureBattleIdentity } from './battle-identity.js';
 import { saveBattle, loadBattle } from './battle-save.js';
 import { OperationGuide, guideText } from './operation-guide.js';
 import { resetTransientInput, clearPendingAction } from './input-state.js';
@@ -82,7 +83,7 @@ function boot() {
     saveButton.onclick = () => {
       try {
         if (!game.running || sim.ended) { ui.toast('仅可保存进行中的战局'); return; }
-        sim.battleId ||= crypto.randomUUID(); sim.settlementId ||= sim.battleId + ':end';
+        ensureBattleIdentity(sim);
         sim.localUI = { speed: game.speed, groups: game.groups };
         saveBattle(sim); ui.toast('战局已保存到本机');
       } catch (err) { saveError(err); }
@@ -96,8 +97,7 @@ function boot() {
         const restored = loadBattle();
         if (restored.ended) throw { code: 'INVALID_DATA' };
         if (!restored.battleId || !restored.settlementId) {
-          restored.battleId = crypto.randomUUID();
-          restored.settlementId = restored.battleId + ':end';
+          ensureBattleIdentity(restored);
           saveBattle(restored);
         }
         sim.listeners.length = 0;
@@ -188,7 +188,7 @@ function startGame(spId, sel = {}) {
   lastPick = { t: 0, id: null };
   if (!sel.restored) {
     sim.reset(spId, { mode, chapter, archetype, difficulty });
-    sim.battleId = crypto.randomUUID();
+    sim.battleId = createBattleId();
     sim.settlementId = sim.battleId + ':end';
   }
   ui._endRecSig = null; ui._endRec = null;
