@@ -223,6 +223,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #11130d; f
 /* 帮助 / 结局 */
 #help, #end { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8,10,6,.82); z-index: 120; }
 .help-inner, .end-inner { width: min(880px, 94vw); background: #161b10; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 26px 30px; }
+#help .help-inner { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .help-inner h2, .end-inner h2 { color: #d8e8b0; margin-bottom: 14px; }
 .help-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .help-cols h4 { color: #9fe0a0; margin: 10px 0 4px; font-size: 14px; }
