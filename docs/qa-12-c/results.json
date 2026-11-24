@@ -1,0 +1,970 @@
+[
+  {
+    "species": "SP01",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 1440,
+    "height": 900,
+    "view": "standard"
+  },
+  {
+    "species": "SP01",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 1440,
+    "height": 900,
+    "view": "overhead"
+  },
+  {
+    "species": "SP02",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 1440,
+    "height": 900,
+    "view": "standard"
+  },
+  {
+    "species": "SP02",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 1440,
+    "height": 900,
+    "view": "overhead"
+  },
+  {
+    "species": "SP03",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 1440,
+    "height": 900,
+    "view": "standard"
+  },
+  {
+    "species": "SP03",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 1440,
+    "height": 900,
+    "view": "overhead"
+  },
+  {
+    "species": "SP04",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 1440,
+    "height": 900,
+    "view": "standard"
+  },
+  {
+    "species": "SP04",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 1440,
+    "height": 900,
+    "view": "overhead"
+  },
+  {
+    "species": "SP05",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 1440,
+    "height": 900,
+    "view": "standard"
+  },
+  {
+    "species": "SP05",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 1440,
+    "height": 900,
+    "view": "overhead"
+  },
+  {
+    "species": "SP06",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 1440,
+    "height": 900,
+    "view": "standard"
+  },
+  {
+    "species": "SP06",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 1440,
+    "height": 900,
+    "view": "overhead"
+  },
+  {
+    "width": 1440,
+    "states": {
+      "selected": true,
+      "bar": true,
+      "hit": true
+    },
+    "death": {
+      "pickable": false,
+      "bar": false,
+      "ring": false,
+      "faction": false,
+      "shadow": false
+    },
+    "errors": []
+  },
+  {
+    "species": "SP01",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 844,
+    "height": 390,
+    "view": "standard"
+  },
+  {
+    "species": "SP01",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 844,
+    "height": 390,
+    "view": "overhead"
+  },
+  {
+    "species": "SP02",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 844,
+    "height": 390,
+    "view": "standard"
+  },
+  {
+    "species": "SP02",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 844,
+    "height": 390,
+    "view": "overhead"
+  },
+  {
+    "species": "SP03",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 844,
+    "height": 390,
+    "view": "standard"
+  },
+  {
+    "species": "SP03",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 844,
+    "height": 390,
+    "view": "overhead"
+  },
+  {
+    "species": "SP04",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 844,
+    "height": 390,
+    "view": "standard"
+  },
+  {
+    "species": "SP04",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 844,
+    "height": 390,
+    "view": "overhead"
+  },
+  {
+    "species": "SP05",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 844,
+    "height": 390,
+    "view": "standard"
+  },
+  {
+    "species": "SP05",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 844,
+    "height": 390,
+    "view": "overhead"
+  },
+  {
+    "species": "SP06",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 844,
+    "height": 390,
+    "view": "standard"
+  },
+  {
+    "species": "SP06",
+    "units": [
+      {
+        "id": 1000,
+        "type": "worker",
+        "side": "P"
+      },
+      {
+        "id": 1001,
+        "type": "s2",
+        "side": "P"
+      },
+      {
+        "id": 1002,
+        "type": "s3",
+        "side": "P"
+      },
+      {
+        "id": 1003,
+        "type": "worker",
+        "side": "E"
+      },
+      {
+        "id": 1004,
+        "type": "s2",
+        "side": "E"
+      },
+      {
+        "id": 1005,
+        "type": "s3",
+        "side": "E"
+      }
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "width": 844,
+    "height": 390,
+    "view": "overhead"
+  },
+  {
+    "width": 844,
+    "states": {
+      "selected": true,
+      "bar": true,
+      "hit": true
+    },
+    "death": {
+      "pickable": false,
+      "bar": false,
+      "ring": false,
+      "faction": false,
+      "shadow": false
+    },
+    "errors": []
+  }
+]

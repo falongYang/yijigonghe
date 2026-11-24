@@ -1,0 +1,34 @@
+[
+  {
+    "width": 1440,
+    "states": {
+      "selected": true,
+      "bar": true,
+      "hit": true
+    },
+    "death": {
+      "pickable": false,
+      "bar": false,
+      "ring": false,
+      "faction": false,
+      "shadow": false
+    },
+    "errors": []
+  },
+  {
+    "width": 844,
+    "states": {
+      "selected": true,
+      "bar": true,
+      "hit": true
+    },
+    "death": {
+      "pickable": false,
+      "bar": false,
+      "ring": false,
+      "faction": false,
+      "shadow": false
+    },
+    "errors": []
+  }
+]

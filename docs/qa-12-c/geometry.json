@@ -1,0 +1,208 @@
+{
+  "measurements": [
+    {
+      "species": "SP01",
+      "caste": "worker",
+      "torsoSize": {
+        "x": 4.321091956363635,
+        "y": 1.3827494260363633,
+        "z": 1.6420149434181817
+      },
+      "teamAreaFraction": 0.2002379634780555,
+      "triangles": 1432
+    },
+    {
+      "species": "SP01",
+      "caste": "soldier2",
+      "torsoSize": {
+        "x": 4.96925574981818,
+        "y": 1.6420149434181817,
+        "z": 1.944491380363636
+      },
+      "teamAreaFraction": 0.20122371990128435,
+      "triangles": 1704
+    },
+    {
+      "species": "SP01",
+      "caste": "soldier3",
+      "torsoSize": {
+        "x": 6.04952873890909,
+        "y": 1.944491380363636,
+        "z": 2.8087097716363627
+      },
+      "teamAreaFraction": 0.20055942808608343,
+      "triangles": 1684
+    },
+    {
+      "species": "SP02",
+      "caste": "worker",
+      "torsoSize": {
+        "x": 4.7707644799999995,
+        "y": 1.5266446335999997,
+        "z": 1.8128905023999997
+      },
+      "teamAreaFraction": 0.20212899668020104,
+      "triangles": 1480
+    },
+    {
+      "species": "SP02",
+      "caste": "soldier2",
+      "torsoSize": {
+        "x": 5.486379151999999,
+        "y": 1.8128905024,
+        "z": 2.1468440159999997
+      },
+      "teamAreaFraction": 0.20030325498170692,
+      "triangles": 1752
+    },
+    {
+      "species": "SP02",
+      "caste": "soldier3",
+      "torsoSize": {
+        "x": 6.679070272,
+        "y": 2.1468440159999997,
+        "z": 3.100996912
+      },
+      "teamAreaFraction": 0.20005855969805889,
+      "triangles": 1732
+    },
+    {
+      "species": "SP03",
+      "caste": "worker",
+      "torsoSize": {
+        "x": 4.1143748945454535,
+        "y": 1.3165999662545451,
+        "z": 1.5634624599272724
+      },
+      "teamAreaFraction": 0.20087954179475365,
+      "triangles": 1432
+    },
+    {
+      "species": "SP03",
+      "caste": "soldier2",
+      "torsoSize": {
+        "x": 4.731531128727271,
+        "y": 1.5634624599272724,
+        "z": 1.8514687025454541
+      },
+      "teamAreaFraction": 0.20176659889400494,
+      "triangles": 1704
+    },
+    {
+      "species": "SP03",
+      "caste": "soldier3",
+      "torsoSize": {
+        "x": 5.760124852363634,
+        "y": 1.8514687025454541,
+        "z": 2.6743436814545447
+      },
+      "teamAreaFraction": 0.20008007693837512,
+      "triangles": 1684
+    },
+    {
+      "species": "SP04",
+      "caste": "worker",
+      "torsoSize": {
+        "x": 5.916658036363635,
+        "y": 1.893330571636363,
+        "z": 2.248330053818181
+      },
+      "teamAreaFraction": 0.20060467968762208,
+      "triangles": 1432
+    },
+    {
+      "species": "SP04",
+      "caste": "soldier2",
+      "torsoSize": {
+        "x": 6.804156741818179,
+        "y": 2.248330053818181,
+        "z": 2.6624961163636356
+      },
+      "teamAreaFraction": 0.20108097751700216,
+      "triangles": 1704
+    },
+    {
+      "species": "SP04",
+      "caste": "soldier3",
+      "torsoSize": {
+        "x": 8.283321250909088,
+        "y": 2.6624961163636356,
+        "z": 3.845827723636363
+      },
+      "teamAreaFraction": 0.2011329986892794,
+      "triangles": 1684
+    },
+    {
+      "species": "SP05",
+      "caste": "worker",
+      "torsoSize": {
+        "x": 5.214528174545452,
+        "y": 1.6686490158545448,
+        "z": 1.9815207063272717
+      },
+      "teamAreaFraction": 0.20191765885065172,
+      "triangles": 1576
+    },
+    {
+      "species": "SP05",
+      "caste": "soldier2",
+      "torsoSize": {
+        "x": 5.996707400727271,
+        "y": 1.9815207063272722,
+        "z": 2.3465376785454537
+      },
+      "teamAreaFraction": 0.20031677551117308,
+      "triangles": 1848
+    },
+    {
+      "species": "SP05",
+      "caste": "soldier3",
+      "torsoSize": {
+        "x": 7.300339444363634,
+        "y": 2.346537678545454,
+        "z": 3.3894433134545445
+      },
+      "teamAreaFraction": 0.20032472702226795,
+      "triangles": 1828
+    },
+    {
+      "species": "SP06",
+      "caste": "worker",
+      "torsoSize": {
+        "x": 5.315093847272728,
+        "y": 1.7008300311272728,
+        "z": 2.019735661963636
+      },
+      "teamAreaFraction": 0.20169003014405074,
+      "triangles": 1456
+    },
+    {
+      "species": "SP06",
+      "caste": "soldier2",
+      "torsoSize": {
+        "x": 6.112357924363636,
+        "y": 2.019735661963636,
+        "z": 2.3917922312727273
+      },
+      "teamAreaFraction": 0.20006867884077242,
+      "triangles": 1728
+    },
+    {
+      "species": "SP06",
+      "caste": "soldier3",
+      "torsoSize": {
+        "x": 7.441131386181817,
+        "y": 2.391792231272727,
+        "z": 3.4548110007272728
+      },
+      "teamAreaFraction": 0.20031541963494695,
+      "triangles": 1708
+    }
+  ],
+  "hq": {
+    "radius": 3.5960000906563296,
+    "diameter": 7.192000181312659,
+    "height": 4.28000020980835,
+    "teamAreaFraction": 0.2000508873739553
+  }
+}

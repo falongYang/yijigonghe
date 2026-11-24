@@ -134,8 +134,8 @@ if (World && THREE) {
     const effLen = f._eff.length;
     f.time = 10.4; f._updateDying(0.016);
     ok(f._eff.length === effLen, '碎片不逐帧重复生成');
-    f.time = 11.7; f._updateDying(0.016);
-    ok(!f._dying.has(1) && f._disposed === 1, 'fade=1.6s 后释放网格');
+    f.time = 11.21; f._updateDying(0.016);
+    ok(!f._dying.has(1) && f._disposed === 1, '长尸体快照按新表现预算1.2s封顶释放');
   }
   {
     const f = makeWorld(), m = makeUnitMesh();
@@ -144,7 +144,10 @@ if (World && THREE) {
     f.time = 10.2; f._updateDying(0.016);
     ok(m.group.rotation.z > 0, '无快照时保持默认右侧翻演出');
     f.time = 10.6; f._updateDying(0.016);
-    ok(!f._dying.has(1), '无快照时 0.55s 默认时长回收');
+    ok(f._dying.has(1), '无快照时0.6s仍保留尸体');
+    ok(m.shadow.visible === false, '死亡演出不重新启用阴影');
+    f.time = 11.01; f._updateDying(0.016);
+    ok(!f._dying.has(1), '无快照时1.0s默认时长回收');
   }
   {
     const f = makeWorld(), m = makeUnitMesh();

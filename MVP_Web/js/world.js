@@ -12,6 +12,7 @@ import { ERAS } from './data.js';
 import { FX_BUILDERS } from './fx.js';
 import { installLocomotion, updateLocomotion } from './locomotion.js';
 import { buildAntGeometry, buildBuildingGeometry } from './ants.js';
+import { markAntBack, installTeamTint, buildFactionRing } from './ant-markings.js';
 import { CAM_DIST_MIN, CAM_DIST_MAX, VIEW_PRESETS, focusDistance } from './camera-focus.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -1164,6 +1165,7 @@ export class World {
     this.barBgGeo = new THREE.PlaneGeometry(3.0, 0.42);
     this.barFillGeo = new THREE.PlaneGeometry(3.0, 0.42);
     this.ringGeo = new THREE.RingGeometry(2.4, 3.0, 32);
+    this.factionGeos = { friendly: buildFactionRing(), enemy: buildFactionRing(true) };
   }
 
   // ---------------------------------------------------------------- 品种/纪元
@@ -1983,11 +1985,14 @@ export class World {
   _antGeo(side, caste, domain = 'land', sig = null) {
     const sp = side === SIDES.PLAYER ? this.playerSp : this.enemySp;
     const key = sp.id + '|' + caste + '|' + domain + '|' + (sig || '');
-    if (!this._antGeoCache.has(key)) this._antGeoCache.set(key, buildAntGeometry(sp, caste, false, domain, sig));
+    if (!this._antGeoCache.has(key)) this._antGeoCache.set(key, markAntBack(buildAntGeometry(sp, caste, false, domain, sig)));
     return this._antGeoCache.get(key);
   }
   _bGeo(type) {
-    if (!this._bGeoCache.has(type)) this._bGeoCache.set(type, buildBuildingGeometry(type));
+    if (!this._bGeoCache.has(type)) {
+      const geometry = buildBuildingGeometry(type);
+      this._bGeoCache.set(type, type === 'hq' ? markAntBack(geometry, true) : geometry);
+    }
     return this._bGeoCache.get(type);
   }
 
@@ -1997,6 +2002,7 @@ export class World {
     // 每个单位独立克隆材质：便于受击闪白（自发光）与地下潜行半透各自独立
     let bodyMat = this._antMat[u.side].clone();
     installLocomotion(bodyMat);
+    installTeamTint(bodyMat, u.side === SIDES.PLAYER ? 0x7ef0ff : 0xffb070);
     const isClone = true;
     const accent = u.accent || null;
     if (u.domain === 'underground') bodyMat.transparent = true;
@@ -2009,6 +2015,14 @@ export class World {
 
     const group = new THREE.Group();
     group.add(body);
+    const factionGeo = this.factionGeos[u.side === SIDES.PLAYER ? 'friendly' : 'enemy'];
+    const factionRing = new THREE.Mesh(factionGeo, new THREE.MeshBasicMaterial({
+      color: u.side === SIDES.PLAYER ? 0x7ef0ff : 0xffb070,
+      side: THREE.DoubleSide, transparent: true, opacity: .85, depthWrite: false,
+    }));
+    factionRing.rotation.x = -Math.PI / 2; factionRing.position.y = .1;
+    factionRing.scale.setScalar((RING_R[u.caste] || 2.6) / 2.7 * .72);
+    factionRing.raycast = () => {}; group.add(factionRing);
 
     // 贴地软阴影：每个单位脚下一块低成本半透圆盘，让蚁体「落」在地面上而非悬空
     const shadow = new THREE.Mesh(this._shadowGeo, new THREE.MeshBasicMaterial({ color: 0x0a0a06, transparent: true, opacity: 0.30, depthWrite: false }));
@@ -2095,7 +2109,7 @@ export class World {
     eliteRing.visible = false;
     group.add(eliteRing);
 
-    const ring = new THREE.Mesh(this.ringGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false }));
+    const ring = new THREE.Mesh(factionGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false }));
     ring.rotation.x = -Math.PI / 2;
     ring.position.y = 0.12;
     ring.scale.setScalar((RING_R[u.caste] || 2.6) / 2.7);
@@ -2145,7 +2159,7 @@ export class World {
 
     group.position.set(u.x, this._groundY(u.x, u.z), u.z);
     this.scene.add(group);
-    this.unitMeshes.set(u.id, { group, body, bar, fill, ring, eliteRing, statusRing, vetRing, cmdRing, alertRing,
+    this.unitMeshes.set(u.id, { group, body, bar, fill, ring, factionRing, eliteRing, statusRing, vetRing, cmdRing, alertRing,
       pips: null, wings, cargo, mound, shadow,
       burrowMix: u.burrowed ? 1 : 0, side: u.side, caste: u.caste, bodyIsClone: isClone, accent, spawnAt: this.time,
       heading: u.heading || 0, bank: 0, knock: 0, hitEnv: 0, hitColor: 0xffffff, vetTier: 0, cmdSeq: 0,
@@ -2157,7 +2171,7 @@ export class World {
   removeUnit(id) {
     const m = this.unitMeshes.get(id);
     if (!m) return;
-    // 死亡演出：不直接销毁，转入 _dying 队列播放倒地 / 下沉 / 淡出（约 0.55s）后再释放。
+    // 死亡演出：倒地 / 下沉 / 淡出在0.8—1.2s内回收。
     // 若已在进行死亡演出则忽略（syncFrame 每帧都会对缺 id 的单位调用本函数）。
     if (this._dying.has(id)) return;
     this.unitMeshes.delete(id);
@@ -2166,6 +2180,7 @@ export class World {
     // 演出期间隐藏血条 / 选择环 / 状态环 / 货载等 UI 层，避免穿插穿帮
     if (m.bar) m.bar.visible = false;
     if (m.ring) m.ring.visible = false;
+    if (m.factionRing) m.factionRing.visible = false;
     if (m.eliteRing) m.eliteRing.visible = false;
     if (m.statusRing) m.statusRing.visible = false;
     if (m.vetRing) m.vetRing.visible = false;
@@ -2181,13 +2196,13 @@ export class World {
 
   /** 死亡演出：本体侧翻倒地 + 下沉 + 淡出。
    *  若 A 侧提供 corpses 只读快照，则用 CORPSE_SPEC（fall/sink/fade/spin/scatter）
-   *  与最后命中方向参数化演出；无快照时保持原有 0.55s 默认演出，保证向后兼容。 */
+   *  与最后命中方向参数化演出；无快照时默认1s，不改模拟尸体生命周期。 */
   _updateDying(dt) {
     for (const [id, rec] of this._dying) {
       const { m, t0, cp } = rec;
       const el = this.time - t0;
       const sp = cp && cp.spec ? cp.spec : null;
-      const dur = sp ? clamp(sp.fade, 0.45, 2.4) : 0.55;
+      const dur = sp ? clamp(sp.fade, 0.8, 1.2) : 1.0;
       if (el <= 0) continue;
       const k = Math.min(1, el / dur);
       const fallK = sp ? Math.min(1, el / Math.max(0.12, sp.fall)) : k;
@@ -2207,7 +2222,7 @@ export class World {
           m.body.material.opacity = Math.min(m.body.material.opacity ?? 1, Math.pow(1 - k, sp ? 1.25 : 1));
         }
       }
-      if (m.shadow) { m.shadow.visible = true; m.shadow.material.opacity = 0.30 * (1 - k); }
+      if (m.shadow) m.shadow.visible = false;
       // 落地碎片：按 spec.scatter 数量一次性生成，避免逐帧叠加
       if (!rec.scattered) {
         rec.scattered = true;
@@ -2237,6 +2252,7 @@ export class World {
     if (m.shadow) m.shadow.material.dispose();
     if (m.fill) m.fill.material.dispose();
     if (m.ring) m.ring.material.dispose();
+    if (m.factionRing) m.factionRing.material.dispose();
     if (m.eliteRing) m.eliteRing.material.dispose();
     if (m.bar) m.bar.children[0].material.dispose();   // 血条底
     if (m.pips) {                            // 5 颗星点共享一份 pipGeo，只 dispose 一次
@@ -2251,6 +2267,10 @@ export class World {
     const baseColor = new THREE.Color(BUILDINGS[b.type].color);
     const tint = this._bMat[b.side].tint;
     const mat = new THREE.MeshStandardMaterial({ color: baseColor.clone().lerp(tint, 0.35), roughness: 0.92, metalness: 0.05 });
+    if (b.type === 'hq') {
+      mat.color.copy(baseColor);
+      installTeamTint(mat, b.side === SIDES.PLAYER ? 0x7ef0ff : 0xffb070);
+    }
     const mesh = new THREE.Mesh(geo, mat);
     mesh.castShadow = true; mesh.receiveShadow = true;
     mesh.position.set(b.x, this._groundY(b.x, b.z), b.z);
@@ -2267,7 +2287,7 @@ export class World {
     bar.visible = false;
     mesh.add(bar);
 
-    const ring = new THREE.Mesh(this.ringGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false }));
+    const ring = new THREE.Mesh(this.factionGeos[b.side === SIDES.PLAYER ? 'friendly' : 'enemy'], new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false }));
     ring.rotation.x = -Math.PI / 2;
     ring.position.set(b.x, this._groundY(b.x,b.z) + 0.2, b.z);
     ring.scale.setScalar((BUILDINGS[b.type].size || 5) / 2.6);
@@ -2397,6 +2417,7 @@ export class World {
       const lift = y < -0.01 ? -y : 0, bh = UNIT_HEIGHT[u.caste] || 5.2;
       m.bar.position.y = bh + lift;
       m.ring.position.y = 0.12 + lift;
+      if (m.factionRing) m.factionRing.position.y = .1 + lift;
       m.eliteRing.position.y = 0.16 + lift;
       if (m.pips) m.pips.position.y = bh + 1.05 + lift;
     }

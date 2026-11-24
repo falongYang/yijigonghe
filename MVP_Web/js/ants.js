@@ -85,6 +85,7 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
   // —— 体节（沿 +X 为头向）：腹 → 腹柄(细腰) → 胸 → 头 ——
   const gasterX = -1.16 * S, petX = -0.64 * S, thoX = 0.0, headX = 0.70 * S;
   const headR = (0.30 + hr * 0.34) * S;
+  const headZ = caste === 'soldier3' ? .52 * 1.06 * 1.4 * S : headR * 1.18;
   const abSeg = isQueen ? 2.02 : 1.28;
   // 腹节（最粗）
   parts.push(blob(gasterX, 0.06 * S, 0, 0.62 * S, abSeg, 0.85, 0.98));
@@ -96,7 +97,7 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
   // 胸（并胸腹节）
   parts.push(blob(thoX, 0.07 * S, 0, 0.40 * S, 1.22, 1.0, 0.96, 8));
   // 头
-  parts.push(blob(headX, 0.10 * S, 0, headR, 1.0, 0.96, 1.18));
+  parts.push(blob(headX, 0.10 * S, 0, headR, 1.0, 0.96, headZ / headR));
   // 口器座（头前下方突起）
   parts.push(blob(headX + 0.16 * S, -0.05 * S, 0, 0.15 * S, 1.0, 0.9, 1.0, 8));
   // 螯针（兵蚁3 / 蚁后尾部尖刺）
@@ -110,6 +111,16 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
     parts.push(blob(thoX, 0.44 * S, 0, 0.52 * S, 1.12, 0.6, 1.06, 8));
     parts.push(blob(headX + 0.06 * S, 0.24 * S, 0, 0.32 * S, 1.1, 0.8, 1.2, 8));
   }
+
+  // 躯干尺寸不含足、触角、颚与品种背刺；保持这些附件和品种轮廓，
+  // 仅将三核心兵种的静态躯干收敛到设计比例，绝不改变模拟尺寸。
+  const torsoBounds = new THREE.Box3();
+  for (const part of parts) if (part) { part.computeBoundingBox(); torsoBounds.union(part.boundingBox); }
+  const torsoSize = torsoBounds.getSize(V(0, 0, 0));
+  const profile = { worker: [1, .38, .32], soldier2: [1.15, .45, .38], soldier3: [1.4, .65, .45] }[caste];
+  const workerLength = (1.16 + .62 * 1.28 + .70 + .30 + hr * .34) * size;
+  const shapeScale = profile ? V(workerLength * profile[0] / torsoSize.x,
+    workerLength * profile[2] / torsoSize.y, workerLength * profile[1] / torsoSize.z) : V(1, 1, 1);
 
   // 六足：三对，分节（基节-腿节-胫节-跗节），明显外张呈典型蚁态
   const legLen = (0.72 + lr * 0.5) * S;
@@ -134,7 +145,7 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
     }
   }
   // 复眼：头部两侧半球（同材质靠位置/弧度辨识；world.js 另叠加深色发光眼点）
-  const eyeR = 0.15 * S, eyeX = headX + 0.02 * S, eyeY = 0.17 * S, eyeZ = headR * 0.62;
+  const eyeR = 0.15 * S, eyeX = headX + 0.02 * S, eyeY = 0.17 * S, eyeZ = headZ * .62 / 1.18;
   for (const side of [-1, 1]) parts.push(blob(eyeX, eyeY, side * eyeZ, eyeR, 1, 1, 1, 8));
   // 大颚（钳形）：每侧两节弯向中线形成夹钳
   const jawScale = caste === 'soldier3' ? 1.9 : (isSoldier ? 1.55 : 1.0);
@@ -235,21 +246,25 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
 
   const geo = mergeGeometries(parts);
   const renderScale = 2.32;
-  geo.scale(renderScale, renderScale, renderScale);
+  const sx = shapeScale.x * renderScale, sy = shapeScale.y * renderScale, sz = shapeScale.z * renderScale;
+  geo.scale(sx, sy, sz);
   const hinges = geo.getAttribute('antHinge');
   if (hinges) {
     for (let i = 0; i < hinges.count; i++) {
-      hinges.setX(i, hinges.getX(i) * renderScale);
-      hinges.setY(i, hinges.getY(i) * renderScale);
-      hinges.setZ(i, hinges.getZ(i) * renderScale);
+      hinges.setX(i, hinges.getX(i) * sx);
+      hinges.setY(i, hinges.getY(i) * sy);
+      hinges.setZ(i, hinges.getZ(i) * sz);
     }
   }
   // 暴露复眼在 body 局部坐标系（已含整体缩放）的位置，供 world.js 叠加深色发光眼点
   geo.userData = {
-    stanceHeight: 0.44 * S * renderScale,
+    caste,
+    domain,
+    torsoSize: torsoSize.multiply(V(sx, sy, sz)),
+    stanceHeight: 0.44 * S * sy,
     eyes: [
-      { x: eyeX * renderScale, y: eyeY * renderScale, z: eyeZ * renderScale, r: eyeR * renderScale },
-      { x: eyeX * renderScale, y: eyeY * renderScale, z: -(eyeZ * renderScale), r: eyeR * renderScale },
+      { x: eyeX * sx, y: eyeY * sy, z: eyeZ * sz, r: eyeR * Math.min(sx, sy, sz) },
+      { x: eyeX * sx, y: eyeY * sy, z: -eyeZ * sz, r: eyeR * Math.min(sx, sy, sz) },
     ],
   };
   // 让「头朝 +X」成为默认朝向，便于用 lookAt 对齐移动方向
@@ -274,20 +289,16 @@ function mound(rBase, h, seg = 22, steps = 5) {
 export function buildBuildingGeometry(type) {
   const parts = [];
   if (type === 'hq') {
-    for (const g of mound(6.6, 5.4, 26, 6)) parts.push(g);
-    // 巢口
-    const mouth = new THREE.TorusGeometry(2.3, 0.5, 10, 28);
-    mouth.rotateX(Math.PI / 2);
-    mouth.translate(0, 5.3, 0);
-    parts.push(mouth);
-    const hole = new THREE.CircleGeometry(2.2, 24);
-    hole.rotateX(-Math.PI / 2);
-    hole.translate(0, 5.32, 0);
-    parts.push(hole);
-    // 顶部小塔（蚁后高台）
-    const spire = new THREE.ConeGeometry(1.4, 2.4, 16);
-    spire.translate(0, 6.8, 0);
-    parts.push(spire);
+    // 逻辑占地直径7.2；阶梯外沿为rBase * 1.16，保持在占地内。
+    for (const g of mound(3.1, 3.9, 26, 6)) parts.push(g);
+    // 三瓣巢口替代高塔，入口均在基座内，最高点约4.3。
+    for (let i = 0; i < 3; i++) {
+      const angle = i * Math.PI * 2 / 3;
+      const mouth = new THREE.TorusGeometry(0.55, 0.18, 8, 20);
+      mouth.rotateX(Math.PI / 2);
+      mouth.translate(Math.cos(angle) * 0.85, 4.1, Math.sin(angle) * 0.85);
+      parts.push(mouth);
+    }
   } else if (type === 'nursery') {
     for (const g of mound(4.4, 3.4, 22, 5)) parts.push(g);
     // 几个育幼穹顶

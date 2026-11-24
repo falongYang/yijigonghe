@@ -1,0 +1,1 @@
+participant_id,recorded_at,build_commit,device,browser,dpr,stimulus_id,species,camera,trial,expected_unit,expected_faction,answer_unit,answer_faction,unit_correct,faction_correct,response_ms
