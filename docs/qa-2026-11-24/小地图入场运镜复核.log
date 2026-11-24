@@ -1,0 +1,42 @@
+before {
+  cam: {
+    dist: 209.3540790333939,
+    yaw: 3.4383630487567625,
+    pitch: 1.0926664117335094,
+    tx: 0,
+    tz: 44.4
+  },
+  follow: false,
+  hit: 'minimap',
+  armed: false,
+  paused: false,
+  tut: false
+}
+tap {
+  cam: {
+    dist: 200.06827492034594,
+    yaw: 3.391934028191523,
+    pitch: 1.0656531634046427,
+    tx: 44.79999999999998,
+    tz: -29.600025445642608
+  },
+  follow: false,
+  hit: 'minimap',
+  armed: false,
+  paused: false,
+  tut: false
+}
+later {
+  cam: {
+    dist: 198.83189385681848,
+    yaw: 3.3857521228738854,
+    pitch: 1.062056418492563,
+    tx: 0,
+    tz: 44.4
+  },
+  follow: false,
+  hit: 'minimap',
+  armed: false,
+  paused: false,
+  tut: false
+}

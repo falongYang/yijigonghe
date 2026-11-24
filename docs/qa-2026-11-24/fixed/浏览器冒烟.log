@@ -1,0 +1,7 @@
+
+> yijigonghe@0.1.0 test:browser
+> node browser-smoke.mjs
+
+DESKTOP {"scenerySafe":true,"arrived":true,"minDistance":5.054244817417352,"solidRadius":5.048893403031768,"webgl":true,"time":0.6666666666666666}
+GEOMETRY {"limbs":true,"grounded":true,"stance":true,"shadowShared":true}
+ERRORS []

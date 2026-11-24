@@ -1,0 +1,5 @@
+
+> yijigonghe@0.1.0 check
+> for f in MVP_Web/js/*.js; do node --check "$f" || exit 1; done; echo ALL_JS_OK
+
+ALL_JS_OK

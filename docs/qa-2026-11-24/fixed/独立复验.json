@@ -1,0 +1,134 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "entry": "menu",
+    "gestures": 5,
+    "scrollTop": 2654,
+    "clientHeight": 874,
+    "scrollHeight": 3528,
+    "closeClicked": true
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "touch": false,
+    "entry": "battle",
+    "gestures": 5,
+    "scrollTop": 2654,
+    "clientHeight": 874,
+    "scrollHeight": 3528,
+    "closeClicked": true
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "touch": true,
+    "entry": "menu",
+    "gestures": 5,
+    "scrollTop": 2654,
+    "clientHeight": 874,
+    "scrollHeight": 3528,
+    "closeClicked": true
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "touch": true,
+    "entry": "battle",
+    "gestures": 5,
+    "scrollTop": 2654,
+    "clientHeight": 874,
+    "scrollHeight": 3528,
+    "closeClicked": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "entry": "menu",
+    "gestures": 13,
+    "scrollTop": 8631,
+    "clientHeight": 818,
+    "scrollHeight": 9449,
+    "closeClicked": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "touch": false,
+    "entry": "battle",
+    "gestures": 14,
+    "scrollTop": 8631,
+    "clientHeight": 818,
+    "scrollHeight": 9449,
+    "closeClicked": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "touch": true,
+    "entry": "menu",
+    "gestures": 18,
+    "scrollTop": 8631,
+    "clientHeight": 818,
+    "scrollHeight": 9449,
+    "closeClicked": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "touch": true,
+    "entry": "battle",
+    "gestures": 19,
+    "scrollTop": 8631,
+    "clientHeight": 818,
+    "scrollHeight": 9449,
+    "closeClicked": true
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "touch": false,
+    "entry": "menu",
+    "gestures": 12,
+    "scrollTop": 3606,
+    "clientHeight": 364,
+    "scrollHeight": 3970,
+    "closeClicked": true
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "touch": false,
+    "entry": "battle",
+    "gestures": 13,
+    "scrollTop": 3606,
+    "clientHeight": 364,
+    "scrollHeight": 3970,
+    "closeClicked": true
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "touch": true,
+    "entry": "menu",
+    "gestures": 16,
+    "scrollTop": 3606,
+    "clientHeight": 364,
+    "scrollHeight": 3970,
+    "closeClicked": true
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "touch": true,
+    "entry": "battle",
+    "gestures": 15,
+    "scrollTop": 3596,
+    "clientHeight": 364,
+    "scrollHeight": 3970,
+    "closeClicked": true
+  }
+]

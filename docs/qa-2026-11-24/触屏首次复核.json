@@ -1,0 +1,20 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "status": "FAIL",
+    "error": "AssertionError [ERR_ASSERTION]: 触屏拖动\n    at file:///Users/loganyang/%E6%B8%B8%E6%88%8F/yijigonghe/test-qa-touch-owner.mjs:1:2038"
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "status": "FAIL",
+    "error": "AssertionError [ERR_ASSERTION]: 触屏拖动\n    at file:///Users/loganyang/%E6%B8%B8%E6%88%8F/yijigonghe/test-qa-touch-owner.mjs:1:2038"
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "status": "FAIL",
+    "error": "AssertionError [ERR_ASSERTION]: 触屏拖动\n    at file:///Users/loganyang/%E6%B8%B8%E6%88%8F/yijigonghe/test-qa-touch-owner.mjs:1:2038"
+  }
+]

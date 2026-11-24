@@ -1,0 +1,101 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "before": {
+      "button": {
+        "x": 311,
+        "y": 2142.0625,
+        "width": 104.96875,
+        "height": 46
+      },
+      "overlay": {
+        "height": 900,
+        "scrollHeight": 2215,
+        "overflow": "visible"
+      },
+      "visible": true
+    },
+    "after": {
+      "button": {
+        "x": 311,
+        "y": 2142.0625,
+        "width": 104.96875,
+        "height": 46
+      },
+      "overlay": {
+        "height": 900,
+        "scrollHeight": 2215,
+        "overflow": "visible"
+      },
+      "visible": true
+    },
+    "escapeCloses": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "before": {
+      "button": {
+        "x": 42.703125,
+        "y": 5074.625,
+        "width": 104.96875,
+        "height": 46
+      },
+      "overlay": {
+        "height": 844,
+        "scrollHeight": 5148,
+        "overflow": "visible"
+      },
+      "visible": true
+    },
+    "after": {
+      "button": {
+        "x": 42.703125,
+        "y": 5074.625,
+        "width": 104.96875,
+        "height": 46
+      },
+      "overlay": {
+        "height": 844,
+        "scrollHeight": 5148,
+        "overflow": "visible"
+      },
+      "visible": true
+    },
+    "escapeCloses": true
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "before": {
+      "button": {
+        "x": 56.3125,
+        "y": 2108,
+        "width": 104.96875,
+        "height": 46
+      },
+      "overlay": {
+        "height": 390,
+        "scrollHeight": 2181,
+        "overflow": "visible"
+      },
+      "visible": true
+    },
+    "after": {
+      "button": {
+        "x": 56.3125,
+        "y": 2108,
+        "width": 104.96875,
+        "height": 46
+      },
+      "overlay": {
+        "height": 390,
+        "scrollHeight": 2181,
+        "overflow": "visible"
+      },
+      "visible": true
+    },
+    "escapeCloses": true
+  }
+]

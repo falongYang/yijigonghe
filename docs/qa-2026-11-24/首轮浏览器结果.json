@@ -1,0 +1,106 @@
+[
+  {
+    "name": "1440选关开局",
+    "status": "PASS"
+  },
+  {
+    "name": "1440按键拖拽暂停恢复",
+    "status": "PASS"
+  },
+  {
+    "name": "1440选兵移动建造",
+    "status": "PASS"
+  },
+  {
+    "name": "1440小地图下令与镜头",
+    "status": "FAIL",
+    "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(await p.evaluate(before=>{const w=window.__ANT_EPOCH__.game.world;return Math.hypot(w.cam.tx-before.x,w.cam.tz-before.z)>1},before))\n\n    at file:///Users/loganyang/%E6%B8%B8%E6%88%8F/yijigonghe/test-qa-final-owner-browser.mjs:15:835\n    at async check (file:///Users/loganyang/%E6%B8%B8%E6%88%8F/yijigonghe/test-qa-final-owner-browser.mjs:7:77)\n    at async file:///Users/loganyang/%E6%B8%B8%E6%88%8F/yijigonghe/test-qa-final-owner-browser.mjs:15:1"
+  },
+  {
+    "name": "1440帮助图鉴穿透退出重开",
+    "status": "PASS"
+  },
+  {
+    "name": "1440模拟触屏拖动及布局",
+    "status": "FAIL",
+    "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(await p.evaluate(b=>{const w=window.__ANT_EPOCH__.game.world;return Math.hypot(w.cam.tx-b.x,w.cam.tz-b.z)>.1},before))\n\n    at file:///Users/loganyang/%E6%B8%B8%E6%88%8F/yijigonghe/test-qa-final-owner-browser.mjs:17:517\n    at async check (file:///Users/loganyang/%E6%B8%B8%E6%88%8F/yijigonghe/test-qa-final-owner-browser.mjs:7:77)\n    at async file:///Users/loganyang/%E6%B8%B8%E6%88%8F/yijigonghe/test-qa-final-owner-browser.mjs:17:1"
+  },
+  {
+    "name": "1440浏览器错误",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "name": "390选关开局",
+    "status": "PASS"
+  },
+  {
+    "name": "390按键拖拽暂停恢复",
+    "status": "PASS"
+  },
+  {
+    "name": "390选兵移动建造",
+    "status": "PASS"
+  },
+  {
+    "name": "390小地图下令与镜头",
+    "status": "PASS"
+  },
+  {
+    "name": "390帮助图鉴穿透退出重开",
+    "status": "PASS"
+  },
+  {
+    "name": "390模拟触屏拖动及布局",
+    "status": "FAIL",
+    "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(await p.evaluate(b=>{const w=window.__ANT_EPOCH__.game.world;return Math.hypot(w.cam.tx-b.x,w.cam.tz-b.z)>.1},before))\n\n    at file:///Users/loganyang/%E6%B8%B8%E6%88%8F/yijigonghe/test-qa-final-owner-browser.mjs:17:517\n    at async check (file:///Users/loganyang/%E6%B8%B8%E6%88%8F/yijigonghe/test-qa-final-owner-browser.mjs:7:77)\n    at async file:///Users/loganyang/%E6%B8%B8%E6%88%8F/yijigonghe/test-qa-final-owner-browser.mjs:17:1"
+  },
+  {
+    "name": "390浏览器错误",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "name": "844选关开局",
+    "status": "PASS"
+  },
+  {
+    "name": "844按键拖拽暂停恢复",
+    "status": "PASS"
+  },
+  {
+    "name": "844选兵移动建造",
+    "status": "PASS"
+  },
+  {
+    "name": "844小地图下令与镜头",
+    "status": "PASS"
+  },
+  {
+    "name": "844帮助图鉴穿透退出重开",
+    "status": "PASS"
+  },
+  {
+    "name": "844模拟触屏拖动及布局",
+    "status": "PASS"
+  },
+  {
+    "name": "844浏览器错误",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "name": "失败导入保留旧档",
+    "status": "PASS",
+    "detail": {
+      "cases": [
+        "非法JSON",
+        "超过64KB"
+      ]
+    }
+  },
+  {
+    "name": "拒绝存储仍可开局",
+    "status": "PASS"
+  }
+]
