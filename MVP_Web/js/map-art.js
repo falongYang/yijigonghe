@@ -58,3 +58,12 @@ export const MAP_ART = [
     props: [{ type: 'crystal', count: 22 }, { type: 'shard', count: 16 }, { type: 'glowmoss', count: 18 }], weather: 'embers', landmark: 'crystalmonolith',
   },
 ];
+
+// 候选专用：留空走廊，仅使用模拟提供的确定性背景点位。
+export const TWIN_WINGS_ART = {
+  ...MAP_ART[0],
+  name: '焦土双翼（候选）', tag: '焦土 · 双翼水盘',
+  brief: '两翼独立水盘可经陆地连接；中央食源与东侧单井需要主动争夺。',
+  scatter: { grass: 0, peb: 0, rock: 0, twig: 0 },
+  props: [], landmark: null,
+};

@@ -3,7 +3,7 @@
  * 美术主题来自 map-art.js；组装后由 rts.js 转出，保持既有 import 路径不变。
  */
 import { MAP, HALF_W, HALF_H } from './map-bounds.js';
-import { MAP_ART } from './map-art.js';
+import { MAP_ART, TWIN_WINGS_ART } from './map-art.js';
 
 export const MAP_RULES = [
   { // 0 焦土平原
@@ -511,6 +511,7 @@ export function minimapZonesFor(mode, chapter) {
 // Opt-in candidate: #auto?sp=SP01&m=skirmish&c=6. Campaign and default remain unchanged.
 export const TWIN_WINGS_CANDIDATE = {
   ...SKIRMISH_MAP,
+  ...TWIN_WINGS_ART,
   name: '焦土双翼（候选）', tag: '独立规则候选',
   desc: '对称双翼资源布局；水盘不阻断陆路，中央单井需主动争夺。',
   water: [{ x: -58, z: 16, r: 14 }, { x: 58, z: -16, r: 14 }],

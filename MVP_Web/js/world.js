@@ -7,6 +7,7 @@ import {
   MAP, HALF_W, HALF_H, BUILDINGS, SIDES, SKIRMISH_MAP, UNITS, RESOURCES, UNIT_INTENT,
   terrainNoise as noise2, terrainHeight, TERRAIN, mapZones, mapWells, mapObstacles, zoneAt,
 } from './rts.js';
+import { TWIN_WINGS_CANDIDATE } from './maps.js';
 import { ERAS } from './data.js';
 import { FX_BUILDERS } from './fx.js';
 import { installLocomotion, updateLocomotion } from './locomotion.js';
@@ -501,10 +502,18 @@ export class World {
     return [dx * distance, dz * distance];
   }
 
+  // Candidate decorations are reproducible; legacy maps retain their original randomness.
+  _mapVisualRandom(cfg) {
+    if (cfg !== TWIN_WINGS_CANDIDATE) return Math.random;
+    let seed = 1206;
+    return () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+  }
+
   _buildScatter() { this._rebuildScatter(SKIRMISH_MAP); }
 
   // 依据地图配置重建散布细节（密度/配色随章节地形变化）
   _rebuildScatter(cfg) {
+    const random = this._mapVisualRandom(cfg);
     for (const c of [...this.scatterGroup.children]) {
       this.scatterGroup.remove(c);
       c.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
@@ -516,11 +525,11 @@ export class World {
       new THREE.MeshStandardMaterial({ color: grassColor, roughness: 1 }), sc.grass);
     grass.receiveShadow = true;
     for (let i = 0; i < sc.grass; i++) {
-      const x = (Math.random() - 0.5) * MAP.W * 0.96, z = (Math.random() - 0.5) * MAP.H * 0.96;
-      const s = 0.7 + Math.random() * 1.4;
+      const x = (random() - 0.5) * MAP.W * 0.96, z = (random() - 0.5) * MAP.H * 0.96;
+      const s = 0.7 + random() * 1.4;
       d.position.set(x, noise2(x, z) * 2.4 + 0.2, z);
-      d.rotation.y = Math.random() * 6.28;
-      d.scale.set(s, s * (0.8 + Math.random() * 0.6), s);
+      d.rotation.y = random() * 6.28;
+      d.scale.set(s, s * (0.8 + random() * 0.6), s);
       d.updateMatrix(); grass.setMatrixAt(i, d.matrix);
     }
     this.scatterGroup.add(grass);
@@ -530,21 +539,21 @@ export class World {
       new THREE.MeshStandardMaterial({ color: pebColor, roughness: 0.95 }), sc.peb);
     pebbles.castShadow = true; pebbles.receiveShadow = true;
     for (let i = 0; i < sc.peb; i++) {
-      const x = (Math.random() - 0.5) * MAP.W * 0.95, z = (Math.random() - 0.5) * MAP.H * 0.95;
-      const s = 0.4 + Math.random() * 1.3;
+      const x = (random() - 0.5) * MAP.W * 0.95, z = (random() - 0.5) * MAP.H * 0.95;
+      const s = 0.4 + random() * 1.3;
       d.position.set(x, noise2(x, z) * 2.4 + s * 0.3, z);
-      d.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+      d.rotation.set(random() * 3, random() * 3, random() * 3);
       d.scale.setScalar(s); d.updateMatrix(); pebbles.setMatrixAt(i, d.matrix);
     }
     this.scatterGroup.add(pebbles);
 
     const twigMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(cfg.pal.low).lerp(new THREE.Color(0x000000), 0.2), roughness: 1 });
     for (let i = 0; i < sc.twig; i++) {
-      const x = (Math.random() - 0.5) * MAP.W * 0.9, z = (Math.random() - 0.5) * MAP.H * 0.9;
-      const len = 4 + Math.random() * 7;
+      const x = (random() - 0.5) * MAP.W * 0.9, z = (random() - 0.5) * MAP.H * 0.9;
+      const len = 4 + random() * 7;
       const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.3, len, 6), twigMat);
       tw.position.set(x, noise2(x, z) * 2.4 + 0.3, z);
-      tw.rotation.set(Math.PI / 2, Math.random() * 6.28, (Math.random() - 0.5) * 0.4);
+      tw.rotation.set(Math.PI / 2, random() * 6.28, (random() - 0.5) * 0.4);
       tw.castShadow = true; tw.receiveShadow = true;
       this.scatterGroup.add(tw);
     }
@@ -552,8 +561,8 @@ export class World {
     const rockMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(cfg.pal.low).lerp(new THREE.Color(0xffffff), 0.1), roughness: 1 });
     for (let i = 0; i < sc.rock; i++) {
       const a = (i / Math.max(1, sc.rock)) * Math.PI * 2;
-      const r = 6 + Math.random() * 8;
-      const [x, z] = this._edgeRockPosition(a, 12 + r + Math.random() * 8);
+      const r = 6 + random() * 8;
+      const [x, z] = this._edgeRockPosition(a, 12 + r + random() * 8);
       const rock = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), rockMat);
       rock.scale.set(1, 0.58, 0.82);
       rock.rotation.y = a;
@@ -568,6 +577,7 @@ export class World {
 
   // 依据地图配置重建生物群系专属道具（不同章节地形各有植被 / 遗迹 / 晶石）
   _rebuildProps(cfg) {
+    const random = this._mapVisualRandom(cfg);
     for (const c of [...this.propGroup.children]) {
       this.propGroup.remove(c);
       c.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
@@ -587,7 +597,7 @@ export class World {
     };
     const posFor = () => {
       for (let k = 0; k < 18; k++) {
-        const x = (Math.random() - 0.5) * MAP.W * 0.94, z = (Math.random() - 0.5) * MAP.H * 0.94;
+        const x = (random() - 0.5) * MAP.W * 0.94, z = (random() - 0.5) * MAP.H * 0.94;
         if (clear(x, z)) return [x, z];
       }
       return null;
@@ -602,8 +612,8 @@ export class World {
         const [x, z] = p;
         const o = proto.clone(true);
         o.position.set(x, noise2(x, z) * 2.4, z);
-        o.rotation.y = Math.random() * 6.28;
-        const s = 0.8 + Math.random() * 0.7; o.scale.setScalar(s);
+        o.rotation.y = random() * 6.28;
+        const s = 0.8 + random() * 0.7; o.scale.setScalar(s);
         o.traverse(nd => { if (nd.isMesh) { nd.castShadow = true; nd.receiveShadow = true; } });
         this.propGroup.add(o);
       }
@@ -851,6 +861,7 @@ export class World {
   /** 地面斑块：按地图配色在地面散布若干柔性圆盘，软化大面积纯色地面、强化生物群系辨识。
    *  焦土用焦黑灼痕、泽国/海岸用浅色湿斑、虚空用发光苔斑，其余用苔绿/土色斑。 */
   _rebuildDecals(cfg) {
+    const random = this._mapVisualRandom(cfg);
     for (const c of [...this.decalGroup.children]) {
       this.decalGroup.remove(c);
       c.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
@@ -905,9 +916,9 @@ export class World {
     for (const s of spec) {
       for (let i = 0; i < s.n; i++) {
         let x = 0, z = 0, ok = false;
-        for (let k = 0; k < 16 && !ok; k++) { x = (Math.random() - 0.5) * MAP.W * 0.92; z = (Math.random() - 0.5) * MAP.H * 0.92; ok = clear(x, z, 4); }
+        for (let k = 0; k < 16 && !ok; k++) { x = (random() - 0.5) * MAP.W * 0.92; z = (random() - 0.5) * MAP.H * 0.92; ok = clear(x, z, 4); }
         if (!ok) continue;
-        const r = s.r[0] + Math.random() * (s.r[1] - s.r[0]);
+        const r = s.r[0] + random() * (s.r[1] - s.r[0]);
         const mat = new THREE.MeshStandardMaterial({ color: s.col, roughness: 1, metalness: 0,
           transparent: true, opacity: s.op, depthWrite: false, side: THREE.DoubleSide,
           emissive: s.glow ? new THREE.Color(s.col) : new THREE.Color(0x000000), emissiveIntensity: s.glow || 0 });
@@ -1293,6 +1304,7 @@ export class World {
 
   /** 按地图配置重建：巢区→资源点的贴地蚁道、双方领地环、边界岩脊。 */
   _rebuildPaths(cfg) {
+    const random = this._mapVisualRandom(cfg);
     for (const c of [...this.terrainGroup.children]) {
       this.terrainGroup.remove(c);
       c.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
@@ -1363,8 +1375,8 @@ export class World {
     const d = new THREE.Object3D();
     for (let i = 0; i < N; i++) {
       const a = (i / N) * Math.PI * 2;
-      const rr = 1.8 + Math.random() * 2.8;
-      const [x, z] = this._edgeRockPosition(a, rr + 3 + Math.random() * 15);
+      const rr = 1.8 + random() * 2.8;
+      const [x, z] = this._edgeRockPosition(a, rr + 3 + random() * 15);
       d.position.set(x, this._groundY(x, z) - rr * 0.08, z);
       d.rotation.set(0, a, 0);
       d.scale.set(rr, rr * 0.5, rr);
@@ -1572,7 +1584,11 @@ export class World {
       const mesh = new THREE.Mesh(geo, mat);
       const gy = this._groundY(ob.x, ob.z);
       const R = () => Math.random();
-      if (isRock) {
+      if (isRock && this.mapCfg === TWIN_WINGS_CANDIDATE) {
+        mesh.position.set(ob.x, gy + ob.r * 0.55, ob.z);
+        mesh.scale.set(1, 0.85, 1);
+        mesh.rotation.set(0, ob.rot, 0);
+      } else if (isRock) {
         mesh.position.set(ob.x + (R() - 0.5) * ob.r * 0.3, gy + ob.r * 0.55, ob.z + (R() - 0.5) * ob.r * 0.3);
         mesh.scale.set(1, 0.85 + R() * 0.3, 1);
         mesh.rotation.set(R() * 0.4, ob.rot, R() * 0.4);
