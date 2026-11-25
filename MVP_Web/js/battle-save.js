@@ -1,3 +1,4 @@
+import { createCampaignRuntime, validateCampaignRuntime } from './campaign-objectives.js';
 import { UNITS, BUILDINGS, CAMPAIGN, MAX_ERA } from './rts.js';
 import { SPECIES_BY_ID } from './data.js';
 import { Simulation } from './sim.js';
@@ -80,6 +81,7 @@ function validateState(s) {
     }
   };
   walk(s);
+  validateCampaignRuntime(s.campaignRuntime,s.mode,s.chapter);
   if (!['skirmish','campaign'].includes(s.mode) || ![null,'win','lose'].includes(s.ended)) fail();
   if (s.mode === 'campaign' && (!Number.isInteger(s.chapter) || !CAMPAIGN[s.chapter])) fail();
   for (const side of ['P','E']) {
@@ -122,7 +124,7 @@ function validateState(s) {
     if (example instanceof Uint8Array) { if (!(value instanceof Uint8Array)) fail(); return; }
     if (!value || typeof value !== 'object' || Array.isArray(value)) fail();
     for (const key of Object.keys(example)) {
-      if (key === 'listeners') continue;
+      if (key === 'listeners' || key === 'campaignRuntime') continue;
       if (!Object.hasOwn(value,key)) fail();
       shape(value[key],example[key]);
     }
@@ -136,15 +138,20 @@ export function serializeBattle(sim) {
   if (!(sim instanceof Simulation) || !sim.sp) throw new BattleSaveError('INVALID_DATA');
   const state = {...sim}; delete state.listeners;
   validateState(state);
-  return JSON.stringify({format:'yijigonghe.battle', version:1, state:pack(state)});
+  return JSON.stringify({format:'yijigonghe.battle', version:2, state:pack(state)});
 }
 export function restoreBattle(text) {
   try {
     if (typeof text !== 'string' || text.length > 20000000) throw Error();
     const doc = JSON.parse(text);
     if (doc.format !== 'yijigonghe.battle') throw Error();
-    if (doc.version !== 1) throw new BattleSaveError('UNSUPPORTED_VERSION');
+    if (![1,2].includes(doc.version)) throw new BattleSaveError('UNSUPPORTED_VERSION');
     const state = unpack(doc.state), sim = new Simulation();
+    // Migrate before constructor completeness and baseline shape validation.
+    if (doc.version === 1) {
+      if (Object.hasOwn(state,'campaignRuntime')) throw Error();
+      state.campaignRuntime = state.mode === 'campaign' ? createCampaignRuntime(state.chapter,'legacy') : null;
+    }
     for (const k of Object.keys(sim)) if (k !== 'listeners' && !Object.hasOwn(state,k)) throw Error();
     for (const k of Object.keys(state)) if (typeof Simulation.prototype[k] === 'function' || k === 'listeners') throw Error();
     if (!state.sp?.P || !state.sp?.E || !Number.isFinite(state.time) || state.time < 0 || !(state.selected instanceof Set)) throw Error();
@@ -163,7 +170,7 @@ export function restoreBattle(text) {
     Object.setPrototypeOf(sim.scouting, ScoutingMemory.prototype);
     Object.setPrototypeOf(sim.navigation, Navigation.prototype);
     return sim;
-  } catch (e) { throw e instanceof BattleSaveError ? e : new BattleSaveError('INVALID_DATA'); }
+  } catch (e) { throw e instanceof BattleSaveError ? e : new BattleSaveError(e.code === 'UNSUPPORTED_VERSION' ? e.code : 'INVALID_DATA'); }
 }
 export function saveBattle(sim, storage) {
   const text = serializeBattle(sim); restoreBattle(text);

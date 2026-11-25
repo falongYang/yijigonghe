@@ -10,7 +10,7 @@ assert.equal(serializeBattle(a),serializeBattle(b));
 let value=text;
 const storage={setItem(k,v){value=v;},getItem(){return value;}};
 saveBattle(a,storage); assert.equal(serializeBattle(loadBattle(storage)),serializeBattle(a));
-assert.throws(()=>restoreBattle(text.replace('"version":1','"version":9')), {code:'UNSUPPORTED_VERSION'});
+assert.throws(()=>restoreBattle(text.replace('"version":2','"version":9')), {code:'UNSUPPORTED_VERSION'});
 assert.throws(()=>restoreBattle('{}'),{code:'INVALID_DATA'});
 assert.throws(()=>saveBattle(a,{setItem(){throw Error();}}),{code:'STORAGE_DENIED'});
 console.log('PASS battle roundtrip, deterministic continuation, storage and rejection');

@@ -3,6 +3,7 @@
  * 经验升级与进化·敌方 AI·资源掠夺·胜负判定。纯逻辑 + 事件，渲染由 world.js 镜像。
  */
 import { SPECIES_BY_ID } from './data.js';
+import { createCampaignRuntime } from './campaign-objectives.js';
 import { tickWellTactics } from './ai-wells.js';
 import { ScoutingMemory } from './scouting.js';
 import { Navigation } from './navigation.js';
@@ -86,6 +87,7 @@ export class Simulation {
     this.climate = MAP_CLIMATES[0];   // 六章环境规则（reset 时按章节重取）
     this.weather = null;              // 逐章天气（reset 时按章节重取）
     this.terrainHazards = [];         // 静态危害地块（熔岩 / 酸池），reset 时按章节生成
+    this.campaignRuntime = null;
     this.objective = null;            // 场景目标（reset 时按 opts 装配）
     this.tradeDone = 0;               // 资源贸易累计次数
     this.refined = { P: false, E: false };  // 精炼巢室：全军强化标记
@@ -255,6 +257,7 @@ export class Simulation {
     const enemyId = pickEnemySpecies(playerId);
     this.mode = mode;
     this.chapter = chapter;
+    this.campaignRuntime = mode === 'campaign' ? createCampaignRuntime(chapter) : null;
     this.difficulty = applyDifficulty(difficulty);
     if (mode === 'campaign' && chapter != null) {
       const ch = CAMPAIGN[chapter];
