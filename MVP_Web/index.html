@@ -19,7 +19,8 @@
   <div id="threat-veil"></div>
 
   <!-- 加载/启动报错 -->
-  <div id="boot-error" class="hidden"></div>
+  <div id="boot-loading" role="status" aria-live="polite"><p id="boot-stage">正在准备场景…</p></div>
+  <div id="boot-error" class="hidden" role="alert"><p id="boot-message"></p><button id="boot-retry">重试</button><button id="boot-menu">返回菜单</button></div>
 
   <!-- WebGL 上下文中断提示：显卡/驱动切换时冻结战局并提示，恢复后自动隐藏 -->
   <div id="gl-status" class="hidden" role="status" aria-live="polite"></div>
@@ -338,6 +339,18 @@
     </div>
   </div>
 
+  <script>
+  window.__ANT_BOOT__ = {
+    show(text) { document.body.dataset.bootBusy='true';document.getElementById('boot-stage').textContent=text;document.getElementById('boot-loading').classList.remove('hidden'); },
+    ready() { delete document.body.dataset.bootBusy;document.getElementById('boot-loading').classList.add('hidden'); },
+    fail(text) { this.ready();document.body.dataset.bootBusy='true';document.getElementById('boot-message').textContent='场景加载失败：'+text;document.getElementById('boot-error').classList.remove('hidden');document.getElementById('boot-retry').focus(); }
+  };
+  window.__ANT_BOOT__.show('正在准备场景…');
+  document.getElementById('boot-retry').onclick=()=>location.reload();
+  document.getElementById('boot-menu').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);location.reload();};
+  window.addEventListener('error',event=>{if(event.target?.tagName==='SCRIPT')window.__ANT_BOOT__.fail('无法载入应用模块，请检查连接后重试');},true);
+  window.addEventListener('keydown',event=>{if(document.body.dataset.bootBusy==='true'&&event.target?.tagName!=='BUTTON'){event.preventDefault();event.stopImmediatePropagation();}},true);
+  </script>
   <script type="importmap">
   { "imports": { "three": "./vendor/three.module.js" } }
   </script>

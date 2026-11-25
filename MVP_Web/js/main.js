@@ -121,14 +121,15 @@ function boot() {
       setTimeout(() => startGame(sp, sel), 150);
     }
     requestAnimationFrame(loop);
+    window.__ANT_BOOT__?.ready();
   } catch (e) {
     showBootError(e);
   }
 }
 function showBootError(e) {
-  const d = document.getElementById('boot-error');
-  d.classList.remove('hidden');
-  d.textContent = '启动失败：' + (e && e.message ? e.message : e);
+  game.running=false;
+  document.getElementById('hud')?.classList.add('hidden');
+  window.__ANT_BOOT__?.fail(e && e.message ? e.message : String(e));
   console.error(e);
 }
 
@@ -176,6 +177,12 @@ function prefersReducedMotion() {
 }
 
 function startGame(spId, sel = {}) {
+  window.__ANT_BOOT__?.show('正在构建地图…');
+  game.running=false;
+  try { prepareBattle(spId,sel);window.__ANT_BOOT__?.ready(); }
+  catch(error) { showBootError(error); }
+}
+function prepareBattle(spId, sel = {}) {
   const { mode = 'skirmish', chapter = 0, archetype = null, difficulty = 'normal' } = sel;
   resetTransientInput(game, world, world.canvas);
   clearPendingAction(game, world, ui);

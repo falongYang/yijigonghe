@@ -1,0 +1,31 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {mkdirSync,writeFileSync} from 'node:fs';
+const touch=process.argv.includes('--touch');
+const out='docs/qa-12-f';mkdirSync(out,{recursive:true});
+const b=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});const results=[];
+try{for(const [width,height]of [[844,390],[740,360]]){
+ const p=await b.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch});await p.addInitScript(()=>localStorage.setItem('ant_epoch_tut_v1','1'));
+ await p.goto('http://127.0.0.1:8000/#auto?sp=SP01&m=skirmish&c=6');await p.waitForFunction(()=>window.__ANT_EPOCH__?.game.running);
+ assert.equal(await p.locator('#compact-hud').count(),1,'compact interface required');
+ const activate=selector=>touch?p.tap(selector):p.click(selector);
+ const metrics=await p.evaluate(()=>{const rect=id=>{const r=document.getElementById(id).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom};};return {top:rect('res'),bottom:rect('compact-hud'),buttons:[...document.querySelectorAll('#compact-actions button,#compact-pause')].map(el=>({id:el.id,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})),overflow:document.documentElement.scrollWidth>innerWidth};});
+ assert.ok(metrics.top.bottom<=44.5);assert.ok(metrics.bottom.height<=88.5);assert.ok(metrics.bottom.y-metrics.top.bottom>=220);assert.ok(metrics.buttons.every(r=>r.width>=44&&r.height>=44));assert.equal(metrics.overflow,false);
+ await p.evaluate(()=>{const {game:g}=window.__ANT_EPOCH__;g.speed=0;g.world.intro=null;document.querySelector('#map-brief')?.classList.add('hidden');g.sim.selected.add(g.sim.units.find(u=>u.side==='P').id);g.ui.selSig='';g.ui.refresh();});
+ const before=await p.evaluate(()=>{const s=window.__ANT_EPOCH__.game.sim;return JSON.stringify([...s.selected].map(id=>{const u=s.getUnit(id);return {id,state:u.state,target:u.target};}));});
+ await activate('#compact-build');await p.waitForFunction(()=>document.getElementById('hud').dataset.compactPanel==='build');
+ await p.locator('#build-buttons .bbtn').first()[touch?'tap':'click']();await p.waitForFunction(()=>window.__ANT_EPOCH__.game.pendingBuild);
+ await activate('#compact-command-2');assert.equal(await p.evaluate(()=>window.__ANT_EPOCH__.game.pendingBuild),null);
+ await activate('#compact-detail');await p.screenshot({path:`${out}/${width}-detail.png`});
+ await p.locator('#sel .compact-close').click();
+ assert.equal(await p.evaluate(()=>document.activeElement.id),'compact-detail');
+ await activate('#compact-map');const map=await p.locator('#minimap').boundingBox();assert.ok(Math.abs(map.width-108)<1);assert.ok(Math.abs(map.height-72)<1);
+ await p.locator('#minimap-wrap .compact-close').click();await activate('#compact-pause');
+ assert.equal(await p.evaluate(()=>window.__ANT_EPOCH__.game.paused),true);
+ await activate('#pause-resume');assert.equal(await p.evaluate(()=>window.__ANT_EPOCH__.game.paused),false);
+ await activate('#compact-more');await activate('#btn-help-hud');assert.equal(await p.evaluate(()=>document.activeElement.id),'btn-help-close');await p.keyboard.press('s');await p.keyboard.press('Escape');
+ assert.equal(await p.evaluate(()=>document.activeElement.id),'compact-more');
+ const after=await p.evaluate(()=>{const s=window.__ANT_EPOCH__.game.sim;return JSON.stringify([...s.selected].map(id=>{const u=s.getUnit(id);return {id,state:u.state,target:u.target};}));});assert.equal(after,before,'panel and modal input must not reach battlefield');
+ await p.evaluate(()=>{const {game:g}=window.__ANT_EPOCH__;g.sim.res.P={bio:0,min:0,ph:0};g.ui.refresh();});await activate('#compact-build');await p.locator('#build-buttons .bbtn').first()[touch?'tap':'click']();assert.ok((await p.locator('#toast').textContent()).includes('缺少：'));assert.equal(await p.evaluate(()=>window.__ANT_EPOCH__.game.pendingBuild),null);await p.locator('#build-panel .compact-close').click();
+ await p.screenshot({path:`${out}/${width}-hud.png`});results.push({width,height,touchEmulation:touch,...metrics,map});console.log('PASS HUD',width,height);await p.close();
+}}finally{await b.close();writeFileSync(`${out}/${touch?'touch':'hud'}-results.json`,JSON.stringify(results,null,2));}

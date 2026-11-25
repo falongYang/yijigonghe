@@ -14,6 +14,8 @@ import { Sound } from './audio.js';
 import { drawScouting } from './scouting.js';
 import { BattlefieldAtlas } from './atlas.js';
 import {unitVisualVisible,DOMAIN_MARKS} from './domain-visuals.js';
+import {CompactHUD} from './compact-hud.js';
+export function costShortfall(resources,cost) { return RES_ORDER.filter(r=>(cost[r]||0)>(resources[r]||0)).map(r=>`${RESOURCES[r].name}${Math.ceil(cost[r]-(resources[r]||0))}`).join('、'); }
 import { timelineHTML, victoryReason } from './battle-report.js';
 import { Profile, cleanName, fmtTime, summary } from './profile.js';
 
@@ -62,6 +64,7 @@ export class UI {
     this._initMinimap();
     this._initSettings();
     this.atlas = new BattlefieldAtlas(this);
+    this.compact = new CompactHUD(this);
     // 指挥官档案：本机身份 + 战绩（开始页档案卡 / HUD 徽记 / 结算页写回）
     this._profile = Profile.get();
     this._profileNew = this._profile.isNew;
@@ -815,7 +818,12 @@ export class UI {
       const btn = el('button', 'bbtn');
       btn.innerHTML = `<b>${b.name}</b><small></small>`;
       btn.title = b.desc;
-      btn.onclick = () => this.hooks.onBuild(type);
+      btn.onclick = () => {
+        if(this.game.paused)return;
+        const shortage=costShortfall(this.sim.res.P,effectiveBuildingCost(type,this.sim.sp.P,this.sim.era.P));
+        if(shortage){this.toast('缺少：'+shortage);return;}
+        this.hooks.onBuild(type);
+      };
       row.appendChild(btn);
       this._bbtns[type] = btn;
       this._bcost[type] = null;
@@ -1827,6 +1835,7 @@ export class UI {
     this._drawMinimap();
     this._refreshGroups();
     this.atlas?.render();
+    this.compact?.refresh();
   }
 
   /** 资源净速率：每 1 秒窗口结算一次，显示每秒入账/支出的实时净值（正绿 / 负橙）。
@@ -1938,7 +1947,7 @@ export class UI {
               <div class="qbar"><i style="width:${pct.toFixed(0)}%"></i></div>
               <button class="q-cancel" data-q="${i}" title="取消该项并退还资源">×</button></div>`;
         }).join('')}</div>`
-        : '';
+        : (BUILDINGS[b.type].produces ? '<div class="muted">暂无生产</div>' : '');
       const repairers = s.units.filter(u => u.repairId === b.id).length;
       const damaged = b.state !== 'constructing' && b.hp < b.maxHp - 0.5;
       body.innerHTML = `<div class="hpbar"><i style="width:${hp}%"></i></div>
@@ -1953,7 +1962,8 @@ export class UI {
           if (s.era.P < UNITS[tid].tech) continue;
           const e = effectiveUnit(tid, s.sp.P, s.era.P);
           const label = (UNITS[tid].role === 'econ' ? '生产' : '生产') + UNITS[tid].name + ` (${costStr(e.cost)})`;
-          this._addCtx(ctx, label, () => this.hooks.onProduce(b.id, tid), !canAfford(s.res.P, e.cost));
+          const shortage=costShortfall(s.res.P,e.cost);
+          this._addCtx(ctx, label, () => this.hooks.onProduce(b.id, tid), shortage ? '缺少：'+shortage : false);
         }
       }
       if (role.research && !b.research) {
@@ -2170,6 +2180,7 @@ export class UI {
     const btn = el('button', 'ctx-btn' + (disabled ? ' disabled' : ''), label);
     if (!disabled) btn.onclick = fn;
     parent.appendChild(btn);
+    if(typeof disabled==='string') { const reason=el('div','muted ctx-reason',disabled);parent.appendChild(reason);btn.title=disabled;btn.setAttribute('aria-disabled','true'); }
   }
 
   // ----------------------------------------------------------- 小地图绘制

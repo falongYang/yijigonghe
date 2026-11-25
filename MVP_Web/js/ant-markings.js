@@ -40,16 +40,19 @@ export function markAntBack(source, nest = false) {
 }
 
 export function installTeamTint(material, color) {
+  const fill={value:0};material.userData.teamFill=fill;
   const previous = material.onBeforeCompile;
   const key = material.customProgramCacheKey.bind(material);
   material.customProgramCacheKey = () => `${key()}-team-back-v1`;
   material.onBeforeCompile = shader => {
     previous.call(material,shader);
     shader.uniforms.antTeamColor = {value:new THREE.Color(color)};
+    shader.uniforms.antReadabilityFill=fill;
     shader.vertexShader = 'attribute float antTeamMask; attribute float antRoleMask; varying float vAntTeamMask; varying float vAntRoleMask;\n' + shader.vertexShader;
     shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAntTeamMask = antTeamMask; vAntRoleMask = antRoleMask;');
-    shader.fragmentShader = 'uniform vec3 antTeamColor; varying float vAntTeamMask; varying float vAntRoleMask;\n' + shader.fragmentShader;
+    shader.fragmentShader = 'uniform vec3 antTeamColor; uniform float antReadabilityFill; varying float vAntTeamMask; varying float vAntRoleMask;\n' + shader.fragmentShader;
     shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.35, 0.68, 0.08), vAntRoleMask);\ndiffuseColor.rgb = mix(diffuseColor.rgb, antTeamColor, vAntTeamMask);');
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','outgoingLight += vec3(antReadabilityFill);\n#include <opaque_fragment>');
   };
 }
 
@@ -72,8 +75,12 @@ export function buildDomainRing(enemy, domain) {
   const points=(DOMAIN_MARKS[domain]||DOMAIN_MARKS.land).points;
   const shape=new THREE.Shape(points.map(([x,y])=>new THREE.Vector2(x,y)));
   const glyph=new THREE.ShapeGeometry(shape);
+  glyph.translate(0,-4,0); // 域标置于环外，避免盖住兵种躯干轮廓。
   const glyphFlat=glyph.toNonIndexed();
-  const positions=[...flat.getAttribute('position').array,...glyphFlat.getAttribute('position').array];
-  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.computeVertexNormals();
+  const light=[...flat.getAttribute('position').array,...glyphFlat.getAttribute('position').array];
+  const ringSize=flat.getAttribute('position').array.length;
+  const dark=light.map((value,i)=>i%3===2?value:i>=ringSize&&i%3===1?(value+4)*1.12-4:value*1.12);
+  const positions=[...dark,...light],colors=positions.map((_,i)=>i<dark.length ? .025 : 1);
+  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.computeVertexNormals();
   ring.dispose();if(flat!==ring)flat.dispose();glyph.dispose();glyphFlat.dispose();return geometry;
 }

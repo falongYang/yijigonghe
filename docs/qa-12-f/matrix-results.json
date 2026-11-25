@@ -1,0 +1,1181 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "standard",
+    "night": false,
+    "mist": false,
+    "resourceContrast": 10.907596840952337,
+    "dayFactor": 1,
+    "hiddenEnemies": true,
+    "cameraName": "标准",
+    "marker": [
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8.000000000000002,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "standard",
+    "night": false,
+    "mist": true,
+    "resourceContrast": 10.907596840952337,
+    "dayFactor": 1,
+    "hiddenEnemies": true,
+    "cameraName": "标准",
+    "marker": [
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8.000000000000002,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "standard",
+    "night": true,
+    "mist": false,
+    "resourceContrast": 10.907596840952337,
+    "dayFactor": 0.16,
+    "hiddenEnemies": true,
+    "cameraName": "标准",
+    "marker": [
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8.000000000000002,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "standard",
+    "night": true,
+    "mist": true,
+    "resourceContrast": 10.907596840952337,
+    "dayFactor": 0.16,
+    "hiddenEnemies": true,
+    "cameraName": "标准",
+    "marker": [
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8.000000000000002,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "overhead",
+    "night": false,
+    "mist": false,
+    "resourceContrast": 10.907596840952337,
+    "dayFactor": 1,
+    "hiddenEnemies": true,
+    "cameraName": "俯瞰",
+    "marker": [
+      {
+        "glyphPixels": 8.078070913728268,
+        "linePixels": 2.5509697622299794
+      },
+      {
+        "glyphPixels": 8.076013215439282,
+        "linePixels": 2.550319962770299
+      },
+      {
+        "glyphPixels": 8.074529315887185,
+        "linePixels": 2.5498513629117427
+      },
+      {
+        "glyphPixels": 8.07660362996319,
+        "linePixels": 2.5505064094620598
+      },
+      {
+        "glyphPixels": 8.072916659524921,
+        "linePixels": 2.54934210300787
+      },
+      {
+        "glyphPixels": 9.521874640700087,
+        "linePixels": 3.0069077812737124
+      },
+      {
+        "glyphPixels": 8.079493443611627,
+        "linePixels": 2.5514189821931454
+      },
+      {
+        "glyphPixels": 8.077937038133983,
+        "linePixels": 2.550927485726521
+      },
+      {
+        "glyphPixels": 8.080424842382584,
+        "linePixels": 2.551713108120816
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "overhead",
+    "night": false,
+    "mist": true,
+    "resourceContrast": 10.907596840952337,
+    "dayFactor": 1,
+    "hiddenEnemies": true,
+    "cameraName": "俯瞰",
+    "marker": [
+      {
+        "glyphPixels": 8.000606421767866,
+        "linePixels": 2.52650729108459
+      },
+      {
+        "glyphPixels": 8.00058442753099,
+        "linePixels": 2.526500345536102
+      },
+      {
+        "glyphPixels": 8.000579864371561,
+        "linePixels": 2.526498904538388
+      },
+      {
+        "glyphPixels": 8.000602181302835,
+        "linePixels": 2.526505951990369
+      },
+      {
+        "glyphPixels": 8.000575017007915,
+        "linePixels": 2.526497373791973
+      },
+      {
+        "glyphPixels": 9.758502050822981,
+        "linePixels": 3.0816322265756786
+      },
+      {
+        "glyphPixels": 8.156959154266175,
+        "linePixels": 2.5758818381893183
+      },
+      {
+        "glyphPixels": 8.000607725848557,
+        "linePixels": 2.526507702899545
+      },
+      {
+        "glyphPixels": 8.000631560441361,
+        "linePixels": 2.5265152296130613
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "overhead",
+    "night": true,
+    "mist": false,
+    "resourceContrast": 10.907596840952337,
+    "dayFactor": 0.16,
+    "hiddenEnemies": true,
+    "cameraName": "俯瞰",
+    "marker": [
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8.000000000000002,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 9.760362177399747,
+        "linePixels": 3.0822196349683417
+      },
+      {
+        "glyphPixels": 8.158616856804942,
+        "linePixels": 2.576405323201561
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "overhead",
+    "night": true,
+    "mist": true,
+    "resourceContrast": 10.907596840952337,
+    "dayFactor": 0.16,
+    "hiddenEnemies": true,
+    "cameraName": "俯瞰",
+    "marker": [
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8.000000000000002,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 9.760362177399747,
+        "linePixels": 3.0822196349683417
+      },
+      {
+        "glyphPixels": 8.158616856804942,
+        "linePixels": 2.576405323201561
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "low",
+    "night": false,
+    "mist": false,
+    "resourceContrast": 10.907596840952337,
+    "dayFactor": 1,
+    "hiddenEnemies": true,
+    "cameraName": "低角",
+    "marker": [
+      {
+        "glyphPixels": 9.023474219221399,
+        "linePixels": 2.849518174490968
+      },
+      {
+        "glyphPixels": 8.58174048717661,
+        "linePixels": 2.7100233117399823
+      },
+      {
+        "glyphPixels": 9.061188353540988,
+        "linePixels": 2.861427901118207
+      },
+      {
+        "glyphPixels": 9.582935099955824,
+        "linePixels": 3.0261900315649974
+      },
+      {
+        "glyphPixels": 11.024374446711047,
+        "linePixels": 3.4813814042245412
+      },
+      {
+        "glyphPixels": 14.173669159114342,
+        "linePixels": 4.475895523930846
+      },
+      {
+        "glyphPixels": 12.193260889160696,
+        "linePixels": 3.850503438682325
+      },
+      {
+        "glyphPixels": 11.32003279110417,
+        "linePixels": 3.5747471971907907
+      },
+      {
+        "glyphPixels": 11.905146114340246,
+        "linePixels": 3.75951982558113
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "low",
+    "night": false,
+    "mist": true,
+    "resourceContrast": 10.907596840952337,
+    "dayFactor": 1,
+    "hiddenEnemies": true,
+    "cameraName": "低角",
+    "marker": [
+      {
+        "glyphPixels": 9.501022865156024,
+        "linePixels": 3.0003230100492706
+      },
+      {
+        "glyphPixels": 8.991742752598833,
+        "linePixels": 2.8394977113469997
+      },
+      {
+        "glyphPixels": 9.540201880123321,
+        "linePixels": 3.0126953305652595
+      },
+      {
+        "glyphPixels": 10.149650531833279,
+        "linePixels": 3.2051527995262985
+      },
+      {
+        "glyphPixels": 11.681345287112427,
+        "linePixels": 3.688845880140766
+      },
+      {
+        "glyphPixels": 14.950792986153608,
+        "linePixels": 4.721303048259035
+      },
+      {
+        "glyphPixels": 12.892337067469256,
+        "linePixels": 4.071264337095554
+      },
+      {
+        "glyphPixels": 11.942474562642369,
+        "linePixels": 3.771307756623906
+      },
+      {
+        "glyphPixels": 12.60141904622415,
+        "linePixels": 3.9793954882813103
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "low",
+    "night": true,
+    "mist": false,
+    "resourceContrast": 10.907596840952337,
+    "dayFactor": 0.16,
+    "hiddenEnemies": true,
+    "cameraName": "低角",
+    "marker": [
+      {
+        "glyphPixels": 9.50489615875311,
+        "linePixels": 3.0015461553957192
+      },
+      {
+        "glyphPixels": 8.995064986159555,
+        "linePixels": 2.8405468377345966
+      },
+      {
+        "glyphPixels": 9.544085686867723,
+        "linePixels": 3.013921795852965
+      },
+      {
+        "glyphPixels": 10.154256829237509,
+        "linePixels": 3.2066074197592136
+      },
+      {
+        "glyphPixels": 11.686684771780246,
+        "linePixels": 3.690532033193762
+      },
+      {
+        "glyphPixels": 14.957098941765912,
+        "linePixels": 4.72329440266292
+      },
+      {
+        "glyphPixels": 12.89799575731209,
+        "linePixels": 4.0730512917827655
+      },
+      {
+        "glyphPixels": 11.947526552977136,
+        "linePixels": 3.7729031219927798
+      },
+      {
+        "glyphPixels": 12.607067238019642,
+        "linePixels": 3.9811791277956763
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "view": "low",
+    "night": true,
+    "mist": true,
+    "resourceContrast": 10.907596840952337,
+    "dayFactor": 0.16,
+    "hiddenEnemies": true,
+    "cameraName": "低角",
+    "marker": [
+      {
+        "glyphPixels": 9.50489615875311,
+        "linePixels": 3.0015461553957192
+      },
+      {
+        "glyphPixels": 8.995064986159555,
+        "linePixels": 2.8405468377345966
+      },
+      {
+        "glyphPixels": 9.544085686867723,
+        "linePixels": 3.013921795852965
+      },
+      {
+        "glyphPixels": 10.154256829237509,
+        "linePixels": 3.2066074197592136
+      },
+      {
+        "glyphPixels": 11.686684771780246,
+        "linePixels": 3.690532033193762
+      },
+      {
+        "glyphPixels": 14.957098941765912,
+        "linePixels": 4.72329440266292
+      },
+      {
+        "glyphPixels": 12.89799575731209,
+        "linePixels": 4.0730512917827655
+      },
+      {
+        "glyphPixels": 11.947526552977136,
+        "linePixels": 3.7729031219927798
+      },
+      {
+        "glyphPixels": 12.607067238019642,
+        "linePixels": 3.9811791277956763
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "standard",
+    "night": false,
+    "mist": false,
+    "resourceContrast": 16.78300905121823,
+    "dayFactor": 1,
+    "hiddenEnemies": true,
+    "cameraName": "标准",
+    "marker": [
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "standard",
+    "night": false,
+    "mist": true,
+    "resourceContrast": 16.78300905121823,
+    "dayFactor": 1,
+    "hiddenEnemies": true,
+    "cameraName": "标准",
+    "marker": [
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "standard",
+    "night": true,
+    "mist": false,
+    "resourceContrast": 16.78300905121823,
+    "dayFactor": 0.16,
+    "hiddenEnemies": true,
+    "cameraName": "标准",
+    "marker": [
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "standard",
+    "night": true,
+    "mist": true,
+    "resourceContrast": 16.78300905121823,
+    "dayFactor": 0.16,
+    "hiddenEnemies": true,
+    "cameraName": "标准",
+    "marker": [
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "overhead",
+    "night": false,
+    "mist": false,
+    "resourceContrast": 16.78300905121823,
+    "dayFactor": 1,
+    "hiddenEnemies": true,
+    "cameraName": "俯瞰",
+    "marker": [
+      {
+        "glyphPixels": 8.029902606003374,
+        "linePixels": 2.5357587176852756
+      },
+      {
+        "glyphPixels": 8.029154547364108,
+        "linePixels": 2.535522488641297
+      },
+      {
+        "glyphPixels": 8.028576124987412,
+        "linePixels": 2.535339828943393
+      },
+      {
+        "glyphPixels": 8.029329450960901,
+        "linePixels": 2.5355777213560744
+      },
+      {
+        "glyphPixels": 8.027931912385142,
+        "linePixels": 2.5351363933847817
+      },
+      {
+        "glyphPixels": 8.028756520665198,
+        "linePixels": 2.535396795999536
+      },
+      {
+        "glyphPixels": 8.030454395349963,
+        "linePixels": 2.53593296695262
+      },
+      {
+        "glyphPixels": 8.029844151745312,
+        "linePixels": 2.535740258445888
+      },
+      {
+        "glyphPixels": 8.030764024678815,
+        "linePixels": 2.5360307446354153
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "overhead",
+    "night": false,
+    "mist": true,
+    "resourceContrast": 16.78300905121823,
+    "dayFactor": 1,
+    "hiddenEnemies": true,
+    "cameraName": "俯瞰",
+    "marker": [
+      {
+        "glyphPixels": 8.000223660057726,
+        "linePixels": 2.5263864189655982
+      },
+      {
+        "glyphPixels": 8.000220748658972,
+        "linePixels": 2.526385499576518
+      },
+      {
+        "glyphPixels": 8.000224390297175,
+        "linePixels": 2.5263866495675287
+      },
+      {
+        "glyphPixels": 8.00022765559405,
+        "linePixels": 2.5263876807139103
+      },
+      {
+        "glyphPixels": 8.000225692258386,
+        "linePixels": 2.5263870607131746
+      },
+      {
+        "glyphPixels": 8.000225280531724,
+        "linePixels": 2.526386930694229
+      },
+      {
+        "glyphPixels": 8.000235568801072,
+        "linePixels": 2.526390179621391
+      },
+      {
+        "glyphPixels": 8.000224808168074,
+        "linePixels": 2.52638678152676
+      },
+      {
+        "glyphPixels": 8.000229051079252,
+        "linePixels": 2.526388121393448
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "overhead",
+    "night": true,
+    "mist": false,
+    "resourceContrast": 16.78300905121823,
+    "dayFactor": 0.16,
+    "hiddenEnemies": true,
+    "cameraName": "俯瞰",
+    "marker": [
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.5263157894736836
+      },
+      {
+        "glyphPixels": 8.000000000000002,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "overhead",
+    "night": true,
+    "mist": true,
+    "resourceContrast": 16.78300905121823,
+    "dayFactor": 0.16,
+    "hiddenEnemies": true,
+    "cameraName": "俯瞰",
+    "marker": [
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.5263157894736836
+      },
+      {
+        "glyphPixels": 8.000000000000002,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "low",
+    "night": false,
+    "mist": false,
+    "resourceContrast": 16.78300905121823,
+    "dayFactor": 1,
+    "hiddenEnemies": true,
+    "cameraName": "低角",
+    "marker": [
+      {
+        "glyphPixels": 8.083211885964483,
+        "linePixels": 2.552593227146679
+      },
+      {
+        "glyphPixels": 8.075240304903847,
+        "linePixels": 2.5500758857591097
+      },
+      {
+        "glyphPixels": 8.083128321950667,
+        "linePixels": 2.552566838510737
+      },
+      {
+        "glyphPixels": 8.092781892020458,
+        "linePixels": 2.5556153343222503
+      },
+      {
+        "glyphPixels": 8.093485917931266,
+        "linePixels": 2.555837658294084
+      },
+      {
+        "glyphPixels": 8.086155042585041,
+        "linePixels": 2.5535226450268556
+      },
+      {
+        "glyphPixels": 8.090047104794706,
+        "linePixels": 2.5547517173035916
+      },
+      {
+        "glyphPixels": 8.086393302431908,
+        "linePixels": 2.5535978849784975
+      },
+      {
+        "glyphPixels": 8.091818674105147,
+        "linePixels": 2.555311160243731
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "low",
+    "night": false,
+    "mist": true,
+    "resourceContrast": 16.78300905121823,
+    "dayFactor": 1,
+    "hiddenEnemies": true,
+    "cameraName": "低角",
+    "marker": [
+      {
+        "glyphPixels": 8.00090493164078,
+        "linePixels": 2.5266015573602467
+      },
+      {
+        "glyphPixels": 8.000820152177663,
+        "linePixels": 2.5265747848982096
+      },
+      {
+        "glyphPixels": 8.000903663286367,
+        "linePixels": 2.526601156827274
+      },
+      {
+        "glyphPixels": 8.001007398511987,
+        "linePixels": 2.5266339153195756
+      },
+      {
+        "glyphPixels": 8.00101462881641,
+        "linePixels": 2.526636198573603
+      },
+      {
+        "glyphPixels": 8.000936248762082,
+        "linePixels": 2.5266114469774994
+      },
+      {
+        "glyphPixels": 8.000973852680529,
+        "linePixels": 2.5266233218991143
+      },
+      {
+        "glyphPixels": 8.000939014232376,
+        "linePixels": 2.526612320283909
+      },
+      {
+        "glyphPixels": 8.000994936623359,
+        "linePixels": 2.526629979986324
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "low",
+    "night": true,
+    "mist": false,
+    "resourceContrast": 16.78300905121823,
+    "dayFactor": 0.16,
+    "hiddenEnemies": true,
+    "cameraName": "低角",
+    "marker": [
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 7.999999999999998,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "view": "low",
+    "night": true,
+    "mist": true,
+    "resourceContrast": 16.78300905121823,
+    "dayFactor": 0.16,
+    "hiddenEnemies": true,
+    "cameraName": "低角",
+    "marker": [
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 7.999999999999998,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 7.999999999999999,
+        "linePixels": 2.526315789473684
+      },
+      {
+        "glyphPixels": 8,
+        "linePixels": 2.5263157894736845
+      }
+    ]
+  },
+  {
+    "loadingFailureAndRetry": true
+  }
+]

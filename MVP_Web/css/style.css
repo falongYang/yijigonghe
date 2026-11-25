@@ -20,6 +20,8 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #11130d; f
 
 /* ---------------- 启动报错 ---------------- */
 #boot-error { position: fixed; inset: 0; background: #2a0d0d; color: #ffb4b4; padding: 40px; font-family: monospace; font-size: 14px; white-space: pre-wrap; z-index: 999; }
+#boot-loading { position:fixed;inset:0;z-index:998;display:grid;place-items:center;background:#14201a;color:#f2f5eb;font-size:16px; }
+#boot-error button { min-width:88px;min-height:44px;margin:16px 8px 0 0;padding:8px 16px;font:inherit;background:#283e30;color:#fff;border:1px solid #b3d0ba;border-radius:7px; }
 
 /* ---------------- 选种开始页 ---------------- */
 /* 单屏布局：禁止整页滚动，按钮区固定在底部始终可见，中间轮播区吸收剩余空间 */
@@ -901,4 +903,51 @@ button, .sp-nav, .ch-nav, .bbtn, .abtn, .tbtn, .mtab, .dtab, .atab, .mm-intel-bt
     transform: none;
   }
   .log-item { max-width: 100%; overflow-wrap: anywhere; }
+}
+
+/* Compact landscape controls share the desktop command buttons and their callbacks. */
+#compact-hud, #compact-pause, #compact-goal, #compact-event-detail, .compact-close { display:none; }
+button:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #7ef0ff;outline-offset:2px; }
+#hud { font-size:14px; }
+#sel-body .kv, .unit-weapon, .unit-tag, .ctx-btn, .ghost, .log-item { font-size:14px; }
+#hud .muted, #sel-body .kv span { color:#c6cfbd; }
+#hud .res-chip,#hud .bbtn b,#hud .bbtn small,#hud #weather-hud span,#hud #weather-hud b { font-size:14px; }
+#sel { max-height:calc(100vh - 380px);overflow-y:auto; }
+@media (max-height:500px) {
+  #res { top:0;left:max(8px,env(safe-area-inset-left));height:44px;max-width:calc(100vw - 190px);flex-wrap:nowrap;gap:8px;overflow:visible;align-items:center; }
+  #res .res-chip { height:36px;padding:4px 6px;gap:4px;font-size:14px;background:#14201a; }
+  #res .res-chip b { font-size:16px; }
+  #res .res-chip:nth-child(n+5),#res .res-rate { display:none; }
+  #compact-goal { display:block;position:fixed;top:0;right:64px;left:410px;height:44px;line-height:44px;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:#14201a;color:#f4f7ed;padding:0 8px; }
+  #compact-pause { display:block;position:fixed;top:0;right:max(8px,env(safe-area-inset-right));height:44px;width:44px;background:#243d30;color:#fff;border:1px solid #b5d8ba;border-radius:7px;font-size:14px; }
+  #compact-hud { display:grid;position:fixed;left:0;right:0;bottom:0;height:88px;grid-template-rows:minmax(0,1fr) 44px;gap:4px;padding:6px max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#14201a;border-top:1px solid #8cab95;z-index:55; }
+  #compact-summary { display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;min-height:0; }
+  #compact-selection { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+  #compact-event { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e2d4a6;flex:1;text-align:center; }
+  #compact-view { flex-shrink:0;color:#e8f4df; }
+  #compact-actions { display:flex;gap:8px;height:44px; }
+  #compact-actions button { min-height:44px;min-width:44px;padding:4px 8px;font-size:14px;line-height:1.2;background:#294738;border:1px solid #9bbaa5;color:#fff;border-radius:6px;flex:0 0 auto; }
+  #compact-actions button:nth-child(-n+3) { flex:1 1 0;min-width:64px;max-width:160px; }
+  #compact-actions button:disabled { color:#b8c6b6;background:#1c2a23;border-color:#485e4e; }
+  #compact-actions button[aria-expanded=true] { background:#4b683e;outline:2px solid #b9e7a8; }
+  #sel,#build-panel,#topright,#minimap-wrap { display:none; }
+  #hud[data-compact-panel=detail] #sel,#hud[data-compact-panel=build] #build-panel,#hud[data-compact-panel=more] #topright { display:flex;position:fixed;top:52px;right:max(8px,env(safe-area-inset-right));bottom:96px;left:auto;transform:none;width:min(380px,calc(100vw - 16px));height:auto;max-width:none;max-height:none;overflow:auto;flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding:12px;background:#14201a;border:1px solid #a2bea5;gap:8px;z-index:54; }
+  #hud[data-compact-panel=map] #minimap-wrap { display:block;position:fixed;top:52px;right:8px;bottom:auto;left:auto;transform:none;width:132px;padding:10px;background:#14201a;z-index:54; }
+  #minimap { width:108px;height:72px; }
+  #minimap-wrap #domain-legend,#minimap-wrap #front-status,#minimap-wrap #mm-intel-legend { display:none; }
+  #hud .compact-close { display:block;min-width:44px;min-height:44px;align-self:flex-end;background:#2b4939;color:#fff;border:1px solid #b3d2b7;border-radius:6px;font-size:14px;padding:6px 12px; }
+  #build-buttons { display:flex;max-width:none;gap:8px; }
+  #build-buttons .bbtn,#ability-bar .abtn,#ctx-actions .ctx-btn,#topright button { min-width:44px;min-height:44px;font-size:14px; }
+  #build-buttons .bbtn small { font-size:14px; }
+  #ability-bar,#ctx-actions { gap:8px;flex-wrap:wrap; }
+  #topright #speeds { margin:0;gap:8px; }
+  #topright > * { flex-shrink:0; }
+  #compact-event-detail { display:block;font-size:14px;line-height:1.5;color:#e2d4a6; }
+  #topright #btn-camera-view { display:block; }
+  #sel-body .sm { font-size:14px; }
+  .q-cancel { min-width:44px;min-height:44px; }
+  #mission,#econ-status,#weather-hud,#scene-event,#cue-subtitle,#groups,#operation-guide,#placement-cancel { display:none!important; }
+  #log { display:none; }
+  #toast { max-width:calc(100vw - 32px);bottom:96px;top:auto;font-size:14px; }
+  .pause-inner button,.help-inner button,.ep-inner button { min-width:44px;min-height:44px;margin:4px; }
 }

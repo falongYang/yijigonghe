@@ -2033,11 +2033,12 @@ export class World {
     const factionGeo = this.factionGeos[u.side === SIDES.PLAYER ? 'friendly' : 'enemy'];
     const factionRing = new THREE.Mesh(this.domainGeos[`${u.domain}|${u.side !== SIDES.PLAYER}`] || factionGeo, new THREE.MeshBasicMaterial({
       color: u.side === SIDES.PLAYER ? 0x7ef0ff : 0xffb070,
-      side: THREE.DoubleSide, transparent: true, opacity: .85, depthWrite: false,
+      side: THREE.DoubleSide, transparent: true, opacity: 1, depthWrite: false, depthTest:false, vertexColors:true, fog:false,
     }));
     factionRing.rotation.x = -Math.PI / 2; factionRing.position.y = .1;
     factionRing.scale.setScalar((RING_R[u.caste] || 2.6) / 2.7 * .72);
     factionRing.raycast = () => {}; group.add(factionRing);
+    factionRing.renderOrder=4;
     let revealIcon=null;
     if(u.domain==='underground') {
       revealIcon=new THREE.Mesh(this.revealGeo,new THREE.MeshBasicMaterial({color:0xb8dfff,depthTest:false,depthWrite:false,side:THREE.DoubleSide}));
@@ -2408,6 +2409,7 @@ export class World {
       }
     }
     m.group.position.y = this._groundY(u.x, u.z) + y;
+    if(m.body.material.userData.teamFill)m.body.material.userData.teamFill.value=.06*(1-(this.dayFactor??1));
     m.body.position.y = Number(m.body.geometry?.userData?.stanceHeight) || 0;
 
     // —— 受击物理包络（读 A 侧 u.phys 只读）：方向击退 + 顿帧 + 伤害类型着色 ——
@@ -2746,6 +2748,7 @@ export class World {
   _syncBuilding(b, selected) {
     const m = this.buildingMeshes.get(b.id);
     if (!m) return;
+    if(m.mesh.material.userData.teamFill)m.mesh.material.userData.teamFill.value=.04*(1-(this.dayFactor??1));
     const constructing = b.state === 'constructing';
     if (constructing) {
       m.mesh.scale.y = .12 + .88 * clamp(Number(b.buildProg) || 0, 0, 1);
@@ -2891,6 +2894,11 @@ export class World {
       }
       const mh = this.unitMeshes.get(u.id);
       mh.group.visible = unitVisualVisible(u);
+      if(mh.factionRing && this.canvas?.clientHeight && this.camera?.isPerspectiveCamera) {
+        const distance=Math.max(1,this.camera.position.distanceTo(mh.group.position));
+        const pixelsPerUnit=this.canvas.clientHeight/(2*Math.tan(this.camera.fov*Math.PI/360)*distance);
+        mh.factionRing.scale.setScalar(Math.max((RING_R[u.caste]||2.6)/2.7*.72,8/(1.9*pixelsPerUnit)));
+      }
       if (mh.group.visible && mh.bar.visible) {
         (selected || isTarget ? priorityBars : recentBars).push(mh);
       }

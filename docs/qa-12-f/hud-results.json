@@ -1,0 +1,136 @@
+[
+  {
+    "width": 844,
+    "height": 390,
+    "top": {
+      "x": 8,
+      "y": 0,
+      "width": 654,
+      "height": 44,
+      "bottom": 44
+    },
+    "bottom": {
+      "x": 0,
+      "y": 302,
+      "width": 844,
+      "height": 88,
+      "bottom": 390
+    },
+    "buttons": [
+      {
+        "id": "compact-command-0",
+        "width": 160,
+        "height": 44
+      },
+      {
+        "id": "compact-command-1",
+        "width": 160,
+        "height": 44
+      },
+      {
+        "id": "compact-command-2",
+        "width": 160,
+        "height": 44
+      },
+      {
+        "id": "compact-detail",
+        "width": 46.5625,
+        "height": 44
+      },
+      {
+        "id": "compact-build",
+        "width": 46.5625,
+        "height": 44
+      },
+      {
+        "id": "compact-map",
+        "width": 46.5625,
+        "height": 44
+      },
+      {
+        "id": "compact-more",
+        "width": 46.5625,
+        "height": 44
+      },
+      {
+        "id": "compact-pause",
+        "width": 44,
+        "height": 44
+      }
+    ],
+    "overflow": false,
+    "map": {
+      "x": 715,
+      "y": 107,
+      "width": 108,
+      "height": 72
+    }
+  },
+  {
+    "width": 740,
+    "height": 360,
+    "top": {
+      "x": 8,
+      "y": 0,
+      "width": 550,
+      "height": 44,
+      "bottom": 44
+    },
+    "bottom": {
+      "x": 0,
+      "y": 272,
+      "width": 740,
+      "height": 88,
+      "bottom": 360
+    },
+    "buttons": [
+      {
+        "id": "compact-command-0",
+        "width": 160,
+        "height": 44
+      },
+      {
+        "id": "compact-command-1",
+        "width": 160,
+        "height": 44
+      },
+      {
+        "id": "compact-command-2",
+        "width": 160,
+        "height": 44
+      },
+      {
+        "id": "compact-detail",
+        "width": 46.5625,
+        "height": 44
+      },
+      {
+        "id": "compact-build",
+        "width": 46.5625,
+        "height": 44
+      },
+      {
+        "id": "compact-map",
+        "width": 46.5625,
+        "height": 44
+      },
+      {
+        "id": "compact-more",
+        "width": 46.5625,
+        "height": 44
+      },
+      {
+        "id": "compact-pause",
+        "width": 44,
+        "height": 44
+      }
+    ],
+    "overflow": false,
+    "map": {
+      "x": 611,
+      "y": 107,
+      "width": 108,
+      "height": 72
+    }
+  }
+]
