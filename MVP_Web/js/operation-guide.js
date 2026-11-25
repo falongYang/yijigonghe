@@ -17,8 +17,8 @@ export class OperationGuide {
     const next = this.done.findIndex(x => !x);
     return next === -1 ? 4 : next;
   }
-  confirmOrder(sim, unitDefs) {
-    if (sim.units.some(u => u.side === 'P' && sim.selected.has(u.id) && unitDefs[u.type]?.role !== 'econ'
+  confirmOrder(sim, unitDefs, acceptedIds = sim.selected) {
+    if ([...acceptedIds].map(id => sim.getUnit(id)).some(u => u?.side === 'P' && unitDefs[u.type]?.role !== 'econ'
       && u.order === 'manual' && ['move', 'attack', 'attackmove'].includes(u.state))) this.ordered = true;
   }
 }

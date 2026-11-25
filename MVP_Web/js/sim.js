@@ -949,6 +949,7 @@ export class Simulation {
 
   /** 移动指令。opts.append=true 时把落点追加到路径队列（Shift+右键），单位依次走完。 */
   commandMove(ids, x, z, opts = {}) {
+    const accepted = [];
     const n = ids.length;
     ids.forEach((id, i) => {
       const u = this.getUnit(id); if (!u) return; u.repairId = null; u.strike = null; u.advanceGoal = null; u.cmdFlash = 1;
@@ -966,21 +967,36 @@ export class Simulation {
         u.waypoints = [];
         u.state = 'move'; u.order = 'manual'; u.target = p;
       }
+      accepted.push(id);
     });
+    return accepted;
   }
   commandAttack(ids, targetId) {
     const tgt = this.getUnit(targetId) || this.getBuilding(targetId) || this.getObstacle(targetId);
-    if (!tgt) return;
-    for (const id of ids) { const u = this.getUnit(id); if (!u || !this.canAttack(u, tgt)) continue; u.repairId = null; u.strike = null; u.advanceGoal = null; u.cmdFlash = 1; u.waypoints = []; u.state = 'attack'; u.order = 'manual'; u.target = { id: targetId, x: tgt.x, z: tgt.z }; if (u.domain === 'underground') u.burrowed = false; }
+    const accepted = [];
+    if (!tgt) return accepted;
+    for (const id of ids) {
+      const u = this.getUnit(id);
+      if (!u || !this.canAttack(u, tgt)) continue;
+      u.repairId = null; u.strike = null; u.advanceGoal = null; u.cmdFlash = 1;
+      u.waypoints = []; u.state = 'attack'; u.order = 'manual';
+      u.target = { id: targetId, x: tgt.x, z: tgt.z };
+      if (u.domain === 'underground') u.burrowed = false;
+      accepted.push(id);
+    }
+    return accepted;
   }
   commandAttackMove(ids, x, z, opts = {}) {
+    const accepted = [];
     const n = ids.length;
     ids.forEach((id, i) => {
       const u = this.getUnit(id); if (!u) return; u.repairId = null; u.strike = null; u.advanceGoal = null; u.cmdFlash = 1;
       const p = opts.formation === false ? { x, z }
         : this._formationPoint(i, n, x, z, opts.formation || u.formation || 'auto');
       u.waypoints = []; u.advanceGoal = { ...p }; u.state = 'attackmove'; u.order = 'manual'; u.target = p;
+      accepted.push(id);
     });
+    return accepted;
   }
   commandHarvest(ids, nodeId) {
     const n = this.nodes.find(x => x.id === nodeId);
