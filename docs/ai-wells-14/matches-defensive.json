@@ -1,0 +1,2663 @@
+{
+  "archetype": "defensive",
+  "baseline": "same source with tickWellTactics call disabled; legacy AI and economy preserved",
+  "sourceSHA256": "e27421c3c7f91ea0dfaa696eec35b1cde7d9caf6a43f09ef2f4b051a06644551",
+  "tacticsSHA256": "2108ee2ec47bb133e380b9da2ac987d4c92be53a287964338102aad5c62eacc2",
+  "mode": "dual AI (test-only mirrored P controller)",
+  "dt": 0.05,
+  "limit": 600,
+  "seeds": [
+    17,
+    73,
+    211
+  ],
+  "coverage": {
+    "P": [
+      "easy/73",
+      "normal/73"
+    ],
+    "E": [
+      "easy/17",
+      "easy/73",
+      "easy/211",
+      "normal/17",
+      "normal/73",
+      "normal/211",
+      "hard/73"
+    ]
+  },
+  "results": [
+    {
+      "enabled": false,
+      "difficulty": "easy",
+      "seed": 17,
+      "time": 179.00000000000645,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "capture",
+          "time": 64.49999999999848,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 64.49999999999848
+        }
+      ],
+      "harvested": {
+        "P": 7801,
+        "E": 9142
+      },
+      "wellPh": {
+        "P": 171.82499999999678,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 8,
+        "E": 6
+      },
+      "kills": {
+        "P": 33,
+        "E": 88
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 25,
+              "soldiers": 4,
+              "kills": 2,
+              "losses": 0
+            },
+            "E": {
+              "workers": 23,
+              "soldiers": 2,
+              "kills": 0,
+              "losses": 2
+            }
+          },
+          "harvested": {
+            "P": 3161,
+            "E": 2328
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 17,
+              "soldiers": 2,
+              "kills": 21,
+              "losses": 45
+            },
+            "E": {
+              "workers": 22,
+              "soldiers": 10,
+              "kills": 45,
+              "losses": 21
+            }
+          },
+          "harvested": {
+            "P": 6699,
+            "E": 5158
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "easy",
+      "seed": 73,
+      "time": 353.70000000004615,
+      "outcome": "win",
+      "events": [
+        {
+          "type": "capture",
+          "time": 56.79999999999891,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 56.79999999999891
+        }
+      ],
+      "harvested": {
+        "P": 21431,
+        "E": 9812
+      },
+      "wellPh": {
+        "P": 445.42499999995533,
+        "E": 0
+      },
+      "waves": {
+        "P": 1,
+        "E": 1
+      },
+      "defenses": {
+        "P": 6,
+        "E": 9
+      },
+      "kills": {
+        "P": 80,
+        "E": 144
+      },
+      "hq": {
+        "P": 1800,
+        "E": 0
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 25,
+              "soldiers": 4,
+              "kills": 5,
+              "losses": 0
+            },
+            "E": {
+              "workers": 20,
+              "soldiers": 2,
+              "kills": 0,
+              "losses": 5
+            }
+          },
+          "harvested": {
+            "P": 3190,
+            "E": 2256
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 35,
+              "soldiers": 6,
+              "kills": 29,
+              "losses": 23
+            },
+            "E": {
+              "workers": 17,
+              "soldiers": 7,
+              "kills": 23,
+              "losses": 29
+            }
+          },
+          "harvested": {
+            "P": 7801,
+            "E": 4533
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 180.00000000000668,
+          "units": {
+            "P": {
+              "workers": 12,
+              "soldiers": 3,
+              "kills": 53,
+              "losses": 82
+            },
+            "E": {
+              "workers": 11,
+              "soldiers": 3,
+              "kills": 82,
+              "losses": 53
+            }
+          },
+          "harvested": {
+            "P": 11252,
+            "E": 6524
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 240.00000000002032,
+          "units": {
+            "P": {
+              "workers": 15,
+              "soldiers": 2,
+              "kills": 70,
+              "losses": 102
+            },
+            "E": {
+              "workers": 2,
+              "soldiers": 6,
+              "kills": 102,
+              "losses": 70
+            }
+          },
+          "harvested": {
+            "P": 14674,
+            "E": 8252
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 300.00000000003394,
+          "units": {
+            "P": {
+              "workers": 15,
+              "soldiers": 7,
+              "kills": 72,
+              "losses": 126
+            },
+            "E": {
+              "workers": 4,
+              "soldiers": 4,
+              "kills": 126,
+              "losses": 72
+            }
+          },
+          "harvested": {
+            "P": 18009,
+            "E": 8804
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "easy",
+      "seed": 211,
+      "time": 269.30000000002696,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "capture",
+          "time": 64.0499999999985,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 64.0499999999985
+        },
+        {
+          "type": "capture",
+          "time": 269.1000000000269,
+          "owner": "E",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "loss",
+          "side": "P",
+          "time": 269.1000000000269
+        },
+        {
+          "type": "production-start",
+          "side": "E",
+          "time": 269.1000000000269
+        }
+      ],
+      "harvested": {
+        "P": 9744,
+        "E": 15743
+      },
+      "wellPh": {
+        "P": 307.5749999999762,
+        "E": 0.37500000000000006
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 8,
+        "E": 6
+      },
+      "kills": {
+        "P": 49,
+        "E": 124
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 25,
+              "soldiers": 4,
+              "kills": 3,
+              "losses": 0
+            },
+            "E": {
+              "workers": 22,
+              "soldiers": 2,
+              "kills": 0,
+              "losses": 3
+            }
+          },
+          "harvested": {
+            "P": 3277,
+            "E": 2376
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 13,
+              "soldiers": 1,
+              "kills": 22,
+              "losses": 50
+            },
+            "E": {
+              "workers": 23,
+              "soldiers": 11,
+              "kills": 50,
+              "losses": 22
+            }
+          },
+          "harvested": {
+            "P": 7192,
+            "E": 4751
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 180.00000000000668,
+          "units": {
+            "P": {
+              "workers": 10,
+              "soldiers": 2,
+              "kills": 36,
+              "losses": 86
+            },
+            "E": {
+              "workers": 37,
+              "soldiers": 13,
+              "kills": 86,
+              "losses": 36
+            }
+          },
+          "harvested": {
+            "P": 8932,
+            "E": 8567
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 240.00000000002032,
+          "units": {
+            "P": {
+              "workers": 2,
+              "soldiers": 0,
+              "kills": 48,
+              "losses": 119
+            },
+            "E": {
+              "workers": 46,
+              "soldiers": 16,
+              "kills": 119,
+              "losses": 48
+            }
+          },
+          "harvested": {
+            "P": 9744,
+            "E": 13079
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "normal",
+      "seed": 17,
+      "time": 170.4000000000045,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "capture",
+          "time": 64.39999999999849,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 64.39999999999849
+        }
+      ],
+      "harvested": {
+        "P": 7772,
+        "E": 10319
+      },
+      "wellPh": {
+        "P": 159.0749999999987,
+        "E": 0
+      },
+      "waves": {
+        "P": 1,
+        "E": 1
+      },
+      "defenses": {
+        "P": 10,
+        "E": 8
+      },
+      "kills": {
+        "P": 43,
+        "E": 91
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 23,
+              "soldiers": 5,
+              "kills": 5,
+              "losses": 2
+            },
+            "E": {
+              "workers": 21,
+              "soldiers": 5,
+              "kills": 2,
+              "losses": 5
+            }
+          },
+          "harvested": {
+            "P": 3161,
+            "E": 2914
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 19,
+              "soldiers": 2,
+              "kills": 32,
+              "losses": 44
+            },
+            "E": {
+              "workers": 19,
+              "soldiers": 12,
+              "kills": 44,
+              "losses": 32
+            }
+          },
+          "harvested": {
+            "P": 6844,
+            "E": 6661
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "normal",
+      "seed": 73,
+      "time": 141.04999999999782,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "capture",
+          "time": 70.54999999999814,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 70.54999999999814
+        }
+      ],
+      "harvested": {
+        "P": 5336,
+        "E": 10536
+      },
+      "wellPh": {
+        "P": 105.82500000000258,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 6,
+        "E": 7
+      },
+      "kills": {
+        "P": 16,
+        "E": 58
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 22,
+              "soldiers": 5,
+              "kills": 0,
+              "losses": 3
+            },
+            "E": {
+              "workers": 26,
+              "soldiers": 5,
+              "kills": 3,
+              "losses": 0
+            }
+          },
+          "harvested": {
+            "P": 3132,
+            "E": 3007
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 0,
+              "soldiers": 0,
+              "kills": 10,
+              "losses": 54
+            },
+            "E": {
+              "workers": 44,
+              "soldiers": 18,
+              "kills": 54,
+              "losses": 10
+            }
+          },
+          "harvested": {
+            "P": 5278,
+            "E": 8118
+          },
+          "hq": {
+            "P": 1695.5500000000002,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "normal",
+      "seed": 211,
+      "time": 189.20000000000877,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "capture",
+          "time": 70.24999999999815,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 70.24999999999815
+        }
+      ],
+      "harvested": {
+        "P": 6293,
+        "E": 15155
+      },
+      "wellPh": {
+        "P": 178.49999999999577,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 10,
+        "E": 7
+      },
+      "kills": {
+        "P": 28,
+        "E": 75
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 23,
+              "soldiers": 5,
+              "kills": 5,
+              "losses": 2
+            },
+            "E": {
+              "workers": 21,
+              "soldiers": 5,
+              "kills": 2,
+              "losses": 5
+            }
+          },
+          "harvested": {
+            "P": 3161,
+            "E": 2976
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 9,
+              "soldiers": 1,
+              "kills": 18,
+              "losses": 52
+            },
+            "E": {
+              "workers": 39,
+              "soldiers": 12,
+              "kills": 52,
+              "losses": 18
+            }
+          },
+          "harvested": {
+            "P": 6003,
+            "E": 7591
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 180.00000000000668,
+          "units": {
+            "P": {
+              "workers": 0,
+              "soldiers": 0,
+              "kills": 25,
+              "losses": 74
+            },
+            "E": {
+              "workers": 62,
+              "soldiers": 13,
+              "kills": 74,
+              "losses": 25
+            }
+          },
+          "harvested": {
+            "P": 6293,
+            "E": 13915
+          },
+          "hq": {
+            "P": 1628.3999999999996,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "hard",
+      "seed": 17,
+      "time": 114.09999999999566,
+      "outcome": "lose",
+      "events": [],
+      "harvested": {
+        "P": 4959,
+        "E": 10228
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 8,
+        "E": 9
+      },
+      "kills": {
+        "P": 12,
+        "E": 56
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 23,
+              "soldiers": 6,
+              "kills": 1,
+              "losses": 2
+            },
+            "E": {
+              "workers": 27,
+              "soldiers": 7,
+              "kills": 2,
+              "losses": 1
+            }
+          },
+          "harvested": {
+            "P": 3219,
+            "E": 4077
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "hard",
+      "seed": 73,
+      "time": 171.95000000000485,
+      "outcome": "lose",
+      "events": [],
+      "harvested": {
+        "P": 5684,
+        "E": 18293
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 10,
+        "E": 10
+      },
+      "kills": {
+        "P": 31,
+        "E": 66
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 22,
+              "soldiers": 4,
+              "kills": 6,
+              "losses": 5
+            },
+            "E": {
+              "workers": 23,
+              "soldiers": 7,
+              "kills": 5,
+              "losses": 6
+            }
+          },
+          "harvested": {
+            "P": 3161,
+            "E": 3837
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 1,
+              "soldiers": 1,
+              "kills": 24,
+              "losses": 54
+            },
+            "E": {
+              "workers": 38,
+              "soldiers": 15,
+              "kills": 54,
+              "losses": 24
+            }
+          },
+          "harvested": {
+            "P": 5510,
+            "E": 10185
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "hard",
+      "seed": 211,
+      "time": 130.29999999999538,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "capture",
+          "time": 63.64999999999852,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 63.64999999999852
+        }
+      ],
+      "harvested": {
+        "P": 5597,
+        "E": 11597
+      },
+      "wellPh": {
+        "P": 100.05000000000236,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 9,
+        "E": 13
+      },
+      "kills": {
+        "P": 27,
+        "E": 61
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 22,
+              "soldiers": 2,
+              "kills": 5,
+              "losses": 7
+            },
+            "E": {
+              "workers": 27,
+              "soldiers": 6,
+              "kills": 7,
+              "losses": 5
+            }
+          },
+          "harvested": {
+            "P": 3103,
+            "E": 3957
+          },
+          "hq": {
+            "P": 1788.7799999999988,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 1,
+              "soldiers": 2,
+              "kills": 19,
+              "losses": 55
+            },
+            "E": {
+              "workers": 43,
+              "soldiers": 16,
+              "kills": 55,
+              "losses": 19
+            }
+          },
+          "harvested": {
+            "P": 5597,
+            "E": 9997
+          },
+          "hq": {
+            "P": 1550.179999999999,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "easy",
+      "seed": 17,
+      "time": 179.00000000000645,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "capture",
+          "time": 64.49999999999848,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 64.49999999999848
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "contest",
+          "time": 152.65000000000046,
+          "well": 0,
+          "units": [
+            147
+          ]
+        }
+      ],
+      "harvested": {
+        "P": 7801,
+        "E": 9142
+      },
+      "wellPh": {
+        "P": 171.82499999999678,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 8,
+        "E": 6
+      },
+      "kills": {
+        "P": 33,
+        "E": 88
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 25,
+              "soldiers": 4,
+              "kills": 2,
+              "losses": 0
+            },
+            "E": {
+              "workers": 23,
+              "soldiers": 2,
+              "kills": 0,
+              "losses": 2
+            }
+          },
+          "harvested": {
+            "P": 3161,
+            "E": 2328
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 17,
+              "soldiers": 2,
+              "kills": 21,
+              "losses": 45
+            },
+            "E": {
+              "workers": 22,
+              "soldiers": 10,
+              "kills": 45,
+              "losses": 21
+            }
+          },
+          "harvested": {
+            "P": 6699,
+            "E": 5158
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "easy",
+      "seed": 73,
+      "time": 554.5500000000434,
+      "outcome": "win",
+      "events": [
+        {
+          "type": "capture",
+          "time": 56.79999999999891,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 56.79999999999891
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "contest",
+          "time": 200.95000000001144,
+          "well": 0,
+          "units": [
+            203,
+            191
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 206.9000000000128,
+          "well": 0,
+          "units": [
+            203,
+            191
+          ],
+          "reason": "outmatched"
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "contest",
+          "time": 257.5000000000243,
+          "well": 0,
+          "units": [
+            162,
+            167
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 263.4500000000256,
+          "well": 0,
+          "units": [
+            162,
+            167
+          ],
+          "reason": "outmatched"
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "guard",
+          "time": 393.80000000005526,
+          "well": 0,
+          "units": [
+            329
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "secured",
+          "time": 399.7500000000566,
+          "well": 0,
+          "units": [
+            329
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "withdraw",
+          "time": 423.550000000062,
+          "well": 0,
+          "units": [
+            329
+          ],
+          "reason": "secured"
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "guard",
+          "time": 447.35000000006744,
+          "well": 0,
+          "units": [
+            338,
+            361
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "secured",
+          "time": 453.3000000000688,
+          "well": 0,
+          "units": [
+            338,
+            361
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "withdraw",
+          "time": 477.1000000000742,
+          "well": 0,
+          "units": [
+            338,
+            361
+          ],
+          "reason": "secured"
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "guard",
+          "time": 500.9000000000796,
+          "well": 0,
+          "units": [
+            378,
+            398
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "secured",
+          "time": 506.85000000008097,
+          "well": 0,
+          "units": [
+            378,
+            398
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "withdraw",
+          "time": 530.6500000000651,
+          "well": 0,
+          "units": [
+            378,
+            398
+          ],
+          "reason": "secured"
+        }
+      ],
+      "harvested": {
+        "P": 34887,
+        "E": 14636
+      },
+      "wellPh": {
+        "P": 746.7000000000876,
+        "E": 0
+      },
+      "waves": {
+        "P": 1,
+        "E": 1
+      },
+      "defenses": {
+        "P": 13,
+        "E": 13
+      },
+      "kills": {
+        "P": 138,
+        "E": 245
+      },
+      "hq": {
+        "P": 1800,
+        "E": 0
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 25,
+              "soldiers": 4,
+              "kills": 5,
+              "losses": 0
+            },
+            "E": {
+              "workers": 20,
+              "soldiers": 2,
+              "kills": 0,
+              "losses": 5
+            }
+          },
+          "harvested": {
+            "P": 3190,
+            "E": 2256
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 35,
+              "soldiers": 6,
+              "kills": 29,
+              "losses": 23
+            },
+            "E": {
+              "workers": 17,
+              "soldiers": 7,
+              "kills": 23,
+              "losses": 29
+            }
+          },
+          "harvested": {
+            "P": 7801,
+            "E": 4533
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 180.00000000000668,
+          "units": {
+            "P": {
+              "workers": 12,
+              "soldiers": 3,
+              "kills": 53,
+              "losses": 82
+            },
+            "E": {
+              "workers": 11,
+              "soldiers": 3,
+              "kills": 82,
+              "losses": 53
+            }
+          },
+          "harvested": {
+            "P": 11252,
+            "E": 6524
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 240.00000000002032,
+          "units": {
+            "P": {
+              "workers": 14,
+              "soldiers": 2,
+              "kills": 64,
+              "losses": 103
+            },
+            "E": {
+              "workers": 10,
+              "soldiers": 6,
+              "kills": 103,
+              "losses": 64
+            }
+          },
+          "harvested": {
+            "P": 14703,
+            "E": 8540
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 300.00000000003394,
+          "units": {
+            "P": {
+              "workers": 17,
+              "soldiers": 3,
+              "kills": 77,
+              "losses": 129
+            },
+            "E": {
+              "workers": 8,
+              "soldiers": 5,
+              "kills": 129,
+              "losses": 77
+            }
+          },
+          "harvested": {
+            "P": 17487,
+            "E": 10652
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 360.0000000000476,
+          "units": {
+            "P": {
+              "workers": 22,
+              "soldiers": 2,
+              "kills": 100,
+              "losses": 155
+            },
+            "E": {
+              "workers": 2,
+              "soldiers": 3,
+              "kills": 155,
+              "losses": 100
+            }
+          },
+          "harvested": {
+            "P": 21344,
+            "E": 12044
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 420.0000000000612,
+          "units": {
+            "P": {
+              "workers": 17,
+              "soldiers": 7,
+              "kills": 103,
+              "losses": 187
+            },
+            "E": {
+              "workers": 12,
+              "soldiers": 3,
+              "kills": 187,
+              "losses": 103
+            }
+          },
+          "harvested": {
+            "P": 24998,
+            "E": 13604
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 480.00000000007486,
+          "units": {
+            "P": {
+              "workers": 23,
+              "soldiers": 7,
+              "kills": 126,
+              "losses": 212
+            },
+            "E": {
+              "workers": 0,
+              "soldiers": 0,
+              "kills": 212,
+              "losses": 126
+            }
+          },
+          "harvested": {
+            "P": 29725,
+            "E": 14444
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 540.0000000000566,
+          "units": {
+            "P": {
+              "workers": 19,
+              "soldiers": 10,
+              "kills": 129,
+              "losses": 244
+            },
+            "E": {
+              "workers": 3,
+              "soldiers": 0,
+              "kills": 244,
+              "losses": 129
+            }
+          },
+          "harvested": {
+            "P": 33814,
+            "E": 14636
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "easy",
+      "seed": 211,
+      "time": 325.7500000000398,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "capture",
+          "time": 64.0499999999985,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 64.0499999999985
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "contest",
+          "time": 129.39999999999517,
+          "well": 0,
+          "units": [
+            144,
+            148
+          ]
+        },
+        {
+          "type": "capture",
+          "time": 155.55000000000112,
+          "owner": "E",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "loss",
+          "side": "P",
+          "time": 155.55000000000112
+        },
+        {
+          "type": "production-start",
+          "side": "E",
+          "time": 155.55000000000112
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "lost",
+          "time": 158.35000000000176,
+          "well": 0,
+          "units": []
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 159.15000000000194,
+          "well": 0,
+          "units": [
+            144,
+            148
+          ],
+          "reason": "outmatched"
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "guard",
+          "time": 182.90000000000734,
+          "well": 0,
+          "units": [
+            139,
+            186,
+            159,
+            153
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 188.8500000000087,
+          "well": 0,
+          "units": [
+            139,
+            186,
+            159,
+            153
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "resumeAttack",
+          "time": 212.6500000000141,
+          "well": 0,
+          "units": [
+            139,
+            186,
+            159,
+            153
+          ],
+          "reason": "secured"
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 212.6500000000141,
+          "well": 0,
+          "units": [
+            139,
+            186,
+            159,
+            153
+          ],
+          "reason": "secured"
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "guard",
+          "time": 236.45000000001951,
+          "well": 0,
+          "units": [
+            135,
+            114,
+            169,
+            218
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 242.40000000002087,
+          "well": 0,
+          "units": [
+            135,
+            114,
+            169,
+            218
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "resumeAttack",
+          "time": 266.20000000002625,
+          "well": 0,
+          "units": [
+            135,
+            114,
+            169,
+            218
+          ],
+          "reason": "secured"
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 266.20000000002625,
+          "well": 0,
+          "units": [
+            135,
+            114,
+            169,
+            218
+          ],
+          "reason": "secured"
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "guard",
+          "time": 290.00000000003166,
+          "well": 0,
+          "units": [
+            246,
+            234,
+            239,
+            227
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 295.950000000033,
+          "well": 0,
+          "units": [
+            246,
+            234,
+            239,
+            227
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "resumeAttack",
+          "time": 319.7500000000384,
+          "well": 0,
+          "units": [
+            246,
+            234,
+            239,
+            227
+          ],
+          "reason": "secured"
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 319.7500000000384,
+          "well": 0,
+          "units": [
+            246,
+            234,
+            239,
+            227
+          ],
+          "reason": "secured"
+        }
+      ],
+      "harvested": {
+        "P": 8990,
+        "E": 21455
+      },
+      "wellPh": {
+        "P": 137.25000000000202,
+        "E": 255.3749999999841
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 8,
+        "E": 5
+      },
+      "kills": {
+        "P": 46,
+        "E": 105
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 25,
+              "soldiers": 4,
+              "kills": 3,
+              "losses": 0
+            },
+            "E": {
+              "workers": 22,
+              "soldiers": 2,
+              "kills": 0,
+              "losses": 3
+            }
+          },
+          "harvested": {
+            "P": 3277,
+            "E": 2376
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 13,
+              "soldiers": 1,
+              "kills": 22,
+              "losses": 50
+            },
+            "E": {
+              "workers": 23,
+              "soldiers": 11,
+              "kills": 50,
+              "losses": 22
+            }
+          },
+          "harvested": {
+            "P": 7192,
+            "E": 4751
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 180.00000000000668,
+          "units": {
+            "P": {
+              "workers": 5,
+              "soldiers": 1,
+              "kills": 34,
+              "losses": 88
+            },
+            "E": {
+              "workers": 35,
+              "soldiers": 15,
+              "kills": 88,
+              "losses": 34
+            }
+          },
+          "harvested": {
+            "P": 8816,
+            "E": 8687
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 240.00000000002032,
+          "units": {
+            "P": {
+              "workers": 0,
+              "soldiers": 0,
+              "kills": 42,
+              "losses": 104
+            },
+            "E": {
+              "workers": 58,
+              "soldiers": 12,
+              "kills": 104,
+              "losses": 42
+            }
+          },
+          "harvested": {
+            "P": 8990,
+            "E": 13967
+          },
+          "hq": {
+            "P": 1150.150000000001,
+            "E": 1800
+          }
+        },
+        {
+          "time": 300.00000000003394,
+          "units": {
+            "P": {
+              "workers": 0,
+              "soldiers": 0,
+              "kills": 46,
+              "losses": 104
+            },
+            "E": {
+              "workers": 84,
+              "soldiers": 13,
+              "kills": 104,
+              "losses": 46
+            }
+          },
+          "harvested": {
+            "P": 8990,
+            "E": 19199
+          },
+          "hq": {
+            "P": 94.65000000000106,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "normal",
+      "seed": 17,
+      "time": 170.4000000000045,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "capture",
+          "time": 64.39999999999849,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 64.39999999999849
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "contest",
+          "time": 165.1500000000033,
+          "well": 0,
+          "units": [
+            156
+          ]
+        }
+      ],
+      "harvested": {
+        "P": 7772,
+        "E": 10319
+      },
+      "wellPh": {
+        "P": 159.0749999999987,
+        "E": 0
+      },
+      "waves": {
+        "P": 1,
+        "E": 1
+      },
+      "defenses": {
+        "P": 10,
+        "E": 8
+      },
+      "kills": {
+        "P": 43,
+        "E": 91
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 23,
+              "soldiers": 5,
+              "kills": 5,
+              "losses": 2
+            },
+            "E": {
+              "workers": 21,
+              "soldiers": 5,
+              "kills": 2,
+              "losses": 5
+            }
+          },
+          "harvested": {
+            "P": 3161,
+            "E": 2914
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 19,
+              "soldiers": 2,
+              "kills": 32,
+              "losses": 44
+            },
+            "E": {
+              "workers": 19,
+              "soldiers": 12,
+              "kills": 44,
+              "losses": 32
+            }
+          },
+          "harvested": {
+            "P": 6844,
+            "E": 6661
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "normal",
+      "seed": 73,
+      "time": 126.39999999999496,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "capture",
+          "time": 50.549999999999265,
+          "well": 0,
+          "units": [
+            47
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "withdraw",
+          "time": 55.59999999999898,
+          "well": 0,
+          "units": [
+            47
+          ],
+          "reason": "outmatched"
+        },
+        {
+          "type": "capture",
+          "time": 70.79999999999812,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 70.79999999999812
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "contest",
+          "time": 123.59999999999512,
+          "well": 0,
+          "units": [
+            130,
+            141,
+            139,
+            110
+          ]
+        }
+      ],
+      "harvested": {
+        "P": 5307,
+        "E": 8645
+      },
+      "wellPh": {
+        "P": 83.47500000000173,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 7,
+        "E": 7
+      },
+      "kills": {
+        "P": 11,
+        "E": 59
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 22,
+              "soldiers": 5,
+              "kills": 0,
+              "losses": 3
+            },
+            "E": {
+              "workers": 26,
+              "soldiers": 5,
+              "kills": 3,
+              "losses": 0
+            }
+          },
+          "harvested": {
+            "P": 3132,
+            "E": 3007
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 1,
+              "soldiers": 0,
+              "kills": 10,
+              "losses": 57
+            },
+            "E": {
+              "workers": 43,
+              "soldiers": 18,
+              "kills": 57,
+              "losses": 10
+            }
+          },
+          "harvested": {
+            "P": 5307,
+            "E": 7994
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "normal",
+      "seed": 211,
+      "time": 153.00000000000054,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "capture",
+          "time": 70.24999999999815,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 70.24999999999815
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "contest",
+          "time": 104.24999999999622,
+          "well": 0,
+          "units": [
+            123,
+            118,
+            116
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 109.24999999999594,
+          "well": 0,
+          "units": [
+            123,
+            118,
+            116
+          ],
+          "reason": "home"
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "contest",
+          "time": 133.8999999999962,
+          "well": 0,
+          "units": [
+            116,
+            139,
+            146
+          ]
+        },
+        {
+          "type": "capture",
+          "time": 149.09999999999965,
+          "owner": "E",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "loss",
+          "side": "P",
+          "time": 149.09999999999965
+        },
+        {
+          "type": "production-start",
+          "side": "E",
+          "time": 149.09999999999965
+        }
+      ],
+      "harvested": {
+        "P": 6090,
+        "E": 11187
+      },
+      "wellPh": {
+        "P": 118.27500000000305,
+        "E": 5.925000000000009
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 9,
+        "E": 5
+      },
+      "kills": {
+        "P": 23,
+        "E": 69
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 23,
+              "soldiers": 5,
+              "kills": 5,
+              "losses": 2
+            },
+            "E": {
+              "workers": 21,
+              "soldiers": 5,
+              "kills": 2,
+              "losses": 5
+            }
+          },
+          "harvested": {
+            "P": 3161,
+            "E": 2976
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 5,
+              "soldiers": 2,
+              "kills": 19,
+              "losses": 55
+            },
+            "E": {
+              "workers": 38,
+              "soldiers": 12,
+              "kills": 55,
+              "losses": 19
+            }
+          },
+          "harvested": {
+            "P": 5974,
+            "E": 7591
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "hard",
+      "seed": 17,
+      "time": 114.09999999999566,
+      "outcome": "lose",
+      "events": [],
+      "harvested": {
+        "P": 4959,
+        "E": 10228
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 8,
+        "E": 9
+      },
+      "kills": {
+        "P": 12,
+        "E": 56
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 23,
+              "soldiers": 6,
+              "kills": 1,
+              "losses": 2
+            },
+            "E": {
+              "workers": 27,
+              "soldiers": 7,
+              "kills": 2,
+              "losses": 1
+            }
+          },
+          "harvested": {
+            "P": 3219,
+            "E": 4077
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "hard",
+      "seed": 73,
+      "time": 179.10000000000647,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "capture",
+          "time": 97.24999999999662,
+          "well": 0,
+          "units": [
+            127,
+            126,
+            96
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 109.34999999999593,
+          "well": 0,
+          "units": [
+            127,
+            126,
+            96
+          ],
+          "reason": "home"
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "capture",
+          "time": 129.74999999999525,
+          "well": 0,
+          "units": [
+            145,
+            136,
+            153,
+            126
+          ]
+        },
+        {
+          "type": "capture",
+          "time": 132.69999999999592,
+          "owner": "E",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "E",
+          "time": 132.69999999999592
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 134.14999999999625,
+          "well": 0,
+          "units": [
+            145,
+            136,
+            153,
+            126
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 156.15000000000126,
+          "well": 0,
+          "units": [
+            145,
+            136,
+            153,
+            126
+          ],
+          "reason": "secured"
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "guard",
+          "time": 178.15000000000626,
+          "well": 0,
+          "units": [
+            208,
+            206,
+            198
+          ]
+        }
+      ],
+      "harvested": {
+        "P": 5684,
+        "E": 18933
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 69.6750000000012
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 10,
+        "E": 9
+      },
+      "kills": {
+        "P": 29,
+        "E": 76
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 22,
+              "soldiers": 4,
+              "kills": 6,
+              "losses": 5
+            },
+            "E": {
+              "workers": 23,
+              "soldiers": 7,
+              "kills": 5,
+              "losses": 6
+            }
+          },
+          "harvested": {
+            "P": 3161,
+            "E": 3837
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 0,
+              "soldiers": 1,
+              "kills": 24,
+              "losses": 54
+            },
+            "E": {
+              "workers": 38,
+              "soldiers": 15,
+              "kills": 54,
+              "losses": 24
+            }
+          },
+          "harvested": {
+            "P": 5452,
+            "E": 10185
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "hard",
+      "seed": 211,
+      "time": 130.29999999999538,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "capture",
+          "time": 63.64999999999852,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 63.64999999999852
+        }
+      ],
+      "harvested": {
+        "P": 5597,
+        "E": 11597
+      },
+      "wellPh": {
+        "P": 100.05000000000236,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 9,
+        "E": 13
+      },
+      "kills": {
+        "P": 27,
+        "E": 61
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 22,
+              "soldiers": 2,
+              "kills": 5,
+              "losses": 7
+            },
+            "E": {
+              "workers": 27,
+              "soldiers": 6,
+              "kills": 7,
+              "losses": 5
+            }
+          },
+          "harvested": {
+            "P": 3103,
+            "E": 3957
+          },
+          "hq": {
+            "P": 1788.7799999999988,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 1,
+              "soldiers": 2,
+              "kills": 19,
+              "losses": 55
+            },
+            "E": {
+              "workers": 43,
+              "soldiers": 16,
+              "kills": 55,
+              "losses": 19
+            }
+          },
+          "harvested": {
+            "P": 5597,
+            "E": 9997
+          },
+          "hq": {
+            "P": 1550.179999999999,
+            "E": 1800
+          }
+        }
+      ]
+    }
+  ]
+}

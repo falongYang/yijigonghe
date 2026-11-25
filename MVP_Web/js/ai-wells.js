@@ -16,7 +16,24 @@ export function tickWellTactics(sim,ai,side,dt) {
   };
   const release=reason=>{
     const task=state.task;if(!task)return;
-    for(const id of task.ids)returnHome(sim.getUnit(id));
+    const reinforced=[];
+    for(const id of task.ids){
+      const u=sim.getUnit(id),saved=task.squadOrders?.find(o=>o.id===id);
+      if(['secured','expired'].includes(reason)&&u&&eligible(u)&&saved?.order.state==='attackmove'&&saved.order.target)Object.assign(u,saved.order);
+      else if(reason==='secured'&&u&&eligible(u)&&ai.waveReinforce===0&&sim.stats?.[side].waves>0){
+        // easy 原规则只组织首波：成功占井的余兵补入既有总部攻势，避免回家后永久闲置。
+        // 敌总部坐标按规则始终公开；不读取其血量或隐藏守军。
+        const target=sim.buildings.find(b=>b.side!==side&&b.type==='hq');
+        if(target){u.state='attackmove';u.target={x:target.x,z:target.z};u.advanceGoal={...u.target};reinforced.push(id);}
+        else returnHome(u);
+      }else returnHome(u);
+    }
+    if(reinforced.length)emit('resumeAttack',{...task,ids:reinforced},'secured');
+    // 井任务结束就恢复守军原命令，不能把短期留守变成永久改变总部波次。
+    for(const saved of task.homeOrders||[]){
+      const u=sim.getUnit(saved.id);
+      if(u&&u.hp>0&&u.order!=='manual'&&!(u.defendUntil>sim.time)&&u.state==='hold')Object.assign(u,saved.order);
+    }
     emit('withdraw',task,reason);state.task=null;state.reserve=[];state.retryAt=sim.time+18;
   };
   const enemies=sim.units.filter(u=>u.side!==side&&u.hp>0&&sim.isTargetable(u)&&sim._sideSees(side,u));
@@ -42,14 +59,6 @@ export function tickWellTactics(sim,ai,side,dt) {
   }
   const pool=combat.filter(eligible);
   const reserveN=Math.max(2,Math.min(4,Math.ceil(combat.length*.25)));
-  if(!state.task){
-    const guards=pool.filter(u=>distance(u,hq)<32)
-      .sort((a,b)=>distance(a,hq)-distance(b,hq)||a.id-b.id).slice(0,reserveN);
-    state.reserve=guards.map(u=>u.id);
-    for(const u of guards){
-      u.state='hold';u.holdX=hq.x;u.holdZ=hq.z;u.target=null;u.advanceGoal=null;
-    }
-  }
   if(state.task){
     const task=state.task,w=sim.wells[task.well];
     if(!w||pool.length<reserveN+task.ids.length||state.reserve.filter(id=>pool.some(u=>u.id===id)).length<2){release('reserve');return new Set();}
@@ -78,6 +87,7 @@ export function tickWellTactics(sim,ai,side,dt) {
     }
     return new Set(task.ids);
   }
+  state.reserve=[];
   if(sim.time<40*(ai.diff.thinkMul||1)||sim.time<state.retryAt||pool.length<reserveN+1)return new Set();
   // 留最近总部的守军；其余可从集结区或尚未交火的中场部队择机转向。
   const home=[...pool].filter(u=>distance(u,hq)<32).sort((a,b)=>distance(a,hq)-distance(b,hq)||a.id-b.id);
@@ -96,8 +106,11 @@ export function tickWellTactics(sim,ai,side,dt) {
     // 塔阵同样只在看见后避开，禁止从全图建筑列表读取隐藏防御。
     if(sim.buildings.some(b=>b.side!==side&&b.hp>0&&b.attack&&sim._sideSees(side,b)&&distance(b,w)<w.r+12))continue;
     const kind=!visible.has(i)?'scout':m.owner===side?'guard':m.owned?'recapture':m.owner?'contest':'capture';
-    const task={well:i,ids:squad.map(u=>u.id),kind,until:sim.time+75,securedAt:0};
+    const homeOrders=reserve.map(id=>{const u=sim.getUnit(id);return {id,order:{state:u.state,target:u.target?{...u.target}:null,advanceGoal:u.advanceGoal?{...u.advanceGoal}:null,holdX:u.holdX,holdZ:u.holdZ}};});
+    const squadOrders=squad.map(u=>({id:u.id,order:{state:u.state,target:u.target?{...u.target}:null,advanceGoal:u.advanceGoal?{...u.advanceGoal}:null}}));
+    const task={well:i,ids:squad.map(u=>u.id),kind,until:sim.time+75,securedAt:0,homeOrders,squadOrders};
     state.task=task;state.reserve=reserve;
+    for(const id of reserve){const u=sim.getUnit(id);u.state='hold';u.holdX=hq.x;u.holdZ=hq.z;u.target=null;u.advanceGoal=null;}
     for(const u of squad){u.waypoints=[];u.advanceGoal=null;u.target={x:w.x,z:w.z};u.state='move';}
     emit(kind,task);return new Set(task.ids);
   }

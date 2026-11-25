@@ -28,6 +28,16 @@ for(const scenario of ['early','few','hurt','manual','defending','no-wells','dea
  if(scenario==='dead-hq')h.hp=0;
  assert.equal(run().size,0);
 });
+test('without a viable expedition, unit orders and HQ wave pool are unchanged',()=>{
+ const {s,run}=make();s.time=10;
+ const before=JSON.stringify(s.units);run();
+ assert.ok(JSON.stringify(s.units)===before,'unit orders changed without an expedition');assert.deepEqual(s._ai.wellTactics.reserve,[]);
+});
+test('failed strength evaluation does not strand troops in HQ hold',()=>{
+ const {s,run}=make();for(let i=0;i<8;i++)s._makeUnit('P','s3',14+i*.1,0);
+ const before=JSON.stringify(s.units);assert.equal(run().size,0);
+ assert.ok(JSON.stringify(s.units)===before,'unit orders changed without an expedition');assert.deepEqual(s._ai.wellTactics.reserve,[]);
+});
 test('unseen ownership and enemy changes do not affect decisions',()=>{
  const a=make(),b=make();a.s.wells[0].x=70;b.s.wells[0].x=70;b.s.wells[0].owner='P';b.s.wells[0].progress=1;
  b.s._makeUnit('P','s3',100,65);
@@ -56,7 +66,7 @@ test('task survives save/restore without interface changes',()=>{
 });
 test('two home guards allow a single surplus soldier, never a two-soldier empty base',()=>{
  const a=make(3);assert.equal(a.run().size,1);assert.equal(a.s._ai.wellTactics.reserve.length,2);
- const b=make(2);assert.equal(b.run().size,0);assert.equal(b.s._ai.wellTactics.reserve.length,2);
+ const b=make(2);assert.equal(b.run().size,0);assert.equal(b.s._ai.wellTactics.reserve.length,0);
 });
 test('HQ wave cannot overwrite expedition or home guards',()=>{
  const {s,run}=make();const assigned=run();s._ai.attackTimer=0;s._ai.soldierReq=1;
@@ -83,6 +93,31 @@ test('expired task withdraws, has a retry cooldown, and wounded members return h
 test('loss of home guards cancels rather than empties defense',()=>{
  const {s,run,events}=make();run();for(const id of s._ai.wellTactics.reserve)s.getUnit(id).hp=0;
  s.time+=6;assert.equal(run(6).size,0);assert.equal(events.at(-1).reason,'reserve');
+});
+test('expiry restores guard commands and frees the HQ attack pool',()=>{
+ const {s,run}=make();const before=new Map(s.units.map(u=>[u.id,{state:u.state,target:u.target,holdX:u.holdX,holdZ:u.holdZ}]));
+ run();const guards=[...s._ai.wellTactics.reserve];s.time+=80;run(80);
+ for(const id of guards){const u=s.getUnit(id);const old=before.get(id);assert.equal(u.state,old.state);assert.deepEqual(u.target,old.target);assert.equal(u.holdX,old.holdX);}
+ assert.deepEqual(s._ai.wellTactics.reserve,[]);
+});
+test('successful expedition restores its pre-existing HQ advance goal',()=>{
+ const {s,run}=make();
+ for(const u of s.units.filter(u=>u.type==='s1')){u.state='attackmove';u.target={x:0,z:45.88};u.advanceGoal={...u.target};}
+ const ids=run();s.wells[0].owner='E';s.time+=6;run(6);s.time+=20;run(20);
+ assert.equal(s._ai.wellTactics.task,null);
+ for(const id of ids){const u=s.getUnit(id);assert.equal(u.state,'attackmove');assert.equal(u.target.z,45.88);assert.equal(u.advanceGoal.z,45.88);}
+});
+test('easy secured squad reinforces its existing HQ wave without recalling home guards',()=>{
+ const {s,run}=make();s._ai.waveReinforce=0;s.stats.E.waves=1;
+ const ids=run(),guards=[...s._ai.wellTactics.reserve];s.wells[0].owner='E';s.time+=6;run(6);s.time+=20;run(20);
+ for(const id of ids){const u=s.getUnit(id);assert.equal(u.state,'attackmove');assert.equal(u.target.z,45.88);}
+ for(const id of guards)assert.equal(s.getUnit(id).state,'idle');
+});
+test('easy home danger still withdraws and never launches reinforcement',()=>{
+ const {s,h,run,events}=make();s._ai.waveReinforce=0;s.stats.E.waves=1;
+ const ids=run();h.hp=h.maxHp*.5;run();
+ for(const id of ids)assert.equal(s.getUnit(id).target.z,h.z);
+ assert.ok(!events.some(e=>e.action==='resumeAttack'));
 });
 // Controlled casualties expose loss/recapture without changing any economic or unit constants.
 const lifecycle=side=>{

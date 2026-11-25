@@ -1,0 +1,2787 @@
+{
+  "comparison": "a194862 original delivery versus current tactics, paired against identical disabled-policy baselines",
+  "gatesDefinedOnTicket": "2026-11-25T01:20:07.881Z",
+  "results": [
+    {
+      "mode": "matches",
+      "coverage": {
+        "P": [
+          "easy/17",
+          "easy/73",
+          "easy/211"
+        ],
+        "E": [
+          "easy/211",
+          "normal/17",
+          "normal/73",
+          "normal/211",
+          "hard/17",
+          "hard/73"
+        ]
+      },
+      "rows": [
+        {
+          "difficulty": "easy",
+          "seed": 17,
+          "baseline": {
+            "time": 600.000000000002,
+            "outcome": "timeout",
+            "harvested": {
+              "P": 62408,
+              "E": 7668
+            },
+            "hq": {
+              "P": 1800,
+              "E": 779.7450000000014
+            },
+            "waves": {
+              "P": 1,
+              "E": 1
+            },
+            "defenses": {
+              "P": 3,
+              "E": 10
+            }
+          },
+          "before": {
+            "time": 600.000000000002,
+            "outcome": "timeout",
+            "harvested": {
+              "P": 60001,
+              "E": 7131
+            },
+            "hq": {
+              "P": 1800,
+              "E": 468.4580000000017
+            },
+            "waves": {
+              "P": 1,
+              "E": 1
+            },
+            "defenses": {
+              "P": 4,
+              "E": 11
+            }
+          },
+          "after": {
+            "time": 191.00000000000918,
+            "outcome": "win",
+            "harvested": {
+              "P": 14413,
+              "E": 6654
+            },
+            "hq": {
+              "P": 1800,
+              "E": 0
+            },
+            "waves": {
+              "P": 1,
+              "E": 1
+            },
+            "defenses": {
+              "P": 3,
+              "E": 9
+            }
+          },
+          "durationDelta": -0.6816666666666524,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 3248,
+                "before": 3248,
+                "after": 3248
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 23,
+                  "soldiers": 4,
+                  "kills": 6,
+                  "losses": 3
+                },
+                "after": {
+                  "workers": 23,
+                  "soldiers": 4,
+                  "kills": 6,
+                  "losses": 3
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 2208,
+                "before": 2256,
+                "after": 2208
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 21,
+                  "soldiers": 5,
+                  "kills": 3,
+                  "losses": 6
+                },
+                "after": {
+                  "workers": 21,
+                  "soldiers": 5,
+                  "kills": 3,
+                  "losses": 6
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "P",
+              "action": "guard",
+              "time": 116.34999999999553,
+              "well": 0,
+              "units": [
+                147,
+                141
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "P",
+              "action": "guard",
+              "time": 157.75000000000162,
+              "well": 0,
+              "units": [
+                182
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "easy",
+          "seed": 73,
+          "baseline": {
+            "time": 600.000000000002,
+            "outcome": "timeout",
+            "harvested": {
+              "P": 61973,
+              "E": 7808
+            },
+            "hq": {
+              "P": 1800,
+              "E": 1005.3180000000007
+            },
+            "waves": {
+              "P": 1,
+              "E": 1
+            },
+            "defenses": {
+              "P": 3,
+              "E": 10
+            }
+          },
+          "before": {
+            "time": 392.40000000005494,
+            "outcome": "win",
+            "harvested": {
+              "P": 31639,
+              "E": 9976
+            },
+            "hq": {
+              "P": 1800,
+              "E": 0
+            },
+            "waves": {
+              "P": 1,
+              "E": 1
+            },
+            "defenses": {
+              "P": 6,
+              "E": 13
+            }
+          },
+          "after": {
+            "time": 307.10000000003555,
+            "outcome": "win",
+            "harvested": {
+              "P": 26883,
+              "E": 7776
+            },
+            "hq": {
+              "P": 1800,
+              "E": 0
+            },
+            "waves": {
+              "P": 1,
+              "E": 1
+            },
+            "defenses": {
+              "P": 2,
+              "E": 11
+            }
+          },
+          "durationDelta": -0.4881666666666092,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 3248,
+                "before": 3219,
+                "after": 3248
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 25,
+                  "soldiers": 5,
+                  "kills": 6,
+                  "losses": 0
+                },
+                "after": {
+                  "workers": 25,
+                  "soldiers": 5,
+                  "kills": 6,
+                  "losses": 0
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 2256,
+                "before": 2376,
+                "after": 2256
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 18,
+                  "soldiers": 3,
+                  "kills": 0,
+                  "losses": 6
+                },
+                "after": {
+                  "workers": 18,
+                  "soldiers": 3,
+                  "kills": 0,
+                  "losses": 6
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "P",
+              "action": "guard",
+              "time": 139.2499999999974,
+              "well": 0,
+              "units": [
+                172
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "P",
+              "action": "guard",
+              "time": 177.9000000000062,
+              "well": 0,
+              "units": [
+                203,
+                185
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "P",
+              "action": "guard",
+              "time": 212.00000000001396,
+              "well": 0,
+              "units": [
+                156,
+                223
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "P",
+              "action": "guard",
+              "time": 262.5000000000254,
+              "well": 0,
+              "units": [
+                220,
+                198,
+                231,
+                256
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "easy",
+          "seed": 211,
+          "baseline": {
+            "time": 233.15000000001876,
+            "outcome": "win",
+            "harvested": {
+              "P": 16153,
+              "E": 8705
+            },
+            "hq": {
+              "P": 1800,
+              "E": 0
+            },
+            "waves": {
+              "P": 1,
+              "E": 1
+            },
+            "defenses": {
+              "P": 6,
+              "E": 11
+            }
+          },
+          "before": {
+            "time": 323.40000000003926,
+            "outcome": "win",
+            "harvested": {
+              "P": 29174,
+              "E": 6413
+            },
+            "hq": {
+              "P": 1800,
+              "E": 0
+            },
+            "waves": {
+              "P": 1,
+              "E": 1
+            },
+            "defenses": {
+              "P": 6,
+              "E": 11
+            }
+          },
+          "after": {
+            "time": 464.7500000000714,
+            "outcome": "win",
+            "harvested": {
+              "P": 42050,
+              "E": 10151
+            },
+            "hq": {
+              "P": 1800,
+              "E": 0
+            },
+            "waves": {
+              "P": 1,
+              "E": 1
+            },
+            "defenses": {
+              "P": 8,
+              "E": 14
+            }
+          },
+          "durationDelta": 0.9933519193653613,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 3335,
+                "before": 3248,
+                "after": 3335
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 25,
+                  "soldiers": 5,
+                  "kills": 5,
+                  "losses": 0
+                },
+                "after": {
+                  "workers": 25,
+                  "soldiers": 5,
+                  "kills": 5,
+                  "losses": 0
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 2376,
+                "before": 2424,
+                "after": 2376
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 20,
+                  "soldiers": 3,
+                  "kills": 0,
+                  "losses": 5
+                },
+                "after": {
+                  "workers": 20,
+                  "soldiers": 3,
+                  "kills": 0,
+                  "losses": 5
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "contest",
+              "time": 141.29999999999788,
+              "well": 0,
+              "units": [
+                150,
+                138,
+                176
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "P",
+              "action": "guard",
+              "time": 167.95000000000394,
+              "well": 0,
+              "units": [
+                165
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "P",
+              "action": "guard",
+              "time": 197.60000000001068,
+              "well": 0,
+              "units": [
+                182
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "P",
+              "action": "guard",
+              "time": 229.60000000001796,
+              "well": 0,
+              "units": [
+                203,
+                196
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "P",
+              "action": "guard",
+              "time": 283.6000000000302,
+              "well": 0,
+              "units": [
+                264,
+                210,
+                267
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "P",
+              "action": "guard",
+              "time": 324.30000000003946,
+              "well": 0,
+              "units": [
+                287,
+                246,
+                275,
+                310
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "P",
+              "action": "guard",
+              "time": 374.85000000005095,
+              "well": 0,
+              "units": [
+                301,
+                267,
+                313,
+                210
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "P",
+              "action": "guard",
+              "time": 430.8000000000637,
+              "well": 0,
+              "units": [
+                342,
+                358,
+                242,
+                321
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": false,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "normal",
+          "seed": 17,
+          "baseline": {
+            "time": 200.90000000001143,
+            "outcome": "lose",
+            "harvested": {
+              "P": 8613,
+              "E": 11607
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 3,
+              "E": 5
+            },
+            "defenses": {
+              "P": 11,
+              "E": 9
+            }
+          },
+          "before": {
+            "time": 149.2499999999997,
+            "outcome": "win",
+            "harvested": {
+              "P": 8758,
+              "E": 7348
+            },
+            "hq": {
+              "P": 1800,
+              "E": 0
+            },
+            "waves": {
+              "P": 3,
+              "E": 3
+            },
+            "defenses": {
+              "P": 8,
+              "E": 7
+            }
+          },
+          "after": {
+            "time": 208.7000000000132,
+            "outcome": "lose",
+            "harvested": {
+              "P": 9222,
+              "E": 11483
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 4,
+              "E": 5
+            },
+            "defenses": {
+              "P": 13,
+              "E": 11
+            }
+          },
+          "durationDelta": 0.03882528621205241,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 3248,
+                "before": 3219,
+                "after": 3248
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 20,
+                  "soldiers": 5,
+                  "kills": 3,
+                  "losses": 6
+                },
+                "after": {
+                  "workers": 20,
+                  "soldiers": 5,
+                  "kills": 3,
+                  "losses": 6
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 2972,
+                "before": 3034,
+                "after": 2972
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 25,
+                  "soldiers": 6,
+                  "kills": 6,
+                  "losses": 3
+                },
+                "after": {
+                  "workers": 25,
+                  "soldiers": 6,
+                  "kills": 6,
+                  "losses": 3
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "contest",
+              "time": 139.34999999999744,
+              "well": 0,
+              "units": [
+                155
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "normal",
+          "seed": 73,
+          "baseline": {
+            "time": 194.95000000001008,
+            "outcome": "lose",
+            "harvested": {
+              "P": 7076,
+              "E": 12225
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 4,
+              "E": 5
+            },
+            "defenses": {
+              "P": 19,
+              "E": 10
+            }
+          },
+          "before": {
+            "time": 216.650000000015,
+            "outcome": "win",
+            "harvested": {
+              "P": 17168,
+              "E": 7447
+            },
+            "hq": {
+              "P": 1800,
+              "E": 0
+            },
+            "waves": {
+              "P": 5,
+              "E": 3
+            },
+            "defenses": {
+              "P": 12,
+              "E": 13
+            }
+          },
+          "after": {
+            "time": 230.95000000001826,
+            "outcome": "lose",
+            "harvested": {
+              "P": 8265,
+              "E": 15325
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 4,
+              "E": 6
+            },
+            "defenses": {
+              "P": 20,
+              "E": 11
+            }
+          },
+          "durationDelta": 0.18466273403440023,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 3103,
+                "before": 3190,
+                "after": 3103
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 18,
+                  "soldiers": 4,
+                  "kills": 4,
+                  "losses": 9
+                },
+                "after": {
+                  "workers": 18,
+                  "soldiers": 4,
+                  "kills": 4,
+                  "losses": 9
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 3036,
+                "before": 3036,
+                "after": 3036
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 27,
+                  "soldiers": 5,
+                  "kills": 9,
+                  "losses": 4
+                },
+                "after": {
+                  "workers": 27,
+                  "soldiers": 5,
+                  "kills": 9,
+                  "losses": 4
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "capture",
+              "time": 109.04999999999595,
+              "well": 0,
+              "units": [
+                135,
+                144
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "capture",
+              "time": 140.64999999999773,
+              "well": 0,
+              "units": [
+                160,
+                164
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "capture",
+              "time": 171.7500000000048,
+              "well": 0,
+              "units": [
+                212
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "normal",
+          "seed": 211,
+          "baseline": {
+            "time": 154.95000000000098,
+            "outcome": "lose",
+            "harvested": {
+              "P": 6438,
+              "E": 10059
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 3,
+              "E": 4
+            },
+            "defenses": {
+              "P": 13,
+              "E": 10
+            }
+          },
+          "before": {
+            "time": 195.1000000000101,
+            "outcome": "lose",
+            "harvested": {
+              "P": 9860,
+              "E": 9168
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 3,
+              "E": 4
+            },
+            "defenses": {
+              "P": 15,
+              "E": 12
+            }
+          },
+          "after": {
+            "time": 158.75000000000185,
+            "outcome": "lose",
+            "harvested": {
+              "P": 6496,
+              "E": 10617
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 3,
+              "E": 4
+            },
+            "defenses": {
+              "P": 13,
+              "E": 10
+            }
+          },
+          "durationDelta": 0.02452404001291281,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 3161,
+                "before": 3161,
+                "after": 3161
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 20,
+                  "soldiers": 5,
+                  "kills": 5,
+                  "losses": 6
+                },
+                "after": {
+                  "workers": 20,
+                  "soldiers": 5,
+                  "kills": 5,
+                  "losses": 6
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 3005,
+                "before": 3005,
+                "after": 3005
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 25,
+                  "soldiers": 5,
+                  "kills": 6,
+                  "losses": 5
+                },
+                "after": {
+                  "workers": 25,
+                  "soldiers": 5,
+                  "kills": 6,
+                  "losses": 5
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "contest",
+              "time": 139.39999999999745,
+              "well": 0,
+              "units": [
+                170,
+                163,
+                188
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "hard",
+          "seed": 17,
+          "baseline": {
+            "time": 134.69999999999638,
+            "outcome": "lose",
+            "harvested": {
+              "P": 5162,
+              "E": 12760
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 3,
+              "E": 4
+            },
+            "defenses": {
+              "P": 14,
+              "E": 18
+            }
+          },
+          "before": {
+            "time": 129.59999999999522,
+            "outcome": "lose",
+            "harvested": {
+              "P": 5307,
+              "E": 10877
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 3,
+              "E": 4
+            },
+            "defenses": {
+              "P": 10,
+              "E": 16
+            }
+          },
+          "after": {
+            "time": 134.69999999999638,
+            "outcome": "lose",
+            "harvested": {
+              "P": 5162,
+              "E": 12760
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 3,
+              "E": 4
+            },
+            "defenses": {
+              "P": 14,
+              "E": 18
+            }
+          },
+          "durationDelta": 0,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 3074,
+                "before": 3161,
+                "after": 3074
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 17,
+                  "soldiers": 6,
+                  "kills": 9,
+                  "losses": 10
+                },
+                "after": {
+                  "workers": 17,
+                  "soldiers": 6,
+                  "kills": 9,
+                  "losses": 10
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 3840,
+                "before": 3917,
+                "after": 3840
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 23,
+                  "soldiers": 6,
+                  "kills": 10,
+                  "losses": 9
+                },
+                "after": {
+                  "workers": 23,
+                  "soldiers": 6,
+                  "kills": 10,
+                  "losses": 9
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "capture",
+              "time": 129.74999999999525,
+              "well": 0,
+              "units": [
+                166
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "hard",
+          "seed": 73,
+          "baseline": {
+            "time": 152.20000000000036,
+            "outcome": "lose",
+            "harvested": {
+              "P": 5974,
+              "E": 13280
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 3,
+              "E": 5
+            },
+            "defenses": {
+              "P": 22,
+              "E": 20
+            }
+          },
+          "before": {
+            "time": 137.09999999999692,
+            "outcome": "lose",
+            "harvested": {
+              "P": 5916,
+              "E": 11120
+            },
+            "hq": {
+              "P": 0,
+              "E": 1788.8437499999989
+            },
+            "waves": {
+              "P": 3,
+              "E": 4
+            },
+            "defenses": {
+              "P": 17,
+              "E": 17
+            }
+          },
+          "after": {
+            "time": 189.65000000000887,
+            "outcome": "lose",
+            "harvested": {
+              "P": 6467,
+              "E": 18720
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 3,
+              "E": 6
+            },
+            "defenses": {
+              "P": 22,
+              "E": 20
+            }
+          },
+          "durationDelta": 0.2460578186597137,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 3103,
+                "before": 3248,
+                "after": 3103
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 19,
+                  "soldiers": 4,
+                  "kills": 7,
+                  "losses": 8
+                },
+                "after": {
+                  "workers": 19,
+                  "soldiers": 4,
+                  "kills": 7,
+                  "losses": 8
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 3800,
+                "before": 4080,
+                "after": 3800
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1788.8437499999989,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 23,
+                  "soldiers": 5,
+                  "kills": 8,
+                  "losses": 7
+                },
+                "after": {
+                  "workers": 23,
+                  "soldiers": 5,
+                  "kills": 8,
+                  "losses": 7
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "contest",
+              "time": 134.54999999999634,
+              "well": 0,
+              "units": [
+                173
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "hard",
+          "seed": 211,
+          "baseline": {
+            "time": 127.94999999999487,
+            "outcome": "lose",
+            "harvested": {
+              "P": 5510,
+              "E": 10360
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 3,
+              "E": 4
+            },
+            "defenses": {
+              "P": 17,
+              "E": 19
+            }
+          },
+          "before": {
+            "time": 225.60000000001705,
+            "outcome": "lose",
+            "harvested": {
+              "P": 6438,
+              "E": 23597
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 3,
+              "E": 5
+            },
+            "defenses": {
+              "P": 22,
+              "E": 19
+            }
+          },
+          "after": {
+            "time": 127.94999999999487,
+            "outcome": "lose",
+            "harvested": {
+              "P": 5510,
+              "E": 10360
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 3,
+              "E": 4
+            },
+            "defenses": {
+              "P": 17,
+              "E": 19
+            }
+          },
+          "durationDelta": 0,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 3132,
+                "before": 3132,
+                "after": 3132
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1788.7799999999988,
+                "before": 1788.7799999999988,
+                "after": 1788.7799999999988
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 20,
+                  "soldiers": 6,
+                  "kills": 5,
+                  "losses": 7
+                },
+                "after": {
+                  "workers": 20,
+                  "soldiers": 6,
+                  "kills": 5,
+                  "losses": 7
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 4000,
+                "before": 3960,
+                "after": 4000
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 27,
+                  "soldiers": 6,
+                  "kills": 7,
+                  "losses": 5
+                },
+                "after": {
+                  "workers": 27,
+                  "soldiers": 6,
+                  "kills": 7,
+                  "losses": 5
+                }
+              }
+            }
+          },
+          "actions": [],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        }
+      ]
+    },
+    {
+      "mode": "solo-matches",
+      "coverage": {
+        "E": [
+          "easy/17",
+          "easy/73",
+          "easy/211",
+          "normal/17",
+          "normal/73",
+          "normal/211",
+          "hard/17",
+          "hard/73",
+          "hard/211"
+        ]
+      },
+      "rows": [
+        {
+          "difficulty": "easy",
+          "seed": 17,
+          "baseline": {
+            "time": 106.3499999999961,
+            "outcome": "lose",
+            "harvested": {
+              "P": 2581,
+              "E": 6351
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 1
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "before": {
+            "time": 151.4500000000002,
+            "outcome": "lose",
+            "harvested": {
+              "P": 3132,
+              "E": 10567
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 1
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "after": {
+            "time": 106.3499999999961,
+            "outcome": "lose",
+            "harvested": {
+              "P": 2581,
+              "E": 6207
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 1
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "durationDelta": 0,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 1769,
+                "before": 1769,
+                "after": 1769
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 7,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 0
+                },
+                "after": {
+                  "workers": 7,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 0
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 2328,
+                "before": 2376,
+                "after": 2328
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 25,
+                  "soldiers": 3,
+                  "kills": 0,
+                  "losses": 0
+                },
+                "after": {
+                  "workers": 25,
+                  "soldiers": 3,
+                  "kills": 0,
+                  "losses": 0
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "capture",
+              "time": 71.44999999999808,
+              "well": 0,
+              "units": [
+                48
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "easy",
+          "seed": 73,
+          "baseline": {
+            "time": 106.69999999999608,
+            "outcome": "lose",
+            "harvested": {
+              "P": 2552,
+              "E": 6279
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 1
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "before": {
+            "time": 135.89999999999665,
+            "outcome": "lose",
+            "harvested": {
+              "P": 3364,
+              "E": 8799
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 1
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "after": {
+            "time": 106.69999999999608,
+            "outcome": "lose",
+            "harvested": {
+              "P": 2552,
+              "E": 6279
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 1
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "durationDelta": 0,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 1740,
+                "before": 1740,
+                "after": 1740
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 7,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 0
+                },
+                "after": {
+                  "workers": 7,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 0
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 2328,
+                "before": 2328,
+                "after": 2328
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 25,
+                  "soldiers": 3,
+                  "kills": 0,
+                  "losses": 0
+                },
+                "after": {
+                  "workers": 25,
+                  "soldiers": 3,
+                  "kills": 0,
+                  "losses": 0
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "capture",
+              "time": 71.44999999999808,
+              "well": 0,
+              "units": [
+                48
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "easy",
+          "seed": 211,
+          "baseline": {
+            "time": 109.9999999999959,
+            "outcome": "lose",
+            "harvested": {
+              "P": 2146,
+              "E": 6696
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 1
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "before": {
+            "time": 195.15000000001012,
+            "outcome": "lose",
+            "harvested": {
+              "P": 4437,
+              "E": 14134
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 1
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "after": {
+            "time": 114.24999999999565,
+            "outcome": "lose",
+            "harvested": {
+              "P": 2204,
+              "E": 7268
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 1
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "durationDelta": 0.038636363636362886,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 1711,
+                "before": 1740,
+                "after": 1711
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 4,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 3
+                },
+                "after": {
+                  "workers": 4,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 3
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 2256,
+                "before": 2232,
+                "after": 2256
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 27,
+                  "soldiers": 4,
+                  "kills": 3,
+                  "losses": 0
+                },
+                "after": {
+                  "workers": 27,
+                  "soldiers": 4,
+                  "kills": 3,
+                  "losses": 0
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "capture",
+              "time": 65.49999999999842,
+              "well": 0,
+              "units": [
+                49
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "normal",
+          "seed": 17,
+          "baseline": {
+            "time": 93.59999999999683,
+            "outcome": "lose",
+            "harvested": {
+              "P": 1856,
+              "E": 6527
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "before": {
+            "time": 105.04999999999617,
+            "outcome": "lose",
+            "harvested": {
+              "P": 2958,
+              "E": 8317
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "after": {
+            "time": 114.64999999999563,
+            "outcome": "lose",
+            "harvested": {
+              "P": 3016,
+              "E": 9245
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 3
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "durationDelta": 0.22489316239315724,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 1624,
+                "before": 1769,
+                "after": 1769
+              },
+              "harvestedDelta": 0.08928571428571429,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 4,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 3
+                },
+                "after": {
+                  "workers": 7,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 0
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 3096,
+                "before": 3098,
+                "after": 3096
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 30,
+                  "soldiers": 6,
+                  "kills": 3,
+                  "losses": 0
+                },
+                "after": {
+                  "workers": 30,
+                  "soldiers": 6,
+                  "kills": 0,
+                  "losses": 0
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "capture",
+              "time": 40.44999999999984,
+              "well": 0,
+              "units": [
+                37
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "guard",
+              "time": 101.0499999999964,
+              "well": 0,
+              "units": [
+                73,
+                90,
+                41,
+                94
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": false,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "normal",
+          "seed": 73,
+          "baseline": {
+            "time": 88.14999999999714,
+            "outcome": "lose",
+            "harvested": {
+              "P": 1885,
+              "E": 5541
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "before": {
+            "time": 106.59999999999609,
+            "outcome": "lose",
+            "harvested": {
+              "P": 3190,
+              "E": 7542
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "after": {
+            "time": 90.94999999999698,
+            "outcome": "lose",
+            "harvested": {
+              "P": 1914,
+              "E": 5820
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "durationDelta": 0.03176403857061749,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 1653,
+                "before": 1769,
+                "after": 1653
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 3,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 4
+                },
+                "after": {
+                  "workers": 3,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 4
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 3127,
+                "before": 3127,
+                "after": 3127
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 26,
+                  "soldiers": 6,
+                  "kills": 4,
+                  "losses": 0
+                },
+                "after": {
+                  "workers": 26,
+                  "soldiers": 6,
+                  "kills": 4,
+                  "losses": 0
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "capture",
+              "time": 50.549999999999265,
+              "well": 0,
+              "units": [
+                47
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "normal",
+          "seed": 211,
+          "baseline": {
+            "time": 92.2999999999969,
+            "outcome": "lose",
+            "harvested": {
+              "P": 1827,
+              "E": 6128
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "before": {
+            "time": 113.94999999999567,
+            "outcome": "lose",
+            "harvested": {
+              "P": 2987,
+              "E": 8931
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "after": {
+            "time": 95.39999999999672,
+            "outcome": "lose",
+            "harvested": {
+              "P": 1856,
+              "E": 6649
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "durationDelta": 0.033586132177680694,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 1624,
+                "before": 1769,
+                "after": 1624
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 3,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 4
+                },
+                "after": {
+                  "workers": 3,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 4
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 3098,
+                "before": 3038,
+                "after": 3098
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 28,
+                  "soldiers": 6,
+                  "kills": 4,
+                  "losses": 0
+                },
+                "after": {
+                  "workers": 28,
+                  "soldiers": 6,
+                  "kills": 4,
+                  "losses": 0
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "capture",
+              "time": 50.549999999999265,
+              "well": 0,
+              "units": [
+                41
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "hard",
+          "seed": 17,
+          "baseline": {
+            "time": 83.09999999999742,
+            "outcome": "lose",
+            "harvested": {
+              "P": 1682,
+              "E": 6948
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "before": {
+            "time": 99.59999999999648,
+            "outcome": "lose",
+            "harvested": {
+              "P": 2726,
+              "E": 9268
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "after": {
+            "time": 98.04999999999657,
+            "outcome": "lose",
+            "harvested": {
+              "P": 1798,
+              "E": 9493
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 3
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "durationDelta": 0.17990373044524205,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 1595,
+                "before": 1769,
+                "after": 1595
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 3,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 4
+                },
+                "after": {
+                  "workers": 3,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 4
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 4077,
+                "before": 4000,
+                "after": 4077
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 30,
+                  "soldiers": 7,
+                  "kills": 4,
+                  "losses": 0
+                },
+                "after": {
+                  "workers": 30,
+                  "soldiers": 7,
+                  "kills": 4,
+                  "losses": 0
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "capture",
+              "time": 44.049999999999635,
+              "well": 0,
+              "units": [
+                39
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "hard",
+          "seed": 73,
+          "baseline": {
+            "time": 84.14999999999736,
+            "outcome": "lose",
+            "harvested": {
+              "P": 1624,
+              "E": 6914
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "before": {
+            "time": 100.54999999999643,
+            "outcome": "lose",
+            "harvested": {
+              "P": 2378,
+              "E": 9745
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "after": {
+            "time": 109.34999999999593,
+            "outcome": "lose",
+            "harvested": {
+              "P": 2668,
+              "E": 11105
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 3
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "durationDelta": 0.2994652406417036,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 1508,
+                "before": 1740,
+                "after": 1769
+              },
+              "harvestedDelta": 0.17307692307692307,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 2,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 5
+                },
+                "after": {
+                  "workers": 7,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 0
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 4120,
+                "before": 4080,
+                "after": 4000
+              },
+              "harvestedDelta": -0.02912621359223301,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 28,
+                  "soldiers": 7,
+                  "kills": 5,
+                  "losses": 0
+                },
+                "after": {
+                  "workers": 28,
+                  "soldiers": 7,
+                  "kills": 0,
+                  "losses": 0
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "capture",
+              "time": 35.250000000000135,
+              "well": 0,
+              "units": [
+                29
+              ]
+            },
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "guard",
+              "time": 96.84999999999664,
+              "well": 0,
+              "units": [
+                79,
+                74,
+                84,
+                80
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": false,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        },
+        {
+          "difficulty": "hard",
+          "seed": 211,
+          "baseline": {
+            "time": 85.2999999999973,
+            "outcome": "lose",
+            "harvested": {
+              "P": 1624,
+              "E": 7234
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "before": {
+            "time": 100.24999999999645,
+            "outcome": "lose",
+            "harvested": {
+              "P": 2407,
+              "E": 9708
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "after": {
+            "time": 92.94999999999686,
+            "outcome": "lose",
+            "harvested": {
+              "P": 1653,
+              "E": 8502
+            },
+            "hq": {
+              "P": 0,
+              "E": 1800
+            },
+            "waves": {
+              "P": 0,
+              "E": 2
+            },
+            "defenses": {
+              "P": 0,
+              "E": 0
+            }
+          },
+          "durationDelta": 0.08968347010550771,
+          "at60": {
+            "P": {
+              "harvested": {
+                "baseline": 1508,
+                "before": 1740,
+                "after": 1508
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 2,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 5
+                },
+                "after": {
+                  "workers": 2,
+                  "soldiers": 0,
+                  "kills": 0,
+                  "losses": 5
+                }
+              }
+            },
+            "E": {
+              "harvested": {
+                "baseline": 4080,
+                "before": 4040,
+                "after": 4080
+              },
+              "harvestedDelta": 0,
+              "hq": {
+                "baseline": 1800,
+                "before": 1800,
+                "after": 1800
+              },
+              "hqDelta": 0,
+              "units": {
+                "baseline": {
+                  "workers": 28,
+                  "soldiers": 7,
+                  "kills": 5,
+                  "losses": 0
+                },
+                "after": {
+                  "workers": 28,
+                  "soldiers": 7,
+                  "kills": 5,
+                  "losses": 0
+                }
+              }
+            }
+          },
+          "actions": [
+            {
+              "type": "aiWell",
+              "side": "E",
+              "action": "capture",
+              "time": 44.049999999999635,
+              "well": 0,
+              "units": [
+                42
+              ]
+            }
+          ],
+          "gates": {
+            "noTaskPreservesBattle": true,
+            "noNewTimeout": true,
+            "earlyEconomy": true,
+            "earlyHQ": true,
+            "durationReference": true,
+            "normalOutcome": true
+          }
+        }
+      ]
+    }
+  ]
+}
