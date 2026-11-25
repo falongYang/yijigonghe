@@ -3,6 +3,7 @@
  * 经验升级与进化·敌方 AI·资源掠夺·胜负判定。纯逻辑 + 事件，渲染由 world.js 镜像。
  */
 import { SPECIES_BY_ID } from './data.js';
+import { tickWellTactics } from './ai-wells.js';
 import { ScoutingMemory } from './scouting.js';
 import { Navigation } from './navigation.js';
 import {
@@ -2656,6 +2657,8 @@ export class Simulation {
     const diff = ai.diff, arch = ai.arch;
     this._aiDefenseCheck(dt, hq);
     this._aiRepairCheck(dt);
+    const wellUnits = tickWellTactics(this, ai, E, dt);
+    const wellReserve = new Set(ai.wellTactics?.reserve || []);
     const workers = this.units.filter(u => u.side === E && u.type === 'worker');
     const soldiers = this.units.filter(u => u.side === E && u.type !== 'worker');
     const bio = this.res.E.bio, min = this.res.E.min, ph = this.res.E.ph;
@@ -2802,7 +2805,7 @@ export class Simulation {
 
     ai.attackTimer -= dt;
     const reqNow = ai.soldierReq + Math.floor((arch.expandBias - 1) * 4);
-    if (ai.attackTimer <= 0 && soldiers.filter(s => s.order !== 'manual').length >= reqNow) {
+    if (ai.attackTimer <= 0 && soldiers.filter(s => s.order !== 'manual' && !wellUnits.has(s.id) && !wellReserve.has(s.id)).length >= reqNow) {
       const [lo, hi] = arch.attackInterval;
       // 持续波次档拉长组波间隔，避免「每 20s 全军压上」把对局在 100s 内打完
       ai.attackTimer = (lo + this._random() * (hi - lo)) * diff.thinkMul * (1 + 0.6 * ai.waveReinforce);
@@ -2817,7 +2820,7 @@ export class Simulation {
         : Infinity;
       // 持续波次档留 20% 离巢最近的兵力作预备队，避免全军压上后老家空虚、战损一次性耗尽。
       // 默认档 waveReinforce=0 → holdN=0，派遣逻辑与原先逐字一致。
-      const wave = soldiers.filter(s => s.order !== 'manual' && !(s.defendUntil > this.time));
+      const wave = soldiers.filter(s => s.order !== 'manual' && !(s.defendUntil > this.time) && !wellUnits.has(s.id) && !wellReserve.has(s.id));
       const holdN = ai.waveReinforce > 0
         ? Math.max(0, Math.min(wave.length - 1, Math.ceil(wave.length * 0.2 * ai.waveReinforce))) : 0;
       const hold = new Set();
@@ -2826,7 +2829,7 @@ export class Simulation {
         for (let k = 0; k < holdN; k++) hold.add(byHome[k].id);
       }
       for (const s of soldiers) {
-        if (s.order === 'manual' || s.defendUntil > this.time) continue;   // 回防中的单位不被进攻波次覆盖
+        if (s.order === 'manual' || s.defendUntil > this.time || wellUnits.has(s.id) || wellReserve.has(s.id)) continue;   // 回防中的单位不被进攻波次覆盖
         s.state = 'attackmove'; s.order = 'auto';
         s.target = hold.has(s.id)
           ? { x: hq.x, z: hq.z }                       // 预备队回巢守家

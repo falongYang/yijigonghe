@@ -1,0 +1,1366 @@
+{
+  "baseline": "same source with tickWellTactics call disabled; legacy AI and economy preserved",
+  "sourceSHA256": "e27421c3c7f91ea0dfaa696eec35b1cde7d9caf6a43f09ef2f4b051a06644551",
+  "tacticsSHA256": "97880049bfc8c82786b20f3b1214953088d7b075b064122f5bbb00ac2615b1db",
+  "mode": "native E AI versus unattended P",
+  "dt": 0.05,
+  "limit": 600,
+  "seeds": [
+    17,
+    73,
+    211
+  ],
+  "coverage": {
+    "E": [
+      "easy/17",
+      "easy/73",
+      "easy/211",
+      "normal/17",
+      "normal/73",
+      "normal/211",
+      "hard/17",
+      "hard/73",
+      "hard/211"
+    ]
+  },
+  "results": [
+    {
+      "enabled": false,
+      "difficulty": "easy",
+      "seed": 17,
+      "time": 106.3499999999961,
+      "outcome": "lose",
+      "events": [],
+      "harvested": {
+        "P": 2581,
+        "E": 6351
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 8
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1769,
+            "E": 2328
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "easy",
+      "seed": 73,
+      "time": 106.69999999999608,
+      "outcome": "lose",
+      "events": [],
+      "harvested": {
+        "P": 2552,
+        "E": 6279
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 8
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1740,
+            "E": 2328
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "easy",
+      "seed": 211,
+      "time": 109.9999999999959,
+      "outcome": "lose",
+      "events": [],
+      "harvested": {
+        "P": 2146,
+        "E": 6696
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 9
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1711,
+            "E": 2256
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "normal",
+      "seed": 17,
+      "time": 93.59999999999683,
+      "outcome": "lose",
+      "events": [],
+      "harvested": {
+        "P": 1856,
+        "E": 6527
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 10
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1624,
+            "E": 3096
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "normal",
+      "seed": 73,
+      "time": 88.14999999999714,
+      "outcome": "lose",
+      "events": [],
+      "harvested": {
+        "P": 1885,
+        "E": 5541
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 9
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1653,
+            "E": 3127
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "normal",
+      "seed": 211,
+      "time": 92.2999999999969,
+      "outcome": "lose",
+      "events": [],
+      "harvested": {
+        "P": 1827,
+        "E": 6128
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 10
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1624,
+            "E": 3098
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "hard",
+      "seed": 17,
+      "time": 83.09999999999742,
+      "outcome": "lose",
+      "events": [],
+      "harvested": {
+        "P": 1682,
+        "E": 6948
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 9
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1595,
+            "E": 4077
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "hard",
+      "seed": 73,
+      "time": 84.14999999999736,
+      "outcome": "lose",
+      "events": [],
+      "harvested": {
+        "P": 1624,
+        "E": 6914
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 9
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1508,
+            "E": 4120
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "difficulty": "hard",
+      "seed": 211,
+      "time": 85.2999999999973,
+      "outcome": "lose",
+      "events": [],
+      "harvested": {
+        "P": 1624,
+        "E": 7234
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 0
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 9
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1508,
+            "E": 4080
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "easy",
+      "seed": 17,
+      "time": 151.4500000000002,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "capture",
+          "time": 59.549999999998754,
+          "well": 0,
+          "units": [
+            45
+          ]
+        },
+        {
+          "type": "capture",
+          "time": 85.64999999999728,
+          "owner": "E",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "E",
+          "time": 85.64999999999728
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 89.29999999999707,
+          "well": 0,
+          "units": [
+            45
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 113.09999999999572,
+          "well": 0,
+          "units": [
+            45
+          ],
+          "reason": "secured"
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "guard",
+          "time": 136.89999999999688,
+          "well": 0,
+          "units": [
+            93,
+            73,
+            88,
+            105
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 142.84999999999823,
+          "well": 0,
+          "units": [
+            93,
+            73,
+            88,
+            105
+          ]
+        }
+      ],
+      "harvested": {
+        "P": 3132,
+        "E": 10567
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 98.77500000000231
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 11
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1769,
+            "E": 2376
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "harvested": {
+            "P": 3016,
+            "E": 7694
+          },
+          "hq": {
+            "P": 1477.0000000000011,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "easy",
+      "seed": 73,
+      "time": 135.89999999999665,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "capture",
+          "time": 59.549999999998754,
+          "well": 0,
+          "units": [
+            40
+          ]
+        },
+        {
+          "type": "capture",
+          "time": 92.09999999999691,
+          "owner": "E",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "E",
+          "time": 92.09999999999691
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 95.24999999999673,
+          "well": 0,
+          "units": [
+            40
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 119.04999999999538,
+          "well": 0,
+          "units": [
+            40
+          ],
+          "reason": "secured"
+        }
+      ],
+      "harvested": {
+        "P": 3364,
+        "E": 8799
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 65.77500000000106
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 9
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1740,
+            "E": 2328
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "harvested": {
+            "P": 3219,
+            "E": 7457
+          },
+          "hq": {
+            "P": 867.4820000000014,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "easy",
+      "seed": 211,
+      "time": 195.15000000001012,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "capture",
+          "time": 59.549999999998754,
+          "well": 0,
+          "units": [
+            35
+          ]
+        },
+        {
+          "type": "capture",
+          "time": 93.49999999999683,
+          "owner": "E",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "E",
+          "time": 93.49999999999683
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 95.24999999999673,
+          "well": 0,
+          "units": [
+            35
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 119.04999999999538,
+          "well": 0,
+          "units": [
+            35
+          ],
+          "reason": "secured"
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "guard",
+          "time": 142.84999999999823,
+          "well": 0,
+          "units": [
+            44,
+            85,
+            90,
+            74
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 148.79999999999959,
+          "well": 0,
+          "units": [
+            44,
+            85,
+            90,
+            74
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 172.600000000005,
+          "well": 0,
+          "units": [
+            44,
+            85,
+            90,
+            74
+          ],
+          "reason": "secured"
+        }
+      ],
+      "harvested": {
+        "P": 4437,
+        "E": 14134
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 152.5499999999997
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 16
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1740,
+            "E": 2232
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "harvested": {
+            "P": 3915,
+            "E": 7133
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 180.00000000000668,
+          "harvested": {
+            "P": 4437,
+            "E": 12892
+          },
+          "hq": {
+            "P": 866.0200000000001,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "normal",
+      "seed": 17,
+      "time": 105.04999999999617,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "capture",
+          "time": 40.44999999999984,
+          "well": 0,
+          "units": [
+            41
+          ]
+        },
+        {
+          "type": "capture",
+          "time": 65.24999999999844,
+          "owner": "E",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "E",
+          "time": 65.24999999999844
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 65.69999999999841,
+          "well": 0,
+          "units": [
+            41
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 85.89999999999726,
+          "well": 0,
+          "units": [
+            41
+          ],
+          "reason": "secured"
+        }
+      ],
+      "harvested": {
+        "P": 2958,
+        "E": 8317
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 59.77500000000084
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 11
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1769,
+            "E": 3098
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "normal",
+      "seed": 73,
+      "time": 106.59999999999609,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "capture",
+          "time": 45.49999999999955,
+          "well": 0,
+          "units": [
+            42
+          ]
+        },
+        {
+          "type": "capture",
+          "time": 66.99999999999834,
+          "owner": "E",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "E",
+          "time": 66.99999999999834
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 70.74999999999812,
+          "well": 0,
+          "units": [
+            42
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 90.94999999999698,
+          "well": 0,
+          "units": [
+            42
+          ],
+          "reason": "secured"
+        }
+      ],
+      "harvested": {
+        "P": 3190,
+        "E": 7542
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 59.475000000000826
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 11
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1769,
+            "E": 3127
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "normal",
+      "seed": 211,
+      "time": 113.94999999999567,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "capture",
+          "time": 45.49999999999955,
+          "well": 0,
+          "units": [
+            32
+          ]
+        },
+        {
+          "type": "capture",
+          "time": 68.79999999999824,
+          "owner": "E",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "E",
+          "time": 68.79999999999824
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 70.74999999999812,
+          "well": 0,
+          "units": [
+            32
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 90.94999999999698,
+          "well": 0,
+          "units": [
+            32
+          ],
+          "reason": "secured"
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "guard",
+          "time": 111.14999999999583,
+          "well": 0,
+          "units": [
+            94,
+            90,
+            38,
+            97
+          ]
+        }
+      ],
+      "harvested": {
+        "P": 2987,
+        "E": 8931
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 67.80000000000113
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 11
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1769,
+            "E": 3038
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "hard",
+      "seed": 17,
+      "time": 99.59999999999648,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "capture",
+          "time": 35.250000000000135,
+          "well": 0,
+          "units": [
+            29
+          ]
+        },
+        {
+          "type": "capture",
+          "time": 53.549999999999095,
+          "owner": "E",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "E",
+          "time": 53.549999999999095
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 57.249999999998884,
+          "well": 0,
+          "units": [
+            29
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 79.24999999999764,
+          "well": 0,
+          "units": [
+            29
+          ],
+          "reason": "secured"
+        }
+      ],
+      "harvested": {
+        "P": 2726,
+        "E": 9268
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 69.15000000000119
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 10
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1769,
+            "E": 4000
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "hard",
+      "seed": 73,
+      "time": 100.54999999999643,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "capture",
+          "time": 35.250000000000135,
+          "well": 0,
+          "units": [
+            29
+          ]
+        },
+        {
+          "type": "capture",
+          "time": 55.39999999999899,
+          "owner": "E",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "E",
+          "time": 55.39999999999899
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 57.249999999998884,
+          "well": 0,
+          "units": [
+            29
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 79.24999999999764,
+          "well": 0,
+          "units": [
+            29
+          ],
+          "reason": "secured"
+        }
+      ],
+      "harvested": {
+        "P": 2378,
+        "E": 9745
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 67.80000000000113
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 10
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1740,
+            "E": 4080
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "difficulty": "hard",
+      "seed": 211,
+      "time": 100.24999999999645,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "capture",
+          "time": 35.250000000000135,
+          "well": 0,
+          "units": [
+            32
+          ]
+        },
+        {
+          "type": "capture",
+          "time": 53.74999999999908,
+          "owner": "E",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井"
+        },
+        {
+          "type": "production-start",
+          "side": "E",
+          "time": 53.74999999999908
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 57.249999999998884,
+          "well": 0,
+          "units": [
+            32
+          ]
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 79.24999999999764,
+          "well": 0,
+          "units": [
+            32
+          ],
+          "reason": "secured"
+        }
+      ],
+      "harvested": {
+        "P": 2407,
+        "E": 9708
+      },
+      "wellPh": {
+        "P": 0,
+        "E": 69.82500000000121
+      },
+      "waves": {
+        "P": 0,
+        "E": 2
+      },
+      "defenses": {
+        "P": 0,
+        "E": 0
+      },
+      "kills": {
+        "P": 0,
+        "E": 10
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "harvested": {
+            "P": 1740,
+            "E": 4040
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ]
+    }
+  ]
+}

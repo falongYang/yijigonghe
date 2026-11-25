@@ -1,0 +1,148 @@
+[
+  {
+    "side": "P",
+    "firstCapture": 92.04999999999932,
+    "loss": 105.09999999999857,
+    "recapture": 134.2999999999987,
+    "production": 19.649999999999903,
+    "events": [
+      {
+        "type": "aiWell",
+        "time": 80.05,
+        "side": "P",
+        "action": "capture",
+        "well": 0,
+        "units": [
+          29,
+          28,
+          27
+        ]
+      },
+      {
+        "type": "well",
+        "time": 92.04999999999932,
+        "owner": "P",
+        "x": 14,
+        "z": 0,
+        "name": "信息素井"
+      },
+      {
+        "type": "aiWell",
+        "time": 92.09999999999931,
+        "side": "P",
+        "action": "withdraw",
+        "well": 0,
+        "units": [],
+        "reason": "expired"
+      },
+      {
+        "type": "well",
+        "time": 105.09999999999857,
+        "owner": "E",
+        "x": 14,
+        "z": 0,
+        "name": "信息素井"
+      },
+      {
+        "type": "aiWell",
+        "time": 105.29999999999856,
+        "side": "P",
+        "action": "lost",
+        "well": 0,
+        "units": []
+      },
+      {
+        "type": "aiWell",
+        "time": 110.34999999999827,
+        "side": "P",
+        "action": "recapture",
+        "well": 0,
+        "units": [
+          26,
+          25
+        ]
+      },
+      {
+        "type": "well",
+        "time": 134.2999999999987,
+        "owner": "P",
+        "x": 14,
+        "z": 0,
+        "name": "信息素井"
+      }
+    ]
+  },
+  {
+    "side": "E",
+    "firstCapture": 92.1999999999993,
+    "loss": 105.24999999999856,
+    "recapture": 134.44999999999874,
+    "production": 19.649999999999903,
+    "events": [
+      {
+        "type": "aiWell",
+        "time": 80.05,
+        "side": "E",
+        "action": "capture",
+        "well": 0,
+        "units": [
+          29,
+          28,
+          27
+        ]
+      },
+      {
+        "type": "well",
+        "time": 92.1999999999993,
+        "owner": "E",
+        "x": 14,
+        "z": 0,
+        "name": "信息素井"
+      },
+      {
+        "type": "aiWell",
+        "time": 92.2499999999993,
+        "side": "E",
+        "action": "withdraw",
+        "well": 0,
+        "units": [],
+        "reason": "expired"
+      },
+      {
+        "type": "well",
+        "time": 105.24999999999856,
+        "owner": "P",
+        "x": 14,
+        "z": 0,
+        "name": "信息素井"
+      },
+      {
+        "type": "aiWell",
+        "time": 105.29999999999856,
+        "side": "E",
+        "action": "lost",
+        "well": 0,
+        "units": []
+      },
+      {
+        "type": "aiWell",
+        "time": 110.34999999999827,
+        "side": "E",
+        "action": "recapture",
+        "well": 0,
+        "units": [
+          26,
+          25
+        ]
+      },
+      {
+        "type": "well",
+        "time": 134.44999999999874,
+        "owner": "E",
+        "x": 14,
+        "z": 0,
+        "name": "信息素井"
+      }
+    ]
+  }
+]
