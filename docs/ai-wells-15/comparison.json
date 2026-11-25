@@ -1,0 +1,1565 @@
+{
+  "gates": {
+    "duration": 0.5,
+    "early": 0.05,
+    "easy211Seconds": 600
+  },
+  "natural": {
+    "matches": 24,
+    "lossMatches": 8,
+    "recaptureMatches": 0
+  },
+  "rows": [
+    {
+      "file": "matches",
+      "difficulty": "easy",
+      "seed": 17,
+      "durationDelta": -0.6823333333333192,
+      "censored": true,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3248,
+            "enabled": 3248,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 2208,
+            "enabled": 2208,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": "censored",
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 600.000000000002,
+        "outcome": "timeout"
+      },
+      "enabled": {
+        "time": 190.6000000000091,
+        "outcome": "win"
+      }
+    },
+    {
+      "file": "matches",
+      "difficulty": "easy",
+      "seed": 73,
+      "durationDelta": -0.49516666666661074,
+      "censored": true,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3248,
+            "enabled": 3248,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 2256,
+            "enabled": 2256,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": "censored",
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 600.000000000002,
+        "outcome": "timeout"
+      },
+      "enabled": {
+        "time": 302.9000000000346,
+        "outcome": "win"
+      }
+    },
+    {
+      "file": "matches",
+      "difficulty": "easy",
+      "seed": 211,
+      "durationDelta": 0.41947244263355926,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3335,
+            "enabled": 3335,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 2376,
+            "enabled": 2376,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 233.15000000001876,
+        "outcome": "win"
+      },
+      "enabled": {
+        "time": 330.950000000041,
+        "outcome": "win"
+      }
+    },
+    {
+      "file": "matches",
+      "difficulty": "normal",
+      "seed": 17,
+      "durationDelta": 0.03882528621205241,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3248,
+            "enabled": 3248,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 2972,
+            "enabled": 2972,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 200.90000000001143,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 208.7000000000132,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "matches",
+      "difficulty": "normal",
+      "seed": 73,
+      "durationDelta": 0.18466273403440023,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3103,
+            "enabled": 3103,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3036,
+            "enabled": 3036,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 194.95000000001008,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 230.95000000001826,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "matches",
+      "difficulty": "normal",
+      "seed": 211,
+      "durationDelta": 0.02452404001291281,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3161,
+            "enabled": 3161,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3005,
+            "enabled": 3005,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 154.95000000000098,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 158.75000000000185,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "matches",
+      "difficulty": "hard",
+      "seed": 17,
+      "durationDelta": 0,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3074,
+            "enabled": 3074,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3840,
+            "enabled": 3840,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 134.69999999999638,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 134.69999999999638,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "matches",
+      "difficulty": "hard",
+      "seed": 73,
+      "durationDelta": 0.2460578186597137,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3103,
+            "enabled": 3103,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3800,
+            "enabled": 3800,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 152.20000000000036,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 189.65000000000887,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "matches",
+      "difficulty": "hard",
+      "seed": 211,
+      "durationDelta": 0,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3132,
+            "enabled": 3132,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1788.7799999999988,
+            "enabled": 1788.7799999999988,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 4000,
+            "enabled": 4000,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 127.94999999999487,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 127.94999999999487,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "matches-defensive",
+      "difficulty": "easy",
+      "seed": 17,
+      "durationDelta": 0,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3161,
+            "enabled": 3161,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 2328,
+            "enabled": 2328,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 179.00000000000645,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 179.00000000000645,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "matches-defensive",
+      "difficulty": "easy",
+      "seed": 73,
+      "durationDelta": 0.6682216567710888,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3190,
+            "enabled": 3190,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 2256,
+            "enabled": 2256,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": false,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 353.70000000004615,
+        "outcome": "win"
+      },
+      "enabled": {
+        "time": 590.0500000000111,
+        "outcome": "win"
+      }
+    },
+    {
+      "file": "matches-defensive",
+      "difficulty": "easy",
+      "seed": 211,
+      "durationDelta": -0.13999257333830215,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3277,
+            "enabled": 3277,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 2376,
+            "enabled": 2376,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 269.30000000002696,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 231.6000000000184,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "matches-defensive",
+      "difficulty": "normal",
+      "seed": 17,
+      "durationDelta": 0,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3161,
+            "enabled": 3161,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 2914,
+            "enabled": 2914,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 170.4000000000045,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 170.4000000000045,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "matches-defensive",
+      "difficulty": "normal",
+      "seed": 73,
+      "durationDelta": -0.10386387805744834,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3132,
+            "enabled": 3132,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3007,
+            "enabled": 3007,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 141.04999999999782,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 126.39999999999496,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "matches-defensive",
+      "difficulty": "normal",
+      "seed": 211,
+      "durationDelta": -0.19133192389009807,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3161,
+            "enabled": 3161,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 2976,
+            "enabled": 2976,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 189.20000000000877,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 153.00000000000054,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "matches-defensive",
+      "difficulty": "hard",
+      "seed": 17,
+      "durationDelta": 0,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3219,
+            "enabled": 3219,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 4077,
+            "enabled": 4077,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 114.09999999999566,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 114.09999999999566,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "matches-defensive",
+      "difficulty": "hard",
+      "seed": 73,
+      "durationDelta": 0.041581855190470626,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3161,
+            "enabled": 3161,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3837,
+            "enabled": 3837,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 171.95000000000485,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 179.10000000000647,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "matches-defensive",
+      "difficulty": "hard",
+      "seed": 211,
+      "durationDelta": 0,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3103,
+            "enabled": 3103,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1788.7799999999988,
+            "enabled": 1788.7799999999988,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3957,
+            "enabled": 3957,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 130.29999999999538,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 130.29999999999538,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "solo-matches",
+      "difficulty": "easy",
+      "seed": 17,
+      "durationDelta": 0,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 1769,
+            "enabled": 1769,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 2328,
+            "enabled": 2328,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 106.3499999999961,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 106.3499999999961,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "solo-matches",
+      "difficulty": "easy",
+      "seed": 73,
+      "durationDelta": 0,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 1740,
+            "enabled": 1740,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 2328,
+            "enabled": 2328,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 106.69999999999608,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 106.69999999999608,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "solo-matches",
+      "difficulty": "easy",
+      "seed": 211,
+      "durationDelta": 0.038636363636362886,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 1711,
+            "enabled": 1711,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 2256,
+            "enabled": 2256,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 109.9999999999959,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 114.24999999999565,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "solo-matches",
+      "difficulty": "normal",
+      "seed": 17,
+      "durationDelta": 0.22489316239315724,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 1624,
+            "enabled": 1769,
+            "delta": 0.08928571428571429
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3096,
+            "enabled": 3096,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": false,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 93.59999999999683,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 114.64999999999563,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "solo-matches",
+      "difficulty": "normal",
+      "seed": 73,
+      "durationDelta": 0.03176403857061749,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 1653,
+            "enabled": 1653,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3127,
+            "enabled": 3127,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 88.14999999999714,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 90.94999999999698,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "solo-matches",
+      "difficulty": "normal",
+      "seed": 211,
+      "durationDelta": 0.033586132177680694,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 1624,
+            "enabled": 1624,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3098,
+            "enabled": 3098,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 92.2999999999969,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 95.39999999999672,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "solo-matches",
+      "difficulty": "hard",
+      "seed": 17,
+      "durationDelta": 0.17990373044524205,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 1595,
+            "enabled": 1595,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 4077,
+            "enabled": 4077,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 83.09999999999742,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 98.04999999999657,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "solo-matches",
+      "difficulty": "hard",
+      "seed": 73,
+      "durationDelta": 0.2994652406417036,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 1508,
+            "enabled": 1769,
+            "delta": 0.17307692307692307
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 4120,
+            "enabled": 4000,
+            "delta": -0.02912621359223301
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": false,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 84.14999999999736,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 109.34999999999593,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "solo-matches",
+      "difficulty": "hard",
+      "seed": 211,
+      "durationDelta": 0.08968347010550771,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 1508,
+            "enabled": 1508,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 4080,
+            "enabled": 4080,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 85.2999999999973,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 92.94999999999686,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "search-aggressive/matches",
+      "difficulty": "normal",
+      "seed": 2,
+      "durationDelta": 0.01528878822197352,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3161,
+            "enabled": 3161,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3096,
+            "enabled": 3096,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 176.6000000000059,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 179.30000000000652,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "search-aggressive/matches",
+      "difficulty": "normal",
+      "seed": 7,
+      "durationDelta": 0,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3219,
+            "enabled": 3219,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 2974,
+            "enabled": 2974,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 138.59999999999727,
+        "outcome": "win"
+      },
+      "enabled": {
+        "time": 138.59999999999727,
+        "outcome": "win"
+      }
+    },
+    {
+      "file": "search-aggressive/matches",
+      "difficulty": "normal",
+      "seed": 19,
+      "durationDelta": 0.01968253968254396,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3103,
+            "enabled": 3103,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3005,
+            "enabled": 3005,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 157.50000000000156,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 160.60000000000227,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "search-aggressive/matches",
+      "difficulty": "normal",
+      "seed": 37,
+      "durationDelta": 0.007081625046591446,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3132,
+            "enabled": 3132,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3067,
+            "enabled": 3067,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 134.14999999999625,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 135.09999999999647,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "search-aggressive/matches",
+      "difficulty": "normal",
+      "seed": 101,
+      "durationDelta": 0.19053774560499756,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3132,
+            "enabled": 3132,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3034,
+            "enabled": 3034,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 193.40000000000973,
+        "outcome": "lose"
+      },
+      "enabled": {
+        "time": 230.2500000000181,
+        "outcome": "lose"
+      }
+    },
+    {
+      "file": "search-aggressive/matches",
+      "difficulty": "normal",
+      "seed": 509,
+      "durationDelta": 0.012333497779972483,
+      "censored": false,
+      "at60": {
+        "P": {
+          "harvested": {
+            "baseline": 3132,
+            "enabled": 3132,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        },
+        "E": {
+          "harvested": {
+            "baseline": 3005,
+            "enabled": 3005,
+            "delta": 0
+          },
+          "hq": {
+            "baseline": 1800,
+            "enabled": 1800,
+            "delta": 0
+          }
+        }
+      },
+      "gates": {
+        "easy211": true,
+        "duration": true,
+        "early": true,
+        "outcome": true
+      },
+      "baseline": {
+        "time": 202.70000000001184,
+        "outcome": "win"
+      },
+      "enabled": {
+        "time": 205.2000000000124,
+        "outcome": "win"
+      }
+    }
+  ]
+}

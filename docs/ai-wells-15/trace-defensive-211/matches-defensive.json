@@ -1,0 +1,3752 @@
+{
+  "archetype": "defensive",
+  "tacticsRef": "working tree",
+  "baseline": "same source with tickWellTactics call disabled; legacy AI and economy preserved",
+  "sourceSHA256": "e27421c3c7f91ea0dfaa696eec35b1cde7d9caf6a43f09ef2f4b051a06644551",
+  "tacticsSHA256": "9b8370bcb9d8c30975f469233a40bb761f3fbf1fe81baff1e49094248d9d29ba",
+  "mode": "dual AI (test-only mirrored P controller)",
+  "dt": 0.05,
+  "limit": 600,
+  "seeds": [
+    211
+  ],
+  "difficulties": [
+    "easy"
+  ],
+  "coverage": {
+    "P": [],
+    "E": [
+      "easy/211"
+    ]
+  },
+  "results": [
+    {
+      "enabled": true,
+      "difficulty": "easy",
+      "seed": 211,
+      "time": 231.6000000000184,
+      "outcome": "lose",
+      "events": [
+        {
+          "type": "capture",
+          "well": 0,
+          "time": 64.0499999999985,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井",
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 1,
+                "E": 1
+              }
+            }
+          ],
+          "harvested": {
+            "P": 3683,
+            "E": 2520
+          },
+          "wellPh": {
+            "P": 0,
+            "E": 0
+          },
+          "waves": {
+            "P": 0,
+            "E": 0
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 64.0499999999985
+        },
+        {
+          "type": "aiAttack",
+          "side": "E",
+          "time": 103.44999999999627,
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 0,
+                "E": 4
+              }
+            }
+          ],
+          "harvested": {
+            "P": 6409,
+            "E": 3983
+          },
+          "wellPh": {
+            "P": 59.175000000000814,
+            "E": 0
+          },
+          "waves": {
+            "P": 0,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "contest",
+          "time": 129.39999999999517,
+          "well": 0,
+          "units": [
+            144,
+            148
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 0,
+                "E": 6
+              }
+            }
+          ],
+          "harvested": {
+            "P": 7540,
+            "E": 5351
+          },
+          "wellPh": {
+            "P": 98.10000000000228,
+            "E": 0
+          },
+          "waves": {
+            "P": 0,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "capture",
+          "well": 0,
+          "time": 155.55000000000112,
+          "owner": "E",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井",
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "E",
+              "combat": {
+                "P": 0,
+                "E": 4
+              }
+            }
+          ],
+          "harvested": {
+            "P": 8207,
+            "E": 6839
+          },
+          "wellPh": {
+            "P": 137.25000000000202,
+            "E": 0
+          },
+          "waves": {
+            "P": 0,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "loss",
+          "well": 0,
+          "side": "P",
+          "time": 155.55000000000112,
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "E",
+              "combat": {
+                "P": 0,
+                "E": 4
+              }
+            }
+          ],
+          "harvested": {
+            "P": 8207,
+            "E": 6839
+          },
+          "wellPh": {
+            "P": 137.25000000000202,
+            "E": 0
+          },
+          "waves": {
+            "P": 0,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "production-start",
+          "side": "E",
+          "time": 155.55000000000112
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "lost",
+          "time": 158.35000000000176,
+          "well": 0,
+          "units": [],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "E",
+              "combat": {
+                "P": 0,
+                "E": 6
+              }
+            }
+          ],
+          "harvested": {
+            "P": 8294,
+            "E": 7079
+          },
+          "wellPh": {
+            "P": 137.25000000000202,
+            "E": 4.275000000000005
+          },
+          "waves": {
+            "P": 0,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 159.15000000000194,
+          "well": 0,
+          "units": [
+            144,
+            148
+          ],
+          "reason": "outmatched",
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "E",
+              "combat": {
+                "P": 2,
+                "E": 6
+              }
+            }
+          ],
+          "harvested": {
+            "P": 8294,
+            "E": 7151
+          },
+          "wellPh": {
+            "P": 137.25000000000202,
+            "E": 5.475000000000008
+          },
+          "waves": {
+            "P": 0,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "guard",
+          "time": 182.90000000000734,
+          "well": 0,
+          "units": [
+            139,
+            186,
+            159,
+            153
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "E",
+              "combat": {
+                "P": 0,
+                "E": 2
+              }
+            }
+          ],
+          "harvested": {
+            "P": 8816,
+            "E": 8831
+          },
+          "wellPh": {
+            "P": 137.25000000000202,
+            "E": 41.10000000000013
+          },
+          "waves": {
+            "P": 0,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 188.8500000000087,
+          "well": 0,
+          "units": [
+            139,
+            186,
+            159,
+            153
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "E",
+              "combat": {
+                "P": 0,
+                "E": 8
+              }
+            }
+          ],
+          "harvested": {
+            "P": 8903,
+            "E": 9191
+          },
+          "wellPh": {
+            "P": 137.25000000000202,
+            "E": 50.02500000000047
+          },
+          "waves": {
+            "P": 0,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "resumeAttack",
+          "time": 200.7500000000114,
+          "well": 0,
+          "units": [
+            139,
+            186,
+            159,
+            153
+          ],
+          "reason": "secured",
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "E",
+              "combat": {
+                "P": 0,
+                "E": 6
+              }
+            }
+          ],
+          "harvested": {
+            "P": 8990,
+            "E": 10319
+          },
+          "wellPh": {
+            "P": 137.25000000000202,
+            "E": 67.87500000000114
+          },
+          "waves": {
+            "P": 0,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 200.7500000000114,
+          "well": 0,
+          "units": [
+            139,
+            186,
+            159,
+            153
+          ],
+          "reason": "secured",
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "E",
+              "combat": {
+                "P": 0,
+                "E": 6
+              }
+            }
+          ],
+          "harvested": {
+            "P": 8990,
+            "E": 10319
+          },
+          "wellPh": {
+            "P": 137.25000000000202,
+            "E": 67.87500000000114
+          },
+          "waves": {
+            "P": 0,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "guard",
+          "time": 224.5500000000168,
+          "well": 0,
+          "units": [
+            135,
+            114,
+            218,
+            227
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "E",
+              "combat": {
+                "P": 0,
+                "E": 2
+              }
+            }
+          ],
+          "harvested": {
+            "P": 8990,
+            "E": 12311
+          },
+          "wellPh": {
+            "P": 137.25000000000202,
+            "E": 103.57500000000249
+          },
+          "waves": {
+            "P": 0,
+            "E": 1
+          },
+          "hq": {
+            "P": 548.1000000000015,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "secured",
+          "time": 230.50000000001816,
+          "well": 0,
+          "units": [
+            135,
+            114,
+            218,
+            227
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "E",
+              "combat": {
+                "P": 0,
+                "E": 3
+              }
+            }
+          ],
+          "harvested": {
+            "P": 8990,
+            "E": 12767
+          },
+          "wellPh": {
+            "P": 137.25000000000202,
+            "E": 112.50000000000283
+          },
+          "waves": {
+            "P": 0,
+            "E": 1
+          },
+          "hq": {
+            "P": 48.90000000000136,
+            "E": 1800
+          }
+        }
+      ],
+      "harvested": {
+        "P": 8990,
+        "E": 12839
+      },
+      "wellPh": {
+        "P": 137.25000000000202,
+        "E": 114.15000000000289
+      },
+      "waves": {
+        "P": 0,
+        "E": 1
+      },
+      "defenses": {
+        "P": 8,
+        "E": 5
+      },
+      "kills": {
+        "P": 40,
+        "E": 105
+      },
+      "hq": {
+        "P": 0,
+        "E": 1800
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 25,
+              "soldiers": 4,
+              "kills": 3,
+              "losses": 0
+            },
+            "E": {
+              "workers": 22,
+              "soldiers": 2,
+              "kills": 0,
+              "losses": 3
+            }
+          },
+          "harvested": {
+            "P": 3277,
+            "E": 2376
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 13,
+              "soldiers": 1,
+              "kills": 22,
+              "losses": 50
+            },
+            "E": {
+              "workers": 23,
+              "soldiers": 11,
+              "kills": 50,
+              "losses": 22
+            }
+          },
+          "harvested": {
+            "P": 7192,
+            "E": 4751
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 180.00000000000668,
+          "units": {
+            "P": {
+              "workers": 5,
+              "soldiers": 1,
+              "kills": 34,
+              "losses": 88
+            },
+            "E": {
+              "workers": 35,
+              "soldiers": 15,
+              "kills": 88,
+              "losses": 34
+            }
+          },
+          "harvested": {
+            "P": 8816,
+            "E": 8687
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        }
+      ],
+      "traces": [
+        {
+          "time": 4.99999999999999,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 0.9500000000000133,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 0.05,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 0.9500000000000133,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 0.05,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 10.000000000000007,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 1.9000000000000141,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 5.999999999999987,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 1.9000000000000141,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 5.999999999999987,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 15.000000000000078,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 2.850000000000011,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 11.950000000000035,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 2.850000000000011,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 11.950000000000035,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 20.00000000000015,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 3.800000000000008,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 17.90000000000012,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 3.800000000000008,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 17.90000000000012,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 25.00000000000022,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 4.750000000000004,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 23.850000000000204,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 4.750000000000004,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 23.850000000000204,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 30.00000000000029,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 5.700000000000001,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 29.80000000000029,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 5.700000000000001,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 29.80000000000029,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 35.00000000000015,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 0.7000000000000131,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 29.80000000000029,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 0.7000000000000131,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 29.80000000000029,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 39.999999999999865,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 1,
+              "eligible": 1,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 1.650000000000014,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 35.75000000000011,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 1.650000000000014,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 35.75000000000011,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 44.99999999999958,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 2,
+              "eligible": 2,
+              "requiredReserve": 2,
+              "homeEligible": 2,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 2.600000000000012,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 41.69999999999977,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 2.600000000000012,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 41.69999999999977,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 49.9999999999993,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 2,
+              "eligible": 2,
+              "requiredReserve": 2,
+              "homeEligible": 2,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 3.5500000000000087,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 47.64999999999943,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 3.5500000000000087,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 47.64999999999943,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 54.99999999999901,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 3,
+              "eligible": 3,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 4.500000000000005,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 53.59999999999909,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 1,
+              "eligible": 1,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 4.500000000000005,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 53.59999999999909,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 59.99999999999873,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 4,
+              "eligible": 4,
+              "requiredReserve": 2,
+              "homeEligible": 2,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 5.450000000000002,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 59.549999999998754,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 2,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 3.5500000000000087,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 53.59999999999909,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 64.99999999999845,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 5,
+              "eligible": 5,
+              "requiredReserve": 2,
+              "homeEligible": 3,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 0.4500000000000129,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 59.549999999998754,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 3,
+              "eligible": 1,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 1,
+              "tactics": {
+                "timer": 1.650000000000014,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 53.59999999999909,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 69.99999999999817,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 6,
+              "eligible": 5,
+              "requiredReserve": 2,
+              "homeEligible": 4,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 1.4000000000000137,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 65.49999999999842,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 2,
+              "eligible": 1,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 1.2947976024690888e-14,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": null,
+                    "seenAt": 53.59999999999909,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 74.99999999999788,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 6,
+              "eligible": 5,
+              "requiredReserve": 2,
+              "homeEligible": 3,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 4.500000000000005,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 73.59999999999796,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 3,
+              "eligible": 3,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 0.9500000000000133,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 70.04999999999816,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 79.9999999999976,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 5,
+              "eligible": 5,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 5.450000000000002,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 79.54999999999762,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 4,
+              "eligible": 2,
+              "requiredReserve": 2,
+              "homeEligible": 2,
+              "visibleHQThreats": 4,
+              "tactics": {
+                "timer": 0.8000000000000131,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 70.04999999999816,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 84.99999999999731,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 5,
+              "eligible": 2,
+              "requiredReserve": 2,
+              "homeEligible": 2,
+              "visibleHQThreats": 1,
+              "tactics": {
+                "timer": 1.3500000000000136,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 79.54999999999762,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 5,
+              "eligible": 3,
+              "requiredReserve": 2,
+              "homeEligible": 3,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 0.8000000000000131,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 70.04999999999816,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 89.99999999999703,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 4,
+              "eligible": 3,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 1,
+              "tactics": {
+                "timer": 1.3500000000000136,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 79.54999999999762,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 6,
+              "eligible": 3,
+              "requiredReserve": 2,
+              "homeEligible": 2,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 0.8000000000000131,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 70.04999999999816,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 94.99999999999675,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 4,
+              "eligible": 3,
+              "requiredReserve": 2,
+              "homeEligible": 2,
+              "visibleHQThreats": 1,
+              "tactics": {
+                "timer": 0.15000000000001296,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 79.54999999999762,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 7,
+              "eligible": 2,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 0.8000000000000131,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 70.04999999999816,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 99.99999999999646,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 4,
+              "eligible": 2,
+              "requiredReserve": 2,
+              "homeEligible": 2,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 5.8500000000000005,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 97.29999999999661,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 7,
+              "eligible": 4,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 0.8000000000000131,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 70.04999999999816,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 104.99999999999618,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 4,
+              "eligible": 1,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 5,
+              "tactics": {
+                "timer": 5.400000000000002,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 97.29999999999661,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 9,
+              "eligible": 6,
+              "requiredReserve": 3,
+              "homeEligible": 3,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 2.650000000000012,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 101.74999999999636,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 109.9999999999959,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 3,
+              "eligible": 1,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 1,
+              "tactics": {
+                "timer": 5.400000000000002,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 97.29999999999661,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 10,
+              "eligible": 9,
+              "requiredReserve": 3,
+              "homeEligible": 4,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 0.7000000000000131,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 101.74999999999636,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 114.99999999999561,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 2,
+              "eligible": 1,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 5.400000000000002,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 97.29999999999661,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 11,
+              "eligible": 8,
+              "requiredReserve": 3,
+              "homeEligible": 1,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 4.950000000000004,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 114.04999999999566,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 1,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 6,
+              "tactics": {
+                "timer": 5.400000000000002,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 97.29999999999661,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 11,
+              "eligible": 8,
+              "requiredReserve": 3,
+              "homeEligible": 3,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 3.4000000000000092,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 114.04999999999566,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 124.99999999999504,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 2,
+              "eligible": 1,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 7,
+              "tactics": {
+                "timer": 5.400000000000002,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 97.29999999999661,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 11,
+              "eligible": 11,
+              "requiredReserve": 3,
+              "homeEligible": 4,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 4.350000000000006,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 123.44999999999513,
+                    "owned": false
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 129.9999999999953,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 2,
+              "eligible": 2,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 5.400000000000002,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 97.29999999999661,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 12,
+              "eligible": 11,
+              "requiredReserve": 3,
+              "homeEligible": 5,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 5.3000000000000025,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 129.39999999999517,
+                    "owned": false
+                  }
+                },
+                "task": {
+                  "well": 0,
+                  "ids": [
+                    144,
+                    148
+                  ],
+                  "kind": "contest",
+                  "until": 204.39999999999517,
+                  "securedAt": 0,
+                  "homeOrders": [
+                    {
+                      "id": 139,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 153,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 135,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    }
+                  ],
+                  "squadOrders": [
+                    {
+                      "id": 144,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 148,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    }
+                  ]
+                },
+                "reserve": [
+                  139,
+                  153,
+                  135
+                ]
+              }
+            }
+          }
+        },
+        {
+          "time": 134.99999999999645,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 1,
+              "eligible": 1,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 5.0000000000000036,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 97.29999999999661,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 13,
+              "eligible": 11,
+              "requiredReserve": 4,
+              "homeEligible": 4,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 0.3000000000000129,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 129.39999999999517,
+                    "owned": false
+                  }
+                },
+                "task": {
+                  "well": 0,
+                  "ids": [
+                    144,
+                    148
+                  ],
+                  "kind": "contest",
+                  "until": 204.39999999999517,
+                  "securedAt": 0,
+                  "homeOrders": [
+                    {
+                      "id": 139,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 153,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 135,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    }
+                  ],
+                  "squadOrders": [
+                    {
+                      "id": 144,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 148,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    }
+                  ]
+                },
+                "reserve": [
+                  139,
+                  153,
+                  135
+                ]
+              }
+            }
+          }
+        },
+        {
+          "time": 139.99999999999758,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 2,
+              "eligible": 2,
+              "requiredReserve": 2,
+              "homeEligible": 2,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 1.2947976024690888e-14,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 97.29999999999661,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 14,
+              "eligible": 12,
+              "requiredReserve": 4,
+              "homeEligible": 5,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 1.2500000000000135,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 135.34999999999653,
+                    "owned": false
+                  }
+                },
+                "task": {
+                  "well": 0,
+                  "ids": [
+                    144,
+                    148
+                  ],
+                  "kind": "contest",
+                  "until": 204.39999999999517,
+                  "securedAt": 0,
+                  "homeOrders": [
+                    {
+                      "id": 139,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 153,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 135,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    }
+                  ],
+                  "squadOrders": [
+                    {
+                      "id": 144,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 148,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    }
+                  ]
+                },
+                "reserve": [
+                  139,
+                  153,
+                  135
+                ]
+              }
+            }
+          }
+        },
+        {
+          "time": 144.99999999999872,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 2,
+              "eligible": 2,
+              "requiredReserve": 2,
+              "homeEligible": 2,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 1.2947976024690888e-14,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 97.29999999999661,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 13,
+              "eligible": 11,
+              "requiredReserve": 4,
+              "homeEligible": 8,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 2.2000000000000135,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 141.29999999999788,
+                    "owned": false
+                  }
+                },
+                "task": {
+                  "well": 0,
+                  "ids": [
+                    144,
+                    148
+                  ],
+                  "kind": "contest",
+                  "until": 204.39999999999517,
+                  "securedAt": 0,
+                  "homeOrders": [
+                    {
+                      "id": 139,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 153,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 135,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    }
+                  ],
+                  "squadOrders": [
+                    {
+                      "id": 144,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 148,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    }
+                  ]
+                },
+                "reserve": [
+                  139,
+                  153,
+                  135
+                ]
+              }
+            }
+          }
+        },
+        {
+          "time": 149.99999999999986,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 2,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 1.2947976024690888e-14,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 97.29999999999661,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 13,
+              "eligible": 12,
+              "requiredReserve": 4,
+              "homeEligible": 9,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 3.15000000000001,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 147.24999999999923,
+                    "owned": false
+                  }
+                },
+                "task": {
+                  "well": 0,
+                  "ids": [
+                    144,
+                    148
+                  ],
+                  "kind": "contest",
+                  "until": 204.39999999999517,
+                  "securedAt": 0,
+                  "homeOrders": [
+                    {
+                      "id": 139,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 153,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 135,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    }
+                  ],
+                  "squadOrders": [
+                    {
+                      "id": 144,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 148,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    }
+                  ]
+                },
+                "reserve": [
+                  139,
+                  153,
+                  135
+                ]
+              }
+            }
+          }
+        },
+        {
+          "time": 155.000000000001,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 3,
+              "eligible": 1,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 3.3000000000000096,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 150.90000000000006,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 12,
+              "eligible": 11,
+              "requiredReserve": 3,
+              "homeEligible": 9,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 4.100000000000007,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "P",
+                    "seenAt": 153.20000000000059,
+                    "owned": false
+                  }
+                },
+                "task": {
+                  "well": 0,
+                  "ids": [
+                    144,
+                    148
+                  ],
+                  "kind": "contest",
+                  "until": 204.39999999999517,
+                  "securedAt": 0,
+                  "homeOrders": [
+                    {
+                      "id": 139,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 153,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 135,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    }
+                  ],
+                  "squadOrders": [
+                    {
+                      "id": 144,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 148,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    }
+                  ]
+                },
+                "reserve": [
+                  139,
+                  153,
+                  135
+                ]
+              }
+            }
+          }
+        },
+        {
+          "time": 160.00000000000213,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 3,
+              "eligible": 3,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 4.250000000000006,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 158.35000000000176,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 13,
+              "eligible": 12,
+              "requiredReserve": 4,
+              "homeEligible": 10,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 5.050000000000003,
+                "retryAt": 177.15000000000194,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 159.15000000000194,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 165.00000000000327,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 3,
+              "eligible": 2,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 4,
+              "tactics": {
+                "timer": 4.100000000000007,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 158.35000000000176,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 13,
+              "eligible": 12,
+              "requiredReserve": 4,
+              "homeEligible": 9,
+              "visibleHQThreats": 1,
+              "tactics": {
+                "timer": 3.0500000000000105,
+                "retryAt": 177.15000000000194,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 159.15000000000194,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 170.0000000000044,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 2,
+              "eligible": 1,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 4.100000000000007,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 158.35000000000176,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 14,
+              "eligible": 13,
+              "requiredReserve": 4,
+              "homeEligible": 9,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 5.3000000000000025,
+                "retryAt": 177.15000000000194,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 169.40000000000427,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 175.00000000000554,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 1,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 5.450000000000002,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 174.55000000000544,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 14,
+              "eligible": 13,
+              "requiredReserve": 4,
+              "homeEligible": 7,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 1.9000000000000141,
+                "retryAt": 177.15000000000194,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 169.40000000000427,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 180.00000000000668,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 1,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 3,
+              "tactics": {
+                "timer": 1.800000000000014,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 174.55000000000544,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 15,
+              "eligible": 14,
+              "requiredReserve": 4,
+              "homeEligible": 10,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 2.850000000000011,
+                "retryAt": 177.15000000000194,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 176.95000000000599,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 185.00000000000782,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 1,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 1,
+              "tactics": {
+                "timer": 1.750000000000014,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 174.55000000000544,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 15,
+              "eligible": 14,
+              "requiredReserve": 4,
+              "homeEligible": 10,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 3.800000000000008,
+                "retryAt": 177.15000000000194,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 182.90000000000734,
+                    "owned": true
+                  }
+                },
+                "task": {
+                  "well": 0,
+                  "ids": [
+                    139,
+                    186,
+                    159,
+                    153
+                  ],
+                  "kind": "guard",
+                  "until": 257.90000000000737,
+                  "securedAt": 0,
+                  "homeOrders": [
+                    {
+                      "id": 144,
+                      "order": {
+                        "state": "idle",
+                        "target": {
+                          "x": 0,
+                          "z": -45.88
+                        },
+                        "advanceGoal": null,
+                        "holdX": 14,
+                        "holdZ": 0
+                      }
+                    },
+                    {
+                      "id": 148,
+                      "order": {
+                        "state": "idle",
+                        "target": {
+                          "x": 0,
+                          "z": -45.88
+                        },
+                        "advanceGoal": null,
+                        "holdX": 14,
+                        "holdZ": 0
+                      }
+                    },
+                    {
+                      "id": 199,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 169,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    }
+                  ],
+                  "squadOrders": [
+                    {
+                      "id": 139,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 186,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 159,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 153,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    }
+                  ]
+                },
+                "reserve": [
+                  144,
+                  148,
+                  199,
+                  169
+                ]
+              }
+            }
+          }
+        },
+        {
+          "time": 190.00000000000895,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 1,
+              "tactics": {
+                "timer": 1.700000000000014,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 174.55000000000544,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 16,
+              "eligible": 15,
+              "requiredReserve": 4,
+              "homeEligible": 7,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 4.750000000000004,
+                "retryAt": 177.15000000000194,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 188.8500000000087,
+                    "owned": true
+                  }
+                },
+                "task": {
+                  "well": 0,
+                  "ids": [
+                    139,
+                    186,
+                    159,
+                    153
+                  ],
+                  "kind": "guard",
+                  "until": 257.90000000000737,
+                  "securedAt": 188.8500000000087,
+                  "homeOrders": [
+                    {
+                      "id": 144,
+                      "order": {
+                        "state": "idle",
+                        "target": {
+                          "x": 0,
+                          "z": -45.88
+                        },
+                        "advanceGoal": null,
+                        "holdX": 14,
+                        "holdZ": 0
+                      }
+                    },
+                    {
+                      "id": 148,
+                      "order": {
+                        "state": "idle",
+                        "target": {
+                          "x": 0,
+                          "z": -45.88
+                        },
+                        "advanceGoal": null,
+                        "holdX": 14,
+                        "holdZ": 0
+                      }
+                    },
+                    {
+                      "id": 199,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 169,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    }
+                  ],
+                  "squadOrders": [
+                    {
+                      "id": 139,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 186,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 159,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 153,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    }
+                  ]
+                },
+                "reserve": [
+                  144,
+                  148,
+                  199,
+                  169
+                ]
+              }
+            }
+          }
+        },
+        {
+          "time": 195.0000000000101,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 1,
+              "eligible": 1,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 5.700000000000001,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 193.80000000000982,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 15,
+              "eligible": 15,
+              "requiredReserve": 4,
+              "homeEligible": 7,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 5.700000000000001,
+                "retryAt": 177.15000000000194,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 194.80000000001004,
+                    "owned": true
+                  }
+                },
+                "task": {
+                  "well": 0,
+                  "ids": [
+                    139,
+                    186,
+                    159,
+                    153
+                  ],
+                  "kind": "guard",
+                  "until": 257.90000000000737,
+                  "securedAt": 188.8500000000087,
+                  "homeOrders": [
+                    {
+                      "id": 144,
+                      "order": {
+                        "state": "idle",
+                        "target": {
+                          "x": 0,
+                          "z": -45.88
+                        },
+                        "advanceGoal": null,
+                        "holdX": 14,
+                        "holdZ": 0
+                      }
+                    },
+                    {
+                      "id": 148,
+                      "order": {
+                        "state": "idle",
+                        "target": {
+                          "x": 0,
+                          "z": -45.88
+                        },
+                        "advanceGoal": null,
+                        "holdX": 14,
+                        "holdZ": 0
+                      }
+                    },
+                    {
+                      "id": 199,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 169,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    }
+                  ],
+                  "squadOrders": [
+                    {
+                      "id": 139,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 186,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 159,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 153,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    }
+                  ]
+                },
+                "reserve": [
+                  144,
+                  148,
+                  199,
+                  169
+                ]
+              }
+            }
+          }
+        },
+        {
+          "time": 200.00000000001123,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 4,
+              "tactics": {
+                "timer": 5.700000000000001,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 193.80000000000982,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 15,
+              "eligible": 15,
+              "requiredReserve": 4,
+              "homeEligible": 7,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 0.7000000000000131,
+                "retryAt": 177.15000000000194,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 194.80000000001004,
+                    "owned": true
+                  }
+                },
+                "task": {
+                  "well": 0,
+                  "ids": [
+                    139,
+                    186,
+                    159,
+                    153
+                  ],
+                  "kind": "guard",
+                  "until": 257.90000000000737,
+                  "securedAt": 188.8500000000087,
+                  "homeOrders": [
+                    {
+                      "id": 144,
+                      "order": {
+                        "state": "idle",
+                        "target": {
+                          "x": 0,
+                          "z": -45.88
+                        },
+                        "advanceGoal": null,
+                        "holdX": 14,
+                        "holdZ": 0
+                      }
+                    },
+                    {
+                      "id": 148,
+                      "order": {
+                        "state": "idle",
+                        "target": {
+                          "x": 0,
+                          "z": -45.88
+                        },
+                        "advanceGoal": null,
+                        "holdX": 14,
+                        "holdZ": 0
+                      }
+                    },
+                    {
+                      "id": 199,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 169,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    }
+                  ],
+                  "squadOrders": [
+                    {
+                      "id": 139,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 186,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 159,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 153,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    }
+                  ]
+                },
+                "reserve": [
+                  144,
+                  148,
+                  199,
+                  169
+                ]
+              }
+            }
+          }
+        },
+        {
+          "time": 205.00000000001236,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 1,
+              "eligible": 1,
+              "requiredReserve": 2,
+              "homeEligible": 1,
+              "visibleHQThreats": 8,
+              "tactics": {
+                "timer": 5.700000000000001,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 193.80000000000982,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 16,
+              "eligible": 16,
+              "requiredReserve": 4,
+              "homeEligible": 8,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 1.650000000000014,
+                "retryAt": 218.7500000000114,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 200.7500000000114,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 210.0000000000135,
+          "sides": {
+            "P": {
+              "hq": 1800,
+              "combat": 1,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 6,
+              "tactics": {
+                "timer": 5.700000000000001,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 193.80000000000982,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 16,
+              "eligible": 15,
+              "requiredReserve": 4,
+              "homeEligible": 8,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 2.600000000000012,
+                "retryAt": 218.7500000000114,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 206.70000000001275,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 215.00000000001464,
+          "sides": {
+            "P": {
+              "hq": 1484.1000000000008,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 4,
+              "tactics": {
+                "timer": 5.700000000000001,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 193.80000000000982,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 15,
+              "eligible": 14,
+              "requiredReserve": 4,
+              "homeEligible": 9,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 3.5500000000000087,
+                "retryAt": 218.7500000000114,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 212.6500000000141,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 220.00000000001577,
+          "sides": {
+            "P": {
+              "hq": 937.4500000000016,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 3,
+              "tactics": {
+                "timer": 5.700000000000001,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 193.80000000000982,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 14,
+              "eligible": 13,
+              "requiredReserve": 4,
+              "homeEligible": 9,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 4.500000000000005,
+                "retryAt": 218.7500000000114,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 218.60000000001546,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            }
+          }
+        },
+        {
+          "time": 225.0000000000169,
+          "sides": {
+            "P": {
+              "hq": 464.90000000000146,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 5.700000000000001,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 193.80000000000982,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 13,
+              "eligible": 13,
+              "requiredReserve": 4,
+              "homeEligible": 9,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 5.450000000000002,
+                "retryAt": 218.7500000000114,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 224.5500000000168,
+                    "owned": true
+                  }
+                },
+                "task": {
+                  "well": 0,
+                  "ids": [
+                    135,
+                    114,
+                    218,
+                    227
+                  ],
+                  "kind": "guard",
+                  "until": 299.5500000000168,
+                  "securedAt": 0,
+                  "homeOrders": [
+                    {
+                      "id": 144,
+                      "order": {
+                        "state": "idle",
+                        "target": {
+                          "x": 0,
+                          "z": -45.88
+                        },
+                        "advanceGoal": null,
+                        "holdX": 14,
+                        "holdZ": 0
+                      }
+                    },
+                    {
+                      "id": 148,
+                      "order": {
+                        "state": "idle",
+                        "target": {
+                          "x": 0,
+                          "z": -45.88
+                        },
+                        "advanceGoal": null,
+                        "holdX": 14,
+                        "holdZ": 0
+                      }
+                    },
+                    {
+                      "id": 199,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 169,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    }
+                  ],
+                  "squadOrders": [
+                    {
+                      "id": 135,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 114,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 218,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 227,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    }
+                  ]
+                },
+                "reserve": [
+                  144,
+                  148,
+                  199,
+                  169
+                ]
+              }
+            }
+          }
+        },
+        {
+          "time": 230.00000000001805,
+          "sides": {
+            "P": {
+              "hq": 132.10000000000136,
+              "combat": 0,
+              "eligible": 0,
+              "requiredReserve": 2,
+              "homeEligible": 0,
+              "visibleHQThreats": 2,
+              "tactics": {
+                "timer": 5.700000000000001,
+                "retryAt": 0,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 193.80000000000982,
+                    "owned": true
+                  }
+                },
+                "task": null,
+                "reserve": []
+              }
+            },
+            "E": {
+              "hq": 1800,
+              "combat": 14,
+              "eligible": 14,
+              "requiredReserve": 4,
+              "homeEligible": 10,
+              "visibleHQThreats": 0,
+              "tactics": {
+                "timer": 0.4500000000000129,
+                "retryAt": 218.7500000000114,
+                "memory": {
+                  "0": {
+                    "owner": "E",
+                    "seenAt": 224.5500000000168,
+                    "owned": true
+                  }
+                },
+                "task": {
+                  "well": 0,
+                  "ids": [
+                    135,
+                    114,
+                    218,
+                    227
+                  ],
+                  "kind": "guard",
+                  "until": 299.5500000000168,
+                  "securedAt": 0,
+                  "homeOrders": [
+                    {
+                      "id": 144,
+                      "order": {
+                        "state": "idle",
+                        "target": {
+                          "x": 0,
+                          "z": -45.88
+                        },
+                        "advanceGoal": null,
+                        "holdX": 14,
+                        "holdZ": 0
+                      }
+                    },
+                    {
+                      "id": 148,
+                      "order": {
+                        "state": "idle",
+                        "target": {
+                          "x": 0,
+                          "z": -45.88
+                        },
+                        "advanceGoal": null,
+                        "holdX": 14,
+                        "holdZ": 0
+                      }
+                    },
+                    {
+                      "id": 199,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    },
+                    {
+                      "id": 169,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null,
+                        "holdX": null,
+                        "holdZ": null
+                      }
+                    }
+                  ],
+                  "squadOrders": [
+                    {
+                      "id": 135,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 114,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 218,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    },
+                    {
+                      "id": 227,
+                      "order": {
+                        "state": "idle",
+                        "target": null,
+                        "advanceGoal": null
+                      }
+                    }
+                  ]
+                },
+                "reserve": [
+                  144,
+                  148,
+                  199,
+                  169
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

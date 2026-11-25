@@ -1,0 +1,964 @@
+{
+  "archetype": "aggressive",
+  "tacticsRef": "working tree",
+  "baseline": "same source with tickWellTactics call disabled; legacy AI and economy preserved",
+  "sourceSHA256": "e27421c3c7f91ea0dfaa696eec35b1cde7d9caf6a43f09ef2f4b051a06644551",
+  "tacticsSHA256": "9b8370bcb9d8c30975f469233a40bb761f3fbf1fe81baff1e49094248d9d29ba",
+  "mode": "dual AI (test-only mirrored P controller)",
+  "dt": 0.05,
+  "limit": 600,
+  "seeds": [
+    211
+  ],
+  "difficulties": [
+    "easy"
+  ],
+  "coverage": {
+    "P": [
+      "easy/211"
+    ],
+    "E": [
+      "easy/211"
+    ]
+  },
+  "results": [
+    {
+      "enabled": true,
+      "difficulty": "easy",
+      "seed": 211,
+      "time": 330.950000000041,
+      "outcome": "win",
+      "events": [
+        {
+          "type": "aiAttack",
+          "side": "P",
+          "time": 41.949999999999754,
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": null,
+              "combat": {
+                "P": 0,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 1798,
+            "E": 1296
+          },
+          "wellPh": {
+            "P": 0,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 0
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiAttack",
+          "side": "E",
+          "time": 49.299999999999336,
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": null,
+              "combat": {
+                "P": 0,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 2349,
+            "E": 1848
+          },
+          "wellPh": {
+            "P": 0,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "capture",
+          "well": 0,
+          "time": 60.749999999998685,
+          "owner": "P",
+          "x": 14,
+          "z": 0,
+          "name": "信息素井",
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 2,
+                "E": 2
+              }
+            }
+          ],
+          "harvested": {
+            "P": 3422,
+            "E": 2424
+          },
+          "wellPh": {
+            "P": 0,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "production-start",
+          "side": "P",
+          "time": 60.749999999998685
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "contest",
+          "time": 141.29999999999788,
+          "well": 0,
+          "units": [
+            150,
+            138,
+            176
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 0,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 8178,
+            "E": 6074
+          },
+          "wellPh": {
+            "P": 120.90000000000315,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "E",
+          "action": "withdraw",
+          "time": 147.24999999999923,
+          "well": 0,
+          "units": [
+            150,
+            138,
+            176
+          ],
+          "reason": "outmatched",
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 4,
+                "E": 3
+              }
+            }
+          ],
+          "harvested": {
+            "P": 8584,
+            "E": 6335
+          },
+          "wellPh": {
+            "P": 129.82500000000314,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "guard",
+          "time": 167.95000000000394,
+          "well": 0,
+          "units": [
+            165
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 1,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 10034,
+            "E": 6857
+          },
+          "wellPh": {
+            "P": 160.87499999999844,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "secured",
+          "time": 173.9000000000053,
+          "well": 0,
+          "units": [
+            165
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 1,
+                "E": 2
+              }
+            }
+          ],
+          "harvested": {
+            "P": 10469,
+            "E": 7020
+          },
+          "wellPh": {
+            "P": 169.79999999999708,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "withdraw",
+          "time": 174.15000000000535,
+          "well": 0,
+          "units": [],
+          "reason": "expired",
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 1,
+                "E": 2
+              }
+            }
+          ],
+          "harvested": {
+            "P": 10469,
+            "E": 7020
+          },
+          "wellPh": {
+            "P": 170.17499999999703,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "guard",
+          "time": 197.60000000001068,
+          "well": 0,
+          "units": [
+            182
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 0,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 12383,
+            "E": 7635
+          },
+          "wellPh": {
+            "P": 205.3499999999917,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "secured",
+          "time": 203.55000000001203,
+          "well": 0,
+          "units": [
+            182
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 1,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 12934,
+            "E": 7730
+          },
+          "wellPh": {
+            "P": 214.27499999999034,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "withdraw",
+          "time": 208.40000000001314,
+          "well": 0,
+          "units": [],
+          "reason": "expired",
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 0,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 13514,
+            "E": 7918
+          },
+          "wellPh": {
+            "P": 221.54999999998924,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "guard",
+          "time": 229.60000000001796,
+          "well": 0,
+          "units": [
+            203,
+            196
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 0,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 15283,
+            "E": 8416
+          },
+          "wellPh": {
+            "P": 253.34999999998442,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "secured",
+          "time": 235.5500000000193,
+          "well": 0,
+          "units": [
+            203,
+            196
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 2,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 15805,
+            "E": 8700
+          },
+          "wellPh": {
+            "P": 262.2749999999831,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "resumeAttack",
+          "time": 247.45000000002202,
+          "well": 0,
+          "units": [
+            203,
+            196
+          ],
+          "reason": "secured",
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 2,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 16936,
+            "E": 8912
+          },
+          "wellPh": {
+            "P": 280.1249999999804,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "withdraw",
+          "time": 247.45000000002202,
+          "well": 0,
+          "units": [
+            203,
+            196
+          ],
+          "reason": "secured",
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 2,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 16936,
+            "E": 8912
+          },
+          "wellPh": {
+            "P": 280.1249999999804,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "guard",
+          "time": 271.2500000000274,
+          "well": 0,
+          "units": [
+            264,
+            210,
+            267
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 0,
+                "E": 2
+              }
+            }
+          ],
+          "harvested": {
+            "P": 19662,
+            "E": 9191
+          },
+          "wellPh": {
+            "P": 315.824999999975,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1209.9000000000003
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "withdraw",
+          "time": 271.85000000002753,
+          "well": 0,
+          "units": [
+            264,
+            210,
+            267
+          ],
+          "reason": "home",
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 0,
+                "E": 2
+              }
+            }
+          ],
+          "harvested": {
+            "P": 19720,
+            "E": 9191
+          },
+          "wellPh": {
+            "P": 316.72499999997484,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1209.9000000000003
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "guard",
+          "time": 294.2000000000326,
+          "well": 0,
+          "units": [
+            272,
+            251,
+            276,
+            246
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 0,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 22765,
+            "E": 9329
+          },
+          "wellPh": {
+            "P": 350.24999999996976,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1209.9000000000003
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "secured",
+          "time": 300.15000000003397,
+          "well": 0,
+          "units": [
+            272,
+            251,
+            276,
+            246
+          ],
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 4,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 23490,
+            "E": 9352
+          },
+          "wellPh": {
+            "P": 359.1749999999684,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1209.9000000000003
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "resumeAttack",
+          "time": 312.0500000000367,
+          "well": 0,
+          "units": [
+            272,
+            251,
+            276,
+            246
+          ],
+          "reason": "secured",
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 4,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 24795,
+            "E": 9421
+          },
+          "wellPh": {
+            "P": 377.0249999999657,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1209.9000000000003
+          }
+        },
+        {
+          "type": "aiWell",
+          "side": "P",
+          "action": "withdraw",
+          "time": 312.0500000000367,
+          "well": 0,
+          "units": [
+            272,
+            251,
+            276,
+            246
+          ],
+          "reason": "secured",
+          "wellOccupancy": [
+            {
+              "well": 0,
+              "owner": "P",
+              "combat": {
+                "P": 4,
+                "E": 0
+              }
+            }
+          ],
+          "harvested": {
+            "P": 24795,
+            "E": 9421
+          },
+          "wellPh": {
+            "P": 377.0249999999657,
+            "E": 0
+          },
+          "waves": {
+            "P": 1,
+            "E": 1
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1209.9000000000003
+          }
+        }
+      ],
+      "harvested": {
+        "P": 26912,
+        "E": 9467
+      },
+      "wellPh": {
+        "P": 405.3749999999614,
+        "E": 0
+      },
+      "waves": {
+        "P": 1,
+        "E": 1
+      },
+      "defenses": {
+        "P": 8,
+        "E": 13
+      },
+      "kills": {
+        "P": 96,
+        "E": 100
+      },
+      "hq": {
+        "P": 1800,
+        "E": 0
+      },
+      "samples": [
+        {
+          "time": 59.99999999999873,
+          "units": {
+            "P": {
+              "workers": 25,
+              "soldiers": 5,
+              "kills": 5,
+              "losses": 0
+            },
+            "E": {
+              "workers": 20,
+              "soldiers": 3,
+              "kills": 0,
+              "losses": 5
+            }
+          },
+          "harvested": {
+            "P": 3335,
+            "E": 2376
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 119.99999999999532,
+          "units": {
+            "P": {
+              "workers": 21,
+              "soldiers": 4,
+              "kills": 28,
+              "losses": 41
+            },
+            "E": {
+              "workers": 29,
+              "soldiers": 8,
+              "kills": 41,
+              "losses": 28
+            }
+          },
+          "harvested": {
+            "P": 7018,
+            "E": 5099
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 180.00000000000668,
+          "units": {
+            "P": {
+              "workers": 26,
+              "soldiers": 3,
+              "kills": 71,
+              "losses": 71
+            },
+            "E": {
+              "workers": 8,
+              "soldiers": 7,
+              "kills": 71,
+              "losses": 71
+            }
+          },
+          "harvested": {
+            "P": 10846,
+            "E": 7092
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 240.00000000002032,
+          "units": {
+            "P": {
+              "workers": 31,
+              "soldiers": 8,
+              "kills": 78,
+              "losses": 93
+            },
+            "E": {
+              "workers": 11,
+              "soldiers": 11,
+              "kills": 93,
+              "losses": 78
+            }
+          },
+          "harvested": {
+            "P": 16269,
+            "E": 8771
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1800
+          }
+        },
+        {
+          "time": 300.00000000003394,
+          "units": {
+            "P": {
+              "workers": 53,
+              "soldiers": 13,
+              "kills": 90,
+              "losses": 99
+            },
+            "E": {
+              "workers": 3,
+              "soldiers": 11,
+              "kills": 99,
+              "losses": 90
+            }
+          },
+          "harvested": {
+            "P": 23461,
+            "E": 9352
+          },
+          "hq": {
+            "P": 1800,
+            "E": 1209.9000000000003
+          }
+        }
+      ]
+    }
+  ]
+}

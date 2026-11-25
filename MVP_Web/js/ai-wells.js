@@ -75,7 +75,10 @@ export function tickWellTactics(sim,ai,side,dt) {
     }
     if(known?.owner===side&&visible.has(task.well)){
       if(!task.securedAt){task.securedAt=sim.time;emit('secured',task);}
-      if(sim.time-task.securedAt>18){release('secured');return new Set();}
+      // 单波次 easy 在确认井安全后短驻留，尽快让任务余兵接回原有攻势。
+      // 持续波次难度保持原 18 秒窗口；守军与危险撤回条件不变。
+      const guardTime=ai.waveReinforce===0?6:18;
+      if(sim.time-task.securedAt>guardTime){release('secured');return new Set();}
     }
     // 用既有移动/驻守状态完成行军与保井，避免追击把小队拉离占领圈。
     for(const u of squad){

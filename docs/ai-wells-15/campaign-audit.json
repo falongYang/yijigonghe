@@ -1,0 +1,1067 @@
+{
+  "kind": "read-only campaign audit; controlled contract probes, not natural matches",
+  "sourceSHA256": {
+    "rts.js": "8dee183d2ed2f624cb50501ce1f82e3f0610a3d8831405e1e182540ca3302e48",
+    "sim.js": "e27421c3c7f91ea0dfaa696eec35b1cde7d9caf6a43f09ef2f4b051a06644551",
+    "main.js": "7a079882133d7368dadf7d39df2bc8270a7c531a1b40136e8b9790cc54f2c312",
+    "ui.js": "336074dbdf2d34307689198aa0e4f9eca50c10e08863075f00603ed220b85159",
+    "maps.js": "6f5bb8f7dd6095e52a2222bb9b5ba6e4c61033cb4a9f43939f7d4c61eaad1232",
+    "battle-report.js": "6ffb14928d3ddcd008c72941ffe3ecab7b53daf1b0ec43ae102ca467f23a5b63",
+    "profile.js": "02622cae2c7a3e03ca48ce213b61686bd92d533444d83da6c85a30aef469376c"
+  },
+  "rows": [
+    {
+      "chapter": 1,
+      "name": "泥土纪",
+      "narrativeObjective": "在掠食型敌群的突袭下存活，并摧毁其蚁后巢。",
+      "objective": {
+        "type": "destroy",
+        "surviveT": 240,
+        "harvestGoal": 4000,
+        "dominateHold": 20,
+        "holdT": 0,
+        "label": "摧毁敌方蚁后巢"
+      },
+      "archetype": "aggressive",
+      "era": {
+        "P": 0,
+        "E": 0
+      },
+      "map": "焦土平原",
+      "echo": {
+        "at": 70,
+        "type": "boon",
+        "text": "巨人回响·丰饶：远古遗粮涌出，全图资源点储量回升。"
+      },
+      "weather": "clear",
+      "weatherTimeline": [],
+      "sceneEvents": [
+        {
+          "id": "ashfall",
+          "label": "灰烬回潮",
+          "at": 48,
+          "period": 88,
+          "times": 3,
+          "dur": 9,
+          "color": 16751194,
+          "fx": "ring",
+          "text": "焦土扬起陈年灰烬，余烬在风里缓缓飘落。",
+          "key": "se0_0",
+          "nextAt": 48,
+          "fired": 0
+        },
+        {
+          "id": "warhorn",
+          "label": "远岗虫鸣",
+          "at": 104,
+          "period": 96,
+          "times": 2,
+          "dur": 7,
+          "color": 16765567,
+          "fx": "resonance",
+          "text": "远岗传来低沉虫鸣，巢群短暂躁动。",
+          "key": "se0_1",
+          "nextAt": 104,
+          "fired": 0
+        }
+      ],
+      "dynamics": null,
+      "staticHazards": [],
+      "outcomes": {
+        "P": {
+          "payload": {
+            "type": "lose",
+            "mode": "campaign",
+            "chapter": 0
+          },
+          "explanation": "我方蚁后巢被攻破。重整蚁群，再次出征。"
+        },
+        "E": {
+          "payload": {
+            "type": "win",
+            "mode": "campaign",
+            "chapter": 0,
+            "objective": "destroy",
+            "reason": "敌方蚁后巢已被摧毁"
+          },
+          "explanation": "敌方蚁后巢已被摧毁"
+        },
+        "both": {
+          "payload": {
+            "type": "win",
+            "mode": "campaign",
+            "chapter": 0,
+            "objective": "destroy",
+            "reason": "敌方蚁后巢已被摧毁"
+          },
+          "explanation": "敌方蚁后巢已被摧毁"
+        }
+      },
+      "echoObserved": {
+        "event": {
+          "type": "boon",
+          "text": "巨人回响·丰饶：远古遗粮涌出，全图资源点储量回升。"
+        },
+        "resourceDelta": {
+          "bio": 0,
+          "min": 0,
+          "ph": 0
+        },
+        "nodesRefilled": true,
+        "hazards": [],
+        "timeline": [],
+        "summary": {
+          "winner": null,
+          "duration": 70,
+          "battleTime": 0,
+          "peakArmy": 0,
+          "kills": {
+            "P": 0,
+            "E": 0
+          },
+          "losses": {
+            "P": 0,
+            "E": 0
+          },
+          "tradeRatio": {
+            "P": 0,
+            "E": 0
+          },
+          "eliteKills": 0,
+          "veterans": 0,
+          "born": {
+            "P": 4,
+            "E": 4
+          },
+          "harvested": 0,
+          "abilities": {
+            "P": 0,
+            "E": 0
+          },
+          "resonanceHits": 0,
+          "weatherShifts": 0,
+          "milestones": 0,
+          "sceneEvents": 0,
+          "timelineCount": 0,
+          "highlights": []
+        }
+      }
+    },
+    {
+      "chapter": 2,
+      "name": "轴心纪",
+      "narrativeObjective": "顶住拓殖型敌群的经济碾压，攻破它们的蚁后巢。",
+      "objective": {
+        "type": "destroy",
+        "surviveT": 240,
+        "harvestGoal": 4000,
+        "dominateHold": 20,
+        "holdT": 0,
+        "label": "摧毁敌方蚁后巢"
+      },
+      "archetype": "expansionist",
+      "era": {
+        "P": 0,
+        "E": 1
+      },
+      "map": "阡陌沃野",
+      "echo": {
+        "at": 80,
+        "type": "boon",
+        "text": "巨人回响·丰饶：被遗忘的菌圃苏醒，资源再次充盈。"
+      },
+      "weather": "rain",
+      "weatherTimeline": [
+        {
+          "at": 95,
+          "color": 10475712,
+          "text": "雨收风起，高风扰动远程弹道。",
+          "next": {
+            "id": "wind",
+            "name": "劲风",
+            "desc": "高风扰动远程弹道，视野更开阔。",
+            "visionMul": 1.05,
+            "hitMul": 0.94
+          }
+        }
+      ],
+      "sceneEvents": [
+        {
+          "id": "bloom",
+          "label": "花粉潮",
+          "at": 42,
+          "period": 78,
+          "times": 3,
+          "dur": 10,
+          "color": 16770720,
+          "fx": "ring",
+          "text": "沃野花粉随风成潮，采集道上金雾弥漫。",
+          "key": "se1_0",
+          "nextAt": 42,
+          "fired": 0
+        },
+        {
+          "id": "harvest",
+          "label": "丰饶脉动",
+          "at": 96,
+          "period": 92,
+          "times": 2,
+          "dur": 8,
+          "color": 10477768,
+          "fx": "resonance",
+          "text": "地脉轻颤，菌圃的气息漫过整片田野。",
+          "key": "se1_1",
+          "nextAt": 96,
+          "fired": 0
+        }
+      ],
+      "dynamics": null,
+      "staticHazards": [],
+      "outcomes": {
+        "P": {
+          "payload": {
+            "type": "lose",
+            "mode": "campaign",
+            "chapter": 1
+          },
+          "explanation": "我方蚁后巢被攻破。重整蚁群，再次出征。"
+        },
+        "E": {
+          "payload": {
+            "type": "win",
+            "mode": "campaign",
+            "chapter": 1,
+            "objective": "destroy",
+            "reason": "敌方蚁后巢已被摧毁"
+          },
+          "explanation": "敌方蚁后巢已被摧毁"
+        },
+        "both": {
+          "payload": {
+            "type": "win",
+            "mode": "campaign",
+            "chapter": 1,
+            "objective": "destroy",
+            "reason": "敌方蚁后巢已被摧毁"
+          },
+          "explanation": "敌方蚁后巢已被摧毁"
+        }
+      },
+      "echoObserved": {
+        "event": {
+          "type": "boon",
+          "text": "巨人回响·丰饶：被遗忘的菌圃苏醒，资源再次充盈。"
+        },
+        "resourceDelta": {
+          "bio": 0,
+          "min": 0,
+          "ph": 0
+        },
+        "nodesRefilled": true,
+        "hazards": [],
+        "timeline": [],
+        "summary": {
+          "winner": null,
+          "duration": 80,
+          "battleTime": 0,
+          "peakArmy": 0,
+          "kills": {
+            "P": 0,
+            "E": 0
+          },
+          "losses": {
+            "P": 0,
+            "E": 0
+          },
+          "tradeRatio": {
+            "P": 0,
+            "E": 0
+          },
+          "eliteKills": 0,
+          "veterans": 0,
+          "born": {
+            "P": 4,
+            "E": 4
+          },
+          "harvested": 0,
+          "abilities": {
+            "P": 0,
+            "E": 0
+          },
+          "resonanceHits": 0,
+          "weatherShifts": 0,
+          "milestones": 0,
+          "sceneEvents": 0,
+          "timelineCount": 0,
+          "highlights": []
+        }
+      }
+    },
+    {
+      "chapter": 3,
+      "name": "帝国纪",
+      "narrativeObjective": "突破守城型塔阵，在巨人回响中夺取胜利。",
+      "objective": {
+        "type": "destroy",
+        "surviveT": 240,
+        "harvestGoal": 4000,
+        "dominateHold": 20,
+        "holdT": 0,
+        "label": "摧毁敌方蚁后巢"
+      },
+      "archetype": "defensive",
+      "era": {
+        "P": 0,
+        "E": 2
+      },
+      "map": "壁垒荒原",
+      "echo": {
+        "at": 90,
+        "type": "surge",
+        "text": "巨人回响·涌动：史官堂共鸣，你获得一笔信息素馈赠。"
+      },
+      "weather": "wind",
+      "weatherTimeline": [
+        {
+          "at": 110,
+          "color": 16769704,
+          "text": "劲风渐止，战场视野恢复开阔。",
+          "next": {
+            "id": "clear",
+            "name": "晴空",
+            "desc": "视野与命中均为基准。",
+            "visionMul": 1,
+            "hitMul": 1
+          }
+        }
+      ],
+      "sceneEvents": [
+        {
+          "id": "sandveil",
+          "label": "沙幕",
+          "at": 55,
+          "period": 84,
+          "times": 3,
+          "dur": 9,
+          "color": 14205850,
+          "fx": "ring",
+          "text": "荒原卷起沙幕，远处的轮廓变得模糊。",
+          "key": "se2_0",
+          "nextAt": 55,
+          "fired": 0
+        },
+        {
+          "id": "bonedrum",
+          "label": "骸鼓",
+          "at": 112,
+          "period": 98,
+          "times": 2,
+          "dur": 7,
+          "color": 11903362,
+          "fx": "resonance",
+          "text": "风穿过巨型骸骨，敲出沉闷的节拍。",
+          "key": "se2_1",
+          "nextAt": 112,
+          "fired": 0
+        }
+      ],
+      "dynamics": {
+        "resonance": {
+          "period": 55,
+          "bonus": 0.08,
+          "color": 13087743,
+          "label": "壁垒高台"
+        }
+      },
+      "staticHazards": [],
+      "outcomes": {
+        "P": {
+          "payload": {
+            "type": "lose",
+            "mode": "campaign",
+            "chapter": 2
+          },
+          "explanation": "我方蚁后巢被攻破。重整蚁群，再次出征。"
+        },
+        "E": {
+          "payload": {
+            "type": "win",
+            "mode": "campaign",
+            "chapter": 2,
+            "objective": "destroy",
+            "reason": "敌方蚁后巢已被摧毁"
+          },
+          "explanation": "敌方蚁后巢已被摧毁"
+        },
+        "both": {
+          "payload": {
+            "type": "win",
+            "mode": "campaign",
+            "chapter": 2,
+            "objective": "destroy",
+            "reason": "敌方蚁后巢已被摧毁"
+          },
+          "explanation": "敌方蚁后巢已被摧毁"
+        }
+      },
+      "echoObserved": {
+        "event": {
+          "type": "surge",
+          "text": "巨人回响·涌动：史官堂共鸣，你获得一笔信息素馈赠。"
+        },
+        "resourceDelta": {
+          "bio": 120,
+          "min": 0,
+          "ph": 40
+        },
+        "nodesRefilled": false,
+        "hazards": [],
+        "timeline": [],
+        "summary": {
+          "winner": null,
+          "duration": 90,
+          "battleTime": 0,
+          "peakArmy": 0,
+          "kills": {
+            "P": 0,
+            "E": 0
+          },
+          "losses": {
+            "P": 0,
+            "E": 0
+          },
+          "tradeRatio": {
+            "P": 0,
+            "E": 0
+          },
+          "eliteKills": 0,
+          "veterans": 0,
+          "born": {
+            "P": 4,
+            "E": 4
+          },
+          "harvested": 0,
+          "abilities": {
+            "P": 0,
+            "E": 0
+          },
+          "resonanceHits": 0,
+          "weatherShifts": 0,
+          "milestones": 0,
+          "sceneEvents": 0,
+          "timelineCount": 0,
+          "highlights": []
+        }
+      }
+    },
+    {
+      "chapter": 4,
+      "name": "交融纪",
+      "narrativeObjective": "以交融纪的科技优势，碾碎混合兵种的敌方核心。",
+      "objective": {
+        "type": "destroy",
+        "surviveT": 240,
+        "harvestGoal": 4000,
+        "dominateHold": 20,
+        "holdT": 0,
+        "label": "摧毁敌方蚁后巢"
+      },
+      "archetype": "aggressive",
+      "era": {
+        "P": 0,
+        "E": 3
+      },
+      "map": "通津泽国",
+      "echo": {
+        "at": 85,
+        "type": "storm",
+        "text": "巨人回响·风暴：地脉震荡，随机落点降下酸雨（双方均伤）。"
+      },
+      "weather": "mist",
+      "weatherTimeline": [
+        {
+          "at": 100,
+          "color": 9422040,
+          "text": "雾散成雨，泽国视野略开而远程略失准。",
+          "next": {
+            "id": "rain",
+            "name": "细雨",
+            "desc": "雨幕削弱远程命中、略缩视野。",
+            "visionMul": 0.9,
+            "hitMul": 0.96
+          }
+        }
+      ],
+      "sceneEvents": [
+        {
+          "id": "misttide",
+          "label": "雾潮",
+          "at": 46,
+          "period": 80,
+          "times": 3,
+          "dur": 11,
+          "color": 10473692,
+          "fx": "ring",
+          "text": "泽国雾潮漫过浅滩，水光与雾气融成一片。",
+          "key": "se3_0",
+          "nextAt": 46,
+          "fired": 0
+        },
+        {
+          "id": "spore",
+          "label": "孢雨",
+          "at": 100,
+          "period": 94,
+          "times": 2,
+          "dur": 8,
+          "color": 10215514,
+          "fx": "resonance",
+          "text": "夜生孢群短暂爆发，空气里浮起细密绿点。",
+          "key": "se3_1",
+          "nextAt": 100,
+          "fired": 0
+        }
+      ],
+      "dynamics": null,
+      "staticHazards": [
+        {
+          "x": 40,
+          "z": 45,
+          "r": 6,
+          "dps": 5,
+          "type": "lava",
+          "accum": 0
+        },
+        {
+          "x": -40,
+          "z": -45,
+          "r": 6,
+          "dps": 5,
+          "type": "lava",
+          "accum": 0
+        }
+      ],
+      "outcomes": {
+        "P": {
+          "payload": {
+            "type": "lose",
+            "mode": "campaign",
+            "chapter": 3
+          },
+          "explanation": "我方蚁后巢被攻破。重整蚁群，再次出征。"
+        },
+        "E": {
+          "payload": {
+            "type": "win",
+            "mode": "campaign",
+            "chapter": 3,
+            "objective": "destroy",
+            "reason": "敌方蚁后巢已被摧毁"
+          },
+          "explanation": "敌方蚁后巢已被摧毁"
+        },
+        "both": {
+          "payload": {
+            "type": "win",
+            "mode": "campaign",
+            "chapter": 3,
+            "objective": "destroy",
+            "reason": "敌方蚁后巢已被摧毁"
+          },
+          "explanation": "敌方蚁后巢已被摧毁"
+        }
+      },
+      "echoObserved": {
+        "event": {
+          "type": "storm",
+          "text": "巨人回响·风暴：地脉震荡，随机落点降下酸雨（双方均伤）。"
+        },
+        "resourceDelta": {
+          "bio": 0,
+          "min": 0,
+          "ph": 0
+        },
+        "nodesRefilled": false,
+        "hazards": [
+          {
+            "x": 40,
+            "z": 30,
+            "r": 12,
+            "dps": 10,
+            "owner": "E",
+            "dtype": "acid",
+            "slow": 0,
+            "t": 8,
+            "fx": "storm",
+            "accum": 0,
+            "delay": 0
+          },
+          {
+            "x": -45,
+            "z": -25,
+            "r": 12,
+            "dps": 10,
+            "owner": "E",
+            "dtype": "acid",
+            "slow": 0,
+            "t": 8,
+            "fx": "storm",
+            "accum": 0,
+            "delay": 0
+          },
+          {
+            "x": 10,
+            "z": -40,
+            "r": 12,
+            "dps": 10,
+            "owner": "E",
+            "dtype": "acid",
+            "slow": 0,
+            "t": 8,
+            "fx": "storm",
+            "accum": 0,
+            "delay": 0
+          },
+          {
+            "x": -30,
+            "z": 45,
+            "r": 12,
+            "dps": 10,
+            "owner": "E",
+            "dtype": "acid",
+            "slow": 0,
+            "t": 8,
+            "fx": "storm",
+            "accum": 0,
+            "delay": 0
+          }
+        ],
+        "timeline": [],
+        "summary": {
+          "winner": null,
+          "duration": 85,
+          "battleTime": 0,
+          "peakArmy": 0,
+          "kills": {
+            "P": 0,
+            "E": 0
+          },
+          "losses": {
+            "P": 0,
+            "E": 0
+          },
+          "tradeRatio": {
+            "P": 0,
+            "E": 0
+          },
+          "eliteKills": 0,
+          "veterans": 0,
+          "born": {
+            "P": 4,
+            "E": 4
+          },
+          "harvested": 0,
+          "abilities": {
+            "P": 0,
+            "E": 0
+          },
+          "resonanceHits": 0,
+          "weatherShifts": 0,
+          "milestones": 0,
+          "sceneEvents": 0,
+          "timelineCount": 0,
+          "highlights": []
+        }
+      }
+    },
+    {
+      "chapter": 5,
+      "name": "大分流纪",
+      "narrativeObjective": "在大分流的浪潮里，于风暴回响中守住并反击。",
+      "objective": {
+        "type": "destroy",
+        "surviveT": 240,
+        "harvestGoal": 4000,
+        "dominateHold": 20,
+        "holdT": 0,
+        "label": "摧毁敌方蚁后巢"
+      },
+      "archetype": "expansionist",
+      "era": {
+        "P": 0,
+        "E": 4
+      },
+      "map": "怒涛海岸",
+      "echo": {
+        "at": 95,
+        "type": "storm",
+        "text": "巨人回响·大分流：潮汐倒卷，风暴席卷战场（双方均伤）。"
+      },
+      "weather": "storm",
+      "weatherTimeline": [
+        {
+          "at": 85,
+          "color": 7309000,
+          "text": "雷暴压境：视野与远程命中同时下滑。",
+          "next": {
+            "id": "storm",
+            "name": "风暴",
+            "desc": "雷暴压低视野与远程命中。",
+            "visionMul": 0.84,
+            "hitMul": 0.92
+          }
+        },
+        {
+          "at": 175,
+          "color": 9422040,
+          "text": "风暴过境，余雨未歇。",
+          "next": {
+            "id": "rain",
+            "name": "细雨",
+            "desc": "雨幕削弱远程命中、略缩视野。",
+            "visionMul": 0.9,
+            "hitMul": 0.96
+          }
+        }
+      ],
+      "sceneEvents": [
+        {
+          "id": "hightide",
+          "label": "大潮",
+          "at": 50,
+          "period": 76,
+          "times": 3,
+          "dur": 10,
+          "color": 10471679,
+          "fx": "ring",
+          "text": "海岸大潮推高水位，浪线一直漫到巢区外缘。",
+          "key": "se4_0",
+          "nextAt": 50,
+          "fired": 0
+        },
+        {
+          "id": "saltwind",
+          "label": "盐风",
+          "at": 108,
+          "period": 90,
+          "times": 2,
+          "dur": 7,
+          "color": 13231871,
+          "fx": "resonance",
+          "text": "咸涩海风掠过礁群，飞沫在光里拉出细线。",
+          "key": "se4_1",
+          "nextAt": 108,
+          "fired": 0
+        }
+      ],
+      "dynamics": null,
+      "staticHazards": [],
+      "outcomes": {
+        "P": {
+          "payload": {
+            "type": "lose",
+            "mode": "campaign",
+            "chapter": 4
+          },
+          "explanation": "我方蚁后巢被攻破。重整蚁群，再次出征。"
+        },
+        "E": {
+          "payload": {
+            "type": "win",
+            "mode": "campaign",
+            "chapter": 4,
+            "objective": "destroy",
+            "reason": "敌方蚁后巢已被摧毁"
+          },
+          "explanation": "敌方蚁后巢已被摧毁"
+        },
+        "both": {
+          "payload": {
+            "type": "win",
+            "mode": "campaign",
+            "chapter": 4,
+            "objective": "destroy",
+            "reason": "敌方蚁后巢已被摧毁"
+          },
+          "explanation": "敌方蚁后巢已被摧毁"
+        }
+      },
+      "echoObserved": {
+        "event": {
+          "type": "storm",
+          "text": "巨人回响·大分流：潮汐倒卷，风暴席卷战场（双方均伤）。"
+        },
+        "resourceDelta": {
+          "bio": 0,
+          "min": 0,
+          "ph": 0
+        },
+        "nodesRefilled": false,
+        "hazards": [
+          {
+            "x": 40,
+            "z": 30,
+            "r": 12,
+            "dps": 10,
+            "owner": "E",
+            "dtype": "acid",
+            "slow": 0,
+            "t": 8,
+            "fx": "storm",
+            "accum": 0,
+            "delay": 0
+          },
+          {
+            "x": -45,
+            "z": -25,
+            "r": 12,
+            "dps": 10,
+            "owner": "E",
+            "dtype": "acid",
+            "slow": 0,
+            "t": 8,
+            "fx": "storm",
+            "accum": 0,
+            "delay": 0
+          },
+          {
+            "x": 10,
+            "z": -40,
+            "r": 12,
+            "dps": 10,
+            "owner": "E",
+            "dtype": "acid",
+            "slow": 0,
+            "t": 8,
+            "fx": "storm",
+            "accum": 0,
+            "delay": 0
+          },
+          {
+            "x": -30,
+            "z": 45,
+            "r": 12,
+            "dps": 10,
+            "owner": "E",
+            "dtype": "acid",
+            "slow": 0,
+            "t": 8,
+            "fx": "storm",
+            "accum": 0,
+            "delay": 0
+          }
+        ],
+        "timeline": [],
+        "summary": {
+          "winner": null,
+          "duration": 95,
+          "battleTime": 0,
+          "peakArmy": 0,
+          "kills": {
+            "P": 0,
+            "E": 0
+          },
+          "losses": {
+            "P": 0,
+            "E": 0
+          },
+          "tradeRatio": {
+            "P": 0,
+            "E": 0
+          },
+          "eliteKills": 0,
+          "veterans": 0,
+          "born": {
+            "P": 4,
+            "E": 4
+          },
+          "harvested": 0,
+          "abilities": {
+            "P": 0,
+            "E": 0
+          },
+          "resonanceHits": 0,
+          "weatherShifts": 0,
+          "milestones": 0,
+          "sceneEvents": 0,
+          "timelineCount": 0,
+          "highlights": []
+        }
+      }
+    },
+    {
+      "chapter": 6,
+      "name": "共振纪",
+      "narrativeObjective": "于共振纪终结对决，让史卷第一次由你的意志书写。",
+      "objective": {
+        "type": "destroy",
+        "surviveT": 240,
+        "harvestGoal": 4000,
+        "dominateHold": 20,
+        "holdT": 0,
+        "label": "摧毁敌方蚁后巢"
+      },
+      "archetype": "defensive",
+      "era": {
+        "P": 0,
+        "E": 5
+      },
+      "map": "回响虚空",
+      "echo": {
+        "at": 75,
+        "type": "boon",
+        "text": "巨人回响·共振：终焉之馈，资源与信息素同时涌流。"
+      },
+      "weather": "resonance",
+      "weatherTimeline": [
+        {
+          "at": 120,
+          "color": 13087743,
+          "text": "地脉回响平息，天气归于基准。",
+          "next": {
+            "id": "resonance",
+            "name": "共振",
+            "desc": "地脉回响，视野与命中皆基准。",
+            "visionMul": 1,
+            "hitMul": 1
+          }
+        }
+      ],
+      "sceneEvents": [
+        {
+          "id": "voidpulse",
+          "label": "虚空搏动",
+          "at": 44,
+          "period": 82,
+          "times": 3,
+          "dur": 11,
+          "color": 13087743,
+          "fx": "resonance",
+          "text": "虚空传来一次缓慢搏动，晶簇同时亮起又熄灭。",
+          "key": "se5_0",
+          "nextAt": 44,
+          "fired": 0
+        },
+        {
+          "id": "echowave",
+          "label": "回声浪",
+          "at": 102,
+          "period": 96,
+          "times": 2,
+          "dur": 8,
+          "color": 10784720,
+          "fx": "ring",
+          "text": "旧纪元的回声掠过战场，声音先于形体抵达。",
+          "key": "se5_1",
+          "nextAt": 102,
+          "fired": 0
+        }
+      ],
+      "dynamics": {
+        "resonance": {
+          "period": 48,
+          "bonus": 0.12,
+          "color": 13087743,
+          "label": "虚空调律台"
+        }
+      },
+      "staticHazards": [
+        {
+          "x": -42,
+          "z": 42,
+          "r": 7,
+          "dps": 4,
+          "type": "acid",
+          "accum": 0
+        },
+        {
+          "x": 42,
+          "z": -42,
+          "r": 7,
+          "dps": 4,
+          "type": "acid",
+          "accum": 0
+        }
+      ],
+      "outcomes": {
+        "P": {
+          "payload": {
+            "type": "lose",
+            "mode": "campaign",
+            "chapter": 5
+          },
+          "explanation": "我方蚁后巢被攻破。重整蚁群，再次出征。"
+        },
+        "E": {
+          "payload": {
+            "type": "win",
+            "mode": "campaign",
+            "chapter": 5,
+            "objective": "destroy",
+            "reason": "敌方蚁后巢已被摧毁"
+          },
+          "explanation": "敌方蚁后巢已被摧毁"
+        },
+        "both": {
+          "payload": {
+            "type": "win",
+            "mode": "campaign",
+            "chapter": 5,
+            "objective": "destroy",
+            "reason": "敌方蚁后巢已被摧毁"
+          },
+          "explanation": "敌方蚁后巢已被摧毁"
+        }
+      },
+      "echoObserved": {
+        "event": {
+          "type": "boon",
+          "text": "巨人回响·共振：终焉之馈，资源与信息素同时涌流。"
+        },
+        "resourceDelta": {
+          "bio": 0,
+          "min": 0,
+          "ph": 0
+        },
+        "nodesRefilled": true,
+        "hazards": [],
+        "timeline": [],
+        "summary": {
+          "winner": null,
+          "duration": 75,
+          "battleTime": 0,
+          "peakArmy": 0,
+          "kills": {
+            "P": 0,
+            "E": 0
+          },
+          "losses": {
+            "P": 0,
+            "E": 0
+          },
+          "tradeRatio": {
+            "P": 0,
+            "E": 0
+          },
+          "eliteKills": 0,
+          "veterans": 0,
+          "born": {
+            "P": 4,
+            "E": 4
+          },
+          "harvested": 0,
+          "abilities": {
+            "P": 0,
+            "E": 0
+          },
+          "resonanceHits": 0,
+          "weatherShifts": 0,
+          "milestones": 0,
+          "sceneEvents": 0,
+          "timelineCount": 0,
+          "highlights": []
+        }
+      }
+    }
+  ]
+}
