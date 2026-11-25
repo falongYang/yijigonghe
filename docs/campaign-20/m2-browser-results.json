@@ -1,0 +1,73 @@
+{
+  "chapters": [
+    {
+      "chapter": 0,
+      "main": "destroy",
+      "events": 4,
+      "envelope": true,
+      "echo": "applied",
+      "recovered": true,
+      "optional": "succeeded",
+      "retry": true
+    },
+    {
+      "chapter": 1,
+      "main": "destroy",
+      "events": 4,
+      "envelope": true,
+      "echo": "applied",
+      "recovered": true,
+      "optional": "succeeded",
+      "retry": true
+    },
+    {
+      "chapter": 2,
+      "main": "destroy",
+      "events": 1,
+      "envelope": true,
+      "echo": "applied",
+      "recovered": true,
+      "optional": "active",
+      "retry": true
+    },
+    {
+      "chapter": 3,
+      "main": "destroy",
+      "events": 1,
+      "envelope": true,
+      "echo": "applied",
+      "recovered": true,
+      "optional": "active",
+      "retry": true
+    },
+    {
+      "chapter": 4,
+      "main": "destroy",
+      "events": 3,
+      "envelope": true,
+      "echo": "applied",
+      "recovered": true,
+      "optional": "succeeded",
+      "retry": true
+    },
+    {
+      "chapter": 5,
+      "main": "destroy",
+      "events": 1,
+      "envelope": true,
+      "echo": "applied",
+      "recovered": true,
+      "optional": "active",
+      "retry": true
+    }
+  ],
+  "migration": {
+    "source": "legacy",
+    "status": [
+      "unknown",
+      "unknown"
+    ],
+    "sameId": true
+  },
+  "errors": []
+}

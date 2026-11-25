@@ -1310,7 +1310,7 @@ export class Simulation {
           effectSummary.hazards.push({id:h.campaignHazardId,x,z});
         }
       }
-      this._log('酸雨降临：注意躲避随机落点！', 'bad');
+      this._log('酸雨降临：注意躲避四处固定区域，我方部队与建筑会受伤！', 'bad');
     }
     if (effectSummary) this._observeCampaign({echo:{effectSummary,
       hqAlive:this.buildings.some(b=>b.side === 'P' && b.type === 'hq' && b.hp>0)}});
@@ -1325,10 +1325,11 @@ export class Simulation {
     const step = tl[this.weatherIdx];
     if (this.time < step.at) return;
     this.weatherIdx++;
+    const unchanged = this.weather?.id === step.next.id;
     this.weather = step.next;
-    this._log(`【天气转变·${this.weather.name}】${step.text || this.weather.desc}`, 'key');
+    this._log(`【天气${unchanged ? '维持' : '转变'}·${this.weather.name}】${step.text || this.weather.desc}`, 'key');
     this._fx('ring', 0, 1, 0, { color: step.color || 0x9fc8e0, r: 120 });
-    this._tl('weather', 0, 0, { text: `天气转为「${this.weather.name}」` });
+    this._tl('weather', 0, 0, { text: `天气${unchanged ? '维持' : '转为'}「${this.weather.name}」` });
     if (this.stats) { this.stats.P.weatherShifts++; this.stats.E.weatherShifts++; }
     this._updateVision();   // 视野半径立即跟随新天气，避免延迟一帧的隔墙透视
   }

@@ -1,3 +1,4 @@
+import { normalizeCampaignResult } from './campaign-presentation.js';
 /* 指挥官档案：纯前端本地身份与战绩持久化（无后端、无网络请求）。
  * B 侧独立模块，不依赖模拟层；localStorage 不可用（隐私模式 / 禁用存储）时
  * 自动退化为内存档案，绝不让登录体验或结算流程抛错。
@@ -83,6 +84,7 @@ function normalize(d) {
       mode: safeStr(r.mode, 16), chapter: int(r.chapter, 0, 99),
       species: safeStr(r.species, 24), difficulty: safeStr(r.difficulty, 16),
       at: int(r.at, 0, 4102444800000),
+      ...(r.mode === 'campaign' ? {campaignResult:normalizeCampaignResult(r.campaignResult)} : {}),
     }));
   }
   return p;
@@ -154,7 +156,12 @@ export const Profile = {
     const r = res && typeof res === 'object' ? res : {};
     const p = normalize(state());
     if (r.settlementId && p.settlements.includes(r.settlementId)) {
-      return { profile: p, badge: badgeOf(p), summary: summary(p), alreadyApplied: true, rankUp: false, newBestWin: false };
+      let persisted = !storageBroken;
+      if (storageBroken) {
+        try { localStorage.setItem(KEY, JSON.stringify(p)); memory=p; storageBroken=false; persisted=true; }
+        catch { persisted=false; }
+      }
+      return { profile: p, badge: badgeOf(p), summary: summary(p), persisted, alreadyApplied: true, rankUp: false, newBestWin: false };
     }
     const before = badgeOf(p).tier;
     const win = !!r.win;
@@ -174,12 +181,13 @@ export const Profile = {
       mode: str(r.mode, 16), chapter: int(r.chapter, 0, 99),
       species: str(r.species, 24), difficulty: str(r.difficulty, 16),
       at: Date.now(),
+      ...(r.mode === 'campaign' ? {campaignResult:normalizeCampaignResult(r.campaignResult)} : {}),
     });
     p.recent = p.recent.slice(0, MAX_RECENT);
     if (r.settlementId) p.settlements.push(r.settlementId);
     let persisted = true;
     if (r.settlementId) {
-      try { localStorage.setItem(KEY, JSON.stringify(p)); memory = p; }
+      try { localStorage.setItem(KEY, JSON.stringify(p)); memory = p; storageBroken = false; }
       catch { persisted = false; memory = p; storageBroken = true; }
     } else write(p);
     const after = badgeOf(p);

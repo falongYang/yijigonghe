@@ -705,7 +705,7 @@ function isTextEntry(target) {
   return tag === 'input' || tag === 'textarea' || tag === 'select' || n.isContentEditable === true;
 }
 function onKey(e) {
-  if (isTextEntry(e.target)) return;
+  if (isTextEntry(e.target) || sim.ended) return;
   const k = e.key.toLowerCase();
   if (k === 'shift') game.shift = true;
   if (k === 'escape') {

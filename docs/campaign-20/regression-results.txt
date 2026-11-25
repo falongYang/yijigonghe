@@ -1,0 +1,78 @@
+
+> yijigonghe@0.1.0 test
+> node run-tests.mjs
+
+PASS syntax ai-wells.js
+PASS syntax ant-markings.js
+PASS syntax ants.js
+PASS syntax atlas.js
+PASS syntax audio.js
+PASS syntax battle-identity.js
+PASS syntax battle-report.js
+PASS syntax battle-save.js
+PASS syntax bridge-core.js
+PASS syntax bridge-view.js
+PASS syntax bridge.js
+PASS syntax camera-focus.js
+PASS syntax campaign-objectives.js
+PASS syntax campaign-presentation.js
+PASS syntax compact-hud.js
+PASS syntax data.js
+PASS syntax data_archive.js
+PASS syntax domain-visuals.js
+PASS syntax fx.js
+PASS syntax input-state.js
+PASS syntax locomotion.js
+PASS syntax main.js
+PASS syntax map-art.js
+PASS syntax map-bounds.js
+PASS syntax maps.js
+PASS syntax navigation.js
+PASS syntax operation-guide.js
+PASS syntax profile.js
+PASS syntax rts.js
+PASS syntax scouting.js
+PASS syntax sim.js
+PASS syntax touch.js
+PASS syntax ui.js
+PASS syntax unit-motion.js
+PASS syntax world.js
+PASS audit_imports.mjs
+PASS regression_test.mjs
+PASS test-navigation.mjs
+PASS test-campaign-18.mjs
+PASS test-campaign-19.mjs
+PASS test-campaign-20.mjs
+PASS test-battle-save.mjs
+PASS test-combat.mjs
+PASS test-experience.mjs
+PASS test-profile-integrity.mjs
+PASS test-input-state.mjs
+PASS test-operation-guide.mjs
+PASS test-domain-rules.mjs
+PASS test-ai-build-placement.mjs
+PASS test-ai-wells.mjs
+PASS test-ai-wells-pace.mjs
+PASS probe-r4-wave.mjs
+PASS test-batch14.mjs
+PASS test-batch15.mjs
+PASS test-batch16.mjs
+PASS test-batch17.mjs
+PASS test-batch18.mjs
+PASS test-batch19.mjs
+PASS test-batch20.mjs
+PASS test-batch21.mjs
+PASS test-batch22.mjs
+PASS test-batch23.mjs
+PASS test-batch24.mjs
+PASS test-batch25.mjs
+PASS test-batch26.mjs
+PASS test-batch27.mjs
+PASS test-batch28.mjs
+PASS test-batch29.mjs
+PASS test-batch30.mjs
+PASS test-batch31.mjs
+PASS test-batch32.mjs
+PASS test-batch33.mjs
+
+All checks passed

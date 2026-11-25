@@ -1,7 +1,7 @@
 /* Responsive shell around existing controls; commands retain their original callbacks. */
 export class CompactHUD {
   constructor(ui) {
-    this.ui=ui;this.hud=document.getElementById('hud');this.media=matchMedia('(max-height: 500px)');
+    this.ui=ui;this.hud=document.getElementById('hud');this.media=matchMedia('(max-height: 500px), (max-width: 700px)');
     const box=document.createElement('div');box.id='compact-hud';
     box.innerHTML='<div id="compact-summary"><span id="compact-selection">点选单位或框选编队</span><span id="compact-event"></span><span id="compact-view"></span></div><div id="compact-actions"><button id="compact-command-0"></button><button id="compact-command-1"></button><button id="compact-command-2"></button><button id="compact-detail" aria-controls="sel" aria-expanded="false">详情</button><button id="compact-build" aria-controls="build-panel" aria-expanded="false">建造</button><button id="compact-map" aria-controls="minimap-wrap" aria-expanded="false">地图</button><button id="compact-more" aria-controls="topright" aria-expanded="false">更多</button></div>';
     this.hud.append(box);
@@ -22,7 +22,7 @@ export class CompactHUD {
   }
   locked(){const g=this.ui.game;return !g.running||g.paused||g.tutOpen||!!this.ui.sim.ended;}
   toggle(key){if(this.hud.dataset.compactPanel===key){this.close();return;}this.close(false);this.hud.dataset.compactPanel=key;this.opener=document.getElementById('compact-'+key);this.opener.setAttribute('aria-expanded','true');document.getElementById(this.panels[key]).querySelector('button')?.focus();this.ui.world?.setEdge(0,0,false);if(this.ui.world?.keys)for(const k in this.ui.world.keys)this.ui.world.keys[k]=false;}
-  close(restore=true){const opener=this.opener;delete this.hud.dataset.compactPanel;for(const key of Object.keys(this.panels))document.getElementById('compact-'+key).setAttribute('aria-expanded','false');if(restore&&!['help','pause','era-panel'].some(id=>!document.getElementById(id)?.classList.contains('hidden')))opener?.focus();this.opener=null;}
+  close(restore=true){const opener=this.opener;delete this.hud.dataset.compactPanel;for(const key of Object.keys(this.panels))document.getElementById('compact-'+key).setAttribute('aria-expanded','false');if(restore&&!['help','pause','era-panel','end'].some(id=>!document.getElementById(id)?.classList.contains('hidden')))opener?.focus();this.opener=null;}
   refresh(){
     if(!this.media.matches)return;
     const ui=this.ui,g=ui.game,own=[...ui.sim.selected].map(id=>ui.sim.getUnit(id)).filter(u=>u?.side==='P');
@@ -45,11 +45,13 @@ export class CompactHUD {
     const event=document.querySelector('#log .log-item')?.textContent||'';
     set('compact-event',event);const weather=ui.sim.weather;
     set('compact-event-detail',(event||'暂无战场事件')+(weather?` · 气象：${weather.name}，视野×${weather.visionMul??1}，命中×${weather.hitMul??1}`:''));
-    set('compact-goal',document.getElementById('mission-prog').textContent||'目标：摧毁敌方蚁后巢');
+    const goal=document.getElementById('mission-prog').textContent||'目标：摧毁敌方蚁后巢';
+    set('compact-goal',goal);document.getElementById('compact-goal').title=goal;
+    if(ui.sim.campaignRuntime) {const lines=[...document.querySelectorAll('#mission-prog > div')].map(n=>n.textContent).join(' · ');set('compact-event-detail',lines+' · '+document.getElementById('compact-event-detail').textContent);}
     set('compact-pause',g.paused?'继续':'暂停');
   }
   installDialogFocus(){
-    for(const id of ['help','pause','era-panel']) {
+    for(const id of ['help','pause','era-panel','end']) {
       const dialog=document.getElementById(id);if(!dialog)continue;
       dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');
       let open=false,previous=null;

@@ -1,3 +1,4 @@
+import { campaignRules } from './campaign-objectives.js';
 /* RTS 界面层 v2：三资源栏、四域建造、能力/进化、选中信息、小地图、提示、选种/帮助/结局。
  * 仅负责 DOM 与渲染反馈；游戏指令通过 hooks 回调交给 main.js 执行。
  */
@@ -16,7 +17,8 @@ import { BattlefieldAtlas } from './atlas.js';
 import {unitVisualVisible,DOMAIN_MARKS} from './domain-visuals.js';
 import {CompactHUD} from './compact-hud.js';
 export function costShortfall(resources,cost) { return RES_ORDER.filter(r=>(cost[r]||0)>(resources[r]||0)).map(r=>`${RESOURCES[r].name}${Math.ceil(cost[r]-(resources[r]||0))}`).join('、'); }
-import { timelineHTML, victoryReason } from './battle-report.js';
+import { campaignSnapshot, campaignLines, campaignReason, objectiveLine } from './campaign-presentation.js';
+import { timelineHTML, victoryReason, escapeHTML } from './battle-report.js';
 import { Profile, cleanName, fmtTime, summary } from './profile.js';
 
 const $ = sel => document.querySelector(sel);
@@ -256,7 +258,7 @@ export class UI {
         ? '<div class="cc-rh">最近对局</div>' + p.recent.slice(0, 3).map(r =>
           `<div class="cc-r"><i class="cc-dot ${r.win ? 'win' : 'lose'}"></i>` +
           `<span>${r.win ? '胜' : '负'} · ${r.mode === 'campaign' ? `第${r.chapter + 1}章` : '遭遇战'} · ${r.species || '—'}</span>` +
-          `<b>${fmtTime(r.sec)}</b></div>`).join('')
+          `<b>${fmtTime(r.sec)}</b></div>` + (r.mode === 'campaign' ? `<div class="cc-campaign">${campaignLines(r.campaignResult).map(escapeHTML).join('<br>')}</div>` : '')).join('')
         : '<div class="cc-empty">暂无对局记录 · 打完一局自动写入</div>');
     }
     const chip = document.getElementById('cmd-chip');
@@ -311,10 +313,11 @@ export class UI {
 
   /** 结算写回档案：返回本局是否刷新纪录 / 晋升徽记，供结算页展示。 */
   _recordMatch(s, win, st) {
-    const sig = `${Math.round(Number(s.time) || 0)}|${win}|${Math.round(Number(st && st.kills) || 0)}`;
-    if (this._endRecSig === sig && this._endRec) return this._endRec;
+    const sig = s.settlementId || `${s.battleId}|${s.time}|${win}`;
+    if (this._endRecSig === sig && this._endRec?.persisted !== false && this._endRec) return this._endRec;
     const rec = Profile.record({
       settlementId: s.settlementId,
+      campaignResult: campaignSnapshot(s.campaignRuntime, s.echoFired),
       win,
       seconds: Math.round(Number(s.time) || 0),
       kills: Math.round(Number(st && st.kills) || 0),
@@ -469,11 +472,16 @@ export class UI {
   }
 
   _loadCampaign() {
-    try { return JSON.parse(localStorage.getItem(CAMPAIGN_SAVE_KEY) || '1'); } catch { return 1; }
+    try { const n = Number(localStorage.getItem(CAMPAIGN_SAVE_KEY) || 1); return Number.isFinite(n) ? Math.max(1, Math.min(CAMPAIGN.length, Math.floor(n))) : 1; } catch { return 1; }
   }
   _saveCampaign(unlocked) {
-    this._campaignProgress = Math.max(this._campaignProgress, unlocked);
-    try { localStorage.setItem(CAMPAIGN_SAVE_KEY, String(this._campaignProgress)); } catch { /* ignore */ }
+    try {
+      const raw = Number(localStorage.getItem(CAMPAIGN_SAVE_KEY) || 1);
+      const previous = Number.isSafeInteger(raw) && raw > 0 ? raw : 1;
+      const next = Math.max(previous, this._campaignProgress, unlocked);
+      localStorage.setItem(CAMPAIGN_SAVE_KEY, String(next));
+      this._campaignProgress = Math.min(CAMPAIGN.length, next); return true;
+    } catch { return false; }
   }
 
   // ----------------------------------------------------------- 模式
@@ -506,7 +514,7 @@ export class UI {
         <div class="ch-era">${ERAS[i].name}</div>
         <div class="ch-time">${ch.time}</div>
         <div class="ch-arch" style="color:#${arch.color.toString(16).padStart(6,'0')}">敌·${arch.name}</div>
-        <div class="ch-obj">${ch.objective}</div>
+        <div class="ch-obj">${ch.objective}<br>支线：${escapeHTML(campaignRules(i).optional[0].label)}<br>支线不阻止胜利，不增加奖励</div>
         ${locked ? '<div class="ch-lock">🔒 未解锁</div>' : ''}`;
       if (!locked) card.onclick = () => this.selectChapter(i);
       track.appendChild(card);
@@ -1291,12 +1299,11 @@ export class UI {
     if (s.mode === 'campaign') {
       const ch = CAMPAIGN[s.chapter];
       if (win) {
-        this._saveCampaign(s.chapter + 2);
         const last = s.chapter >= CAMPAIGN.length - 1;
         title = last ? '纪元共振 · 终章胜利' : `第 ${s.chapter + 1} 章「${ERAS[s.chapter].name}」攻克`;
         desc = last
           ? '所有回响在此刻叠合——胜者书写纪元，败者沉入土层。史卷第一次由你的意志书写。'
-          : `你以战争与掠夺碾碎了「${ch.archetype === 'aggressive' ? '掠食' : ch.archetype === 'expansionist' ? '拓殖' : '守城'}型」敌群，下一纪元已解锁。`;
+          : `你以战争与掠夺碾碎了「${ch.archetype === 'aggressive' ? '掠食' : ch.archetype === 'expansionist' ? '拓殖' : '守城'}型」敌群。`;
       } else {
         title = `第 ${s.chapter + 1} 章「${ERAS[s.chapter].name}」失守`;
         desc = '蚁后巢倾覆，失去指挥的工蚁四散奔逃，纪元的故事在此断层。重整旗鼓，再战此章。';
@@ -1308,7 +1315,11 @@ export class UI {
         : '核心被攻破，失去指挥的工蚁四散奔逃，纪元的故事在此断层。';
     }
     $('#end-title').textContent = title;
-    $('#end-desc').textContent = victoryReason(payload, s.objective) + ' ' + (win && payload.objective && payload.objective !== 'destroy' ? '蚁群以另一种方式赢得了这一纪元。' : desc);
+    const campaign = campaignSnapshot(s.campaignRuntime, s.echoFired);
+    $('#end-desc').textContent = (campaignReason(campaign) || victoryReason(payload, s.objective)) + (campaign ? '' : ' ' + (win && payload.objective && payload.objective !== 'destroy' ? '蚁群以另一种方式赢得了这一纪元。' : desc));
+    let goals = document.getElementById('end-campaign');
+    if (!goals) { goals = document.createElement('div'); goals.id = 'end-campaign'; $('#end-desc').after(goals); }
+    goals.innerHTML = campaign ? campaignLines(campaign).map(line => `<p>${escapeHTML(line)}</p>`).join('') : '';
     const highlights = document.getElementById('end-highlights');
     if (highlights) highlights.innerHTML = '<h3>本局高光</h3><ol>' + timelineHTML(typeof s.timelineHighlights === 'function' ? s.timelineHighlights(5).sort((a,b)=>a.at-b.at) : [], true) + '</ol>';
     const st0 = s.stats && s.stats.P;
@@ -1370,16 +1381,22 @@ export class UI {
     // 本机指挥官档案：本局战绩写回 + 新纪录 / 徽记晋升提示
     // 容错：极简上下文（无原型方法）或存储异常时不阻断结算面板，并清掉上一局回执
     const rec = typeof this._recordMatch === 'function' ? this._recordMatch(s, win, st0) : null;
+    const unlockOK = s.mode !== 'campaign' || !win ? true : rec?.persisted === false ? null : this._saveCampaign(s.chapter + 2);
     const ep = document.getElementById('end-profile');
     if (ep) {
       if (!rec) { ep.innerHTML = ''; }
       else {
         const bits = [`<span class="ep-cc">${rec.badge.glyph} ${rec.profile.name}</span>`,
-          `本局已计入档案 · ${rec.summary.games} 局 / 胜率 ${rec.summary.winRate}%`];
+          `${rec.persisted === false ? (s.mode === 'campaign' ? '战绩与目标摘要未持久化' : '战绩未持久化') : (s.mode === 'campaign' ? '战绩与摘要已保存' : '战绩已保存')} · ${rec.summary.games} 局 / 胜率 ${rec.summary.winRate}%`];
         if (Profile.isSessionOnly()) bits.push('本次会话保留，返回菜单可导出');
+        if (s.mode === 'campaign' && win) bits.push(unlockOK === true ? (s.chapter === 5 ? '六章通关记录已保存' : '下一章解锁已保存') : '章节解锁未持久化');
         if (rec.newBestWin) bits.push('<span class="ep-hl">★ 最快取胜新纪录</span>');
         if (rec.rankUp) bits.push(`<span class="ep-hl">✦ 徽记晋升 · ${rec.badge.label}</span>`);
         ep.innerHTML = bits.join('<span class="ep-sep">·</span>');
+        if (rec.persisted === false || unlockOK !== true) {
+          const retry = document.createElement('button'); retry.id = 'end-save-retry'; retry.textContent = '重试保存';
+          retry.onclick = () => this.showEnd(payload); ep.append(retry);
+        }
       }
     }
     $('#end').classList.remove('hidden');
@@ -1428,6 +1445,7 @@ export class UI {
     const era = ERA_NAMES[s.era && s.era.P] || '—';
     return [
       `【蚁纪·共时】战报 · ${win ? '胜利' : '战败'}`,
+      ...(s.campaignRuntime ? [campaignReason(campaignSnapshot(s.campaignRuntime, s.echoFired)), ...campaignLines(campaignSnapshot(s.campaignRuntime, s.echoFired))] : []),
       `模式：${s.mode === 'campaign' ? '战役 第' + (num(s.chapter) + 1) + '章' : '遭遇战'} · 我方纪元：${era} · 难度：${String((s.difficulty && s.difficulty.name) || '标准')}`,
       `战场环境：${String((s.climate && s.climate.name) || '—')}`,
       `总时长：${num(safe.duration || s.time)}s · 实战时长：${num(safe.battleTime)}s`,
@@ -1467,13 +1485,12 @@ export class UI {
     fallback();
   }
 
-  // 作战目标 HUD：非「摧毁」类目标（存活 / 采集 / 占井）会在左上实时显示进度。
-  // 战役与遭遇战 alike 都显示；纯摧毁目标（默认）不显示该条，避免冗余。
+  // 战役读取权威运行态；遭遇战保留原单目标面板。
   showMission() {
     const s = this.sim;
     const m = $('#mission');
     const o = s.objective;
-    if (!o || o.type === 'destroy') { m.classList.add('hidden'); return; }
+    if (!s.campaignRuntime && (!o || o.type === 'destroy')) { m.classList.add('hidden'); return; }
     m.classList.remove('hidden');
     const title = $('#mission-title');
     const badge = $('#enemy-badge');
@@ -1486,7 +1503,7 @@ export class UI {
       title.textContent = '作战目标';
       badge.innerHTML = '';
     }
-    $('#mission-obj').textContent = '目标：' + (o.label || '');
+    $('#mission-obj').textContent = s.campaignRuntime ? '主目标：' + s.campaignRuntime.definitions.main.label + (s.campaignRuntime.source === 'legacy' ? `（旧局原目标：${o.label}）` : '') : '目标：' + (o.label || '');
     this._updateObjective(s);   // 立即渲染首帧进度，避免开局面板空白
     this._updateWeather(s);     // 立即渲染天气 HUD，避免开局面板空白
     this._updateScene(s);       // 立即渲染场景事件横幅（无事件时隐藏）
@@ -1519,6 +1536,12 @@ export class UI {
     const el = document.getElementById('mission-prog');
     if (!el) return;
     const o = s.objective;
+    if (s.campaignRuntime) {
+      const r = campaignSnapshot(s.campaignRuntime, s.echoFired);
+      const legacy = s.campaignRuntime.source === 'legacy' ? [`旧局原目标：${o.label} · ${Math.round((s.objectiveProgress?.().ratio || 0) * 100)}%`] : [];
+      this._setHTML(el, [...legacy, objectiveLine(r.main, '主目标'), ...r.optional.map(d => objectiveLine(d, '支线')), '支线不阻止胜利，不增加奖励'].map(line => `<div>${escapeHTML(line)}</div>`).join(''));
+      return;
+    }
     if (!o || o.type === 'destroy') { this._setHTML(el, ''); return; }
     const pr = (typeof s.objectiveProgress === 'function') ? s.objectiveProgress() : { type: o.type, ratio: 0 };
     let txt = '', sub = '';

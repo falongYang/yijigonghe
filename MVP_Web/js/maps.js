@@ -179,9 +179,9 @@ export const WEATHER_TIMELINE = {
   1: [ { at: 95,  weather: 'wind',      color: 0x9fd8c0, text: '雨收风起，高风扰动远程弹道。' } ],
   2: [ { at: 110, weather: 'clear',     color: 0xffe2a8, text: '劲风渐止，战场视野恢复开阔。' } ],
   3: [ { at: 100, weather: 'rain',      color: 0x8fc4d8, text: '雾散成雨，泽国视野略开而远程略失准。' } ],
-  4: [ { at: 85,  weather: 'storm',     color: 0x6f86c8, text: '雷暴压境：视野与远程命中同时下滑。' },
+  4: [ { at: 85,  weather: 'storm',     color: 0x6f86c8, text: '天气维持风暴：视野与远程命中仍受影响。' },
        { at: 175, weather: 'rain',      color: 0x8fc4d8, text: '风暴过境，余雨未歇。' } ],
-  5: [ { at: 120, weather: 'resonance', color: 0xc7b3ff, text: '地脉回响平息，天气归于基准。' } ],
+  5: [ { at: 120, weather: 'resonance', color: 0xc7b3ff, text: '天气维持共振：视野与命中保持基准。' } ],
 };
 // 时间线写的是「天气 id」(storm/rain/clear…)，而 CLIMATE_WEATHER 以「气候 id」(tide/verdant…)
 // 为键，二者不能混用；这里按对象的 .id 建一次反查表，避免所有阶段静默 fallback 成晴空。

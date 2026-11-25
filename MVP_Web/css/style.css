@@ -913,7 +913,7 @@ button:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focu
 #hud .muted, #sel-body .kv span { color:#c6cfbd; }
 #hud .res-chip,#hud .bbtn b,#hud .bbtn small,#hud #weather-hud span,#hud #weather-hud b { font-size:14px; }
 #sel { max-height:calc(100vh - 380px);overflow-y:auto; }
-@media (max-height:500px) {
+@media (max-height:500px), (max-width:700px) {
   #res { top:0;left:max(8px,env(safe-area-inset-left));height:44px;max-width:calc(100vw - 190px);flex-wrap:nowrap;gap:8px;overflow:visible;align-items:center; }
   #res .res-chip { height:36px;padding:4px 6px;gap:4px;font-size:14px;background:#14201a; }
   #res .res-chip b { font-size:16px; }
@@ -950,4 +950,40 @@ button:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focu
   #log { display:none; }
   #toast { max-width:calc(100vw - 32px);bottom:96px;top:auto;font-size:14px; }
   .pause-inner button,.help-inner button,.ep-inner button { min-width:44px;min-height:44px;margin:4px; }
+}
+
+/* Campaign goals use the same snapshot in the HUD, report and archive. */
+#mission { top:110px;pointer-events:none; max-width:min(520px,45vw); }
+#mission-prog { font-size:12px;line-height:1.5; }
+#end-campaign { text-align:left;padding:12px;border:1px solid #9fe0a044;border-radius:8px;margin:12px auto;max-width:560px;overflow-wrap:anywhere; }
+#end-campaign p { margin:4px 0;line-height:1.6; }
+.cc-campaign { padding:4px 0 12px 14px;font-size:12px;line-height:1.6;color:#c4cdb4;overflow-wrap:anywhere; }
+#end-save-retry { display:block;margin:12px auto;min-height:44px;padding:8px 18px; }
+#end .end-inner { box-sizing:border-box;max-width:94vw;overscroll-behavior:contain;overflow-wrap:anywhere; }
+#end-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width:700px) {
+  #mission { top:80px;max-width:calc(100vw - 24px);width:calc(100vw - 24px);box-sizing:border-box;padding:6px; }
+  #enemy-badge { display:none; }
+  #end-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-height:500px), (max-width:700px) {
+  #compact-goal { white-space:normal;line-height:18px;font-size:12px;overflow-y:auto;pointer-events:auto; }
+}
+
+.ch-obj { display:block;-webkit-line-clamp:unset;max-height:none;overflow:visible; }
+.ch-card { height:auto;min-height:190px; }
+#operation-guide { pointer-events:auto; }
+@media (max-width:700px) and (min-height:501px) {
+  #res { max-width:calc(100vw - 72px);gap:4px; }
+  #res .res-chip { min-width:0;padding:4px; }
+  #res .res-chip:nth-child(n+4) { display:none; }
+  #compact-goal { top:48px;left:8px;right:8px;height:76px;box-sizing:border-box;padding:6px 8px; }
+  #compact-hud { height:148px;grid-template-rows:28px 96px; }
+  #compact-summary { gap:4px; }
+  #compact-event,#compact-view { display:none; }
+  #compact-actions { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:96px;gap:4px; }
+  #compact-actions button,#compact-actions button:nth-child(-n+3) { min-width:0;max-width:none;padding:4px; }
+  #hud[data-compact-panel] #sel,#hud[data-compact-panel] #build-panel,#hud[data-compact-panel] #topright { top:132px;bottom:156px; }
+  #hud[data-compact-panel=map] #minimap-wrap { top:132px; }
+  #toast { bottom:156px; }
 }
