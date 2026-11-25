@@ -3,7 +3,7 @@
  * 经验升级与进化·敌方 AI·资源掠夺·胜负判定。纯逻辑 + 事件，渲染由 world.js 镜像。
  */
 import { SPECIES_BY_ID } from './data.js';
-import { createCampaignRuntime } from './campaign-objectives.js';
+import { createCampaignRuntime, reduceCampaign } from './campaign-objectives.js';
 import { tickWellTactics } from './ai-wells.js';
 import { ScoutingMemory } from './scouting.js';
 import { Navigation } from './navigation.js';
@@ -28,6 +28,10 @@ import { MAP_CLIMATES, getMapClimate, getMapWeather, staticHazardsFor,
   weatherTimelineFor, mapDynamicsFor, dayPhaseAt, decorFor, ambienceFor,
   sceneEventsFor, waterVisualFor, terrainFeaturesFor, elevationPointsFor,
   minimapZonesFor } from './maps.js';
+
+let campaignIdentitySequence = 0;
+const newCampaignIdentity = () => globalThis.crypto?.randomUUID?.()
+  || `campaign-${Date.now().toString(36)}-${++campaignIdentitySequence}`;
 
 const dist = (ax, az, bx, bz) => Math.hypot(ax - bx, az - bz);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -258,6 +262,11 @@ export class Simulation {
     this.mode = mode;
     this.chapter = chapter;
     this.campaignRuntime = mode === 'campaign' ? createCampaignRuntime(chapter) : null;
+    if (this.campaignRuntime) {
+      // Identity has its own source and never consumes either gameplay RNG.
+      this.battleId = newCampaignIdentity();
+      this.settlementId = this.battleId + ':end';
+    }
     this.difficulty = applyDifficulty(difficulty);
     if (mode === 'campaign' && chapter != null) {
       const ch = CAMPAIGN[chapter];
@@ -893,12 +902,12 @@ export class Simulation {
     for (const u of this.units) {
       if (u.side === owner || u.hp <= 0) continue;
       if (dist(u.x, u.z, x, z) <= r + (u.size || 0)) {
-        this._dealDamage({ side: owner }, u, dmg, x, z, true, dtype);
+        this._dealDamage({ side: owner }, u, dmg, x, z, true, dtype, {sourceKind:'ability'});
         // 爆破/俯冲的冲击眩晕：仅对存活单位生效，短促且不改冷却与花费
         if (opts.stun > 0 && u.hp > 0 && u.stunT !== undefined) u.stunT = Math.max(u.stunT, opts.stun);
       }
     }
-    for (const b of this.buildings) { if (b.side === owner || b.state === 'constructing') continue; if (dist(b.x, b.z, x, z) <= r + b.size * 0.5) this._dealDamage({ side: owner }, b, dmg, x, z, true, dtype); }
+    for (const b of this.buildings) { if (b.side === owner || b.state === 'constructing') continue; if (dist(b.x, b.z, x, z) <= r + b.size * 0.5) this._dealDamage({ side: owner }, b, dmg, x, z, true, dtype, {sourceKind:'ability'}); }
   }
 
   /** 给单位挂载状态（供未来事件/命令使用，A 侧唯一入口）。 */
@@ -1230,6 +1239,32 @@ export class Simulation {
     }
   }
 
+  _observeCampaign(fact = {}) {
+    if (!this.campaignRuntime || this.campaignRuntime.terminal) return;
+    const events = reduceCampaign(this.campaignRuntime,{battleId:this.battleId,at:this.time,...fact});
+    if (events.length) {
+      this.battleId ||= newCampaignIdentity();
+      this.settlementId ||= this.battleId + ':end';
+    }
+    for (const {type,...payload} of events) {
+      payload.battleId = this.battleId;
+      if (type === 'campaignSettled') payload.settlementId = this.settlementId;
+      this._emit(type,payload);
+    }
+  }
+
+  _refreshCampaign() {
+    if (!this.campaignRuntime || this.campaignRuntime.terminal) return;
+    this._observeCampaign({metrics:{harvestDelivered:this.stats?.P.harvested || 0,
+      playerEra:this.era.P,resonanceHits:this.stats?.P.resonanceHits || 0,
+      enemyHQDestroyed:this.buildings.some(b=>b.side === 'E' && b.type === 'hq') ? 0 : 1}});
+  }
+
+  _settleCampaign(result, reasonCode) {
+    this._refreshCampaign();
+    this._observeCampaign({terminal:{result,reasonCode,settlementId:this.settlementId}});
+  }
+
   // 巨人回响：战役模式下在设定时间触发一次
   _tickEcho() {
     if (this.echoFired || !this.echo || this.time < this.echo.at) return;
@@ -1238,17 +1273,31 @@ export class Simulation {
     this._log(e.text, 'key');
     this._emit('echo', { type: e.type, text: e.text });
     this._fx('resonance', 0, 8, 0, { color: 0xc7b3ff });
+    let effectSummary;
     if (e.type === 'boon') {
+      effectSummary = {effect:'boon',nodeRefill:this.nodes.reduce((sum,n)=>sum + Math.max(0,n.max-n.amount),0)};
       for (const n of this.nodes) { n.amount = n.max; }
       this._fx('ring', 0, 1, 0, { color: 0x9fe0c8, r: 120 });
     } else if (e.type === 'surge') {
       this.res.P.ph += 40; this.res.P.bio += 120;
+      effectSummary = {effect:'surge',bio:120,ph:40};
       this._fx('ring', PLAYER_BASE.x, 1, PLAYER_BASE.z, { color: 0xffe27f, r: 40 });
     } else if (e.type === 'storm') {
       const spots = [[40, 30], [-45, -25], [10, -40], [-30, 45]];
-      for (const [x, z] of spots) this._addHazard(x, z, 12, 10, 'E', 'acid', 0, 8, 'storm');
+      effectSummary = {effect:'storm',hazards:[]};
+      for (const [i, [x, z]] of spots.entries()) {
+        this._addHazard(x, z, 12, 10, 'E', 'acid', 0, 8, 'storm');
+        if (this.campaignRuntime) {
+          const h = this.hazards[this.hazards.length-1];
+          h.campaignHazardId = `${this.campaignRuntime.definitions.echo.id}.hazard${i+1}`;
+          h.campaignEventId = this.campaignRuntime.definitions.echo.id;
+          effectSummary.hazards.push({id:h.campaignHazardId,x,z});
+        }
+      }
       this._log('酸雨降临：注意躲避随机落点！', 'bad');
     }
+    if (effectSummary) this._observeCampaign({echo:{effectSummary,
+      hqAlive:this.buildings.some(b=>b.side === 'P' && b.type === 'hq' && b.hp>0)}});
   }
 
   /* ----------------------------- 动态战场 ----------------------------- */
@@ -1828,7 +1877,8 @@ export class Simulation {
     }
     if (b.research) {
       b.research.t -= dt;
-      if (b.research.t <= 0) { const side = b.side, newEra = b.research.era; b.research = null; this._applyEra(side, newEra); }
+      if (b.research.t <= 0) { const side = b.side, newEra = b.research.era; b.research = null; this._applyEra(side, newEra);
+        if (side === 'P') this._observeCampaign({era:newEra,metrics:{playerEra:newEra}}); }
     }
     if (b.attack) {
       b.cooldown = Math.max(0, b.cooldown - dt);   // 长期无目标时不让冷却累积成巨大负数
@@ -1975,6 +2025,8 @@ export class Simulation {
       const haulRes = u.carryRes;
       this.gainRes(u.side, haulRes, haul);
       if (this.stats) this.stats[u.side].harvested += haul;
+      if (u.side === 'P') this._observeCampaign({delivery:{entityId:u.id,amount:haul,res:haulRes},
+        metrics:{harvestDelivered:this.stats?.P.harvested || 0}});
       this._fx('ring', d.x, 0.4, d.z, { color: haulRes === 'min' ? 0xc9b07a : 0x9fe0c8 });
       // 卸货入账事件：供 HUD 飘出 "+N 生/矿"，把采集循环做成看得见的收益
       if (u.side === SIDES.PLAYER && haul > 0) {
@@ -2278,12 +2330,17 @@ export class Simulation {
     // 遭遇战 resonance 恒 null → 不进入分支、不额外调用 zoneAt，节奏与基线逐字一致。
     if (unitAtk && this.resonance) {
       const q = this.zoneAt(attacker.x, attacker.z);
-      if (q && q.resonant) { d *= 1 + this.resonance.bonus; if (st) st.resonanceHits++; }
+      if (q && q.resonant) { d *= 1 + this.resonance.bonus; if (st) st.resonanceHits++;
+        if (aSide === 'P') this._observeCampaign({metrics:{resonanceHits:this.stats?.P.resonanceHits || 0}}); }
     }
     // 精炼巢室：全军作战单位 +8% 伤害（双方对等，多座不叠加）。
     if (aSide && this.refined[aSide] && attacker && UNITS[attacker.type] && UNITS[attacker.type].role === 'combat') d *= 1.08;
     const _wasAlive = tgt.hp > 0;
     tgt.hp -= d;
+    if (this.campaignRuntime && _wasAlive && tgt.hp <= 0 && BUILDINGS[tgt.type]) {
+      tgt.campaignFatalSource = {sourceKind:opts.sourceKind || (attacker?.type ? (unitAtk ? 'unit' : 'building') : 'ability'),
+        sourceId:attacker?.id ?? null,sourceSide:aSide,eventId:opts.eventId ?? null};
+    }
     if (d > 0) { this._dmgFlag = true;          // 标记本 tick 发生实战，驱动 battleTime 累计
       // 全局战斗脉冲：每次真实命中累加（供 B 侧镜头震动 / 音乐强度自动映射），纯只读信号。
       this._battlePulse = +clamp(this._battlePulse + 0.035, 0, 1).toFixed(3);
@@ -2484,6 +2541,10 @@ export class Simulation {
       this._cue('buildingDown', b.x, b.z, 1, b.side);
       this._tl('buildingDown', b.x, b.z, { side: b.side,
         text: `${b.side === SIDES.PLAYER ? '我方' : '敌方'}「${BUILDINGS[b.type] ? BUILDINGS[b.type].name : '据点'}」失守` });
+      if (b.type === 'tower') this._observeCampaign({tower:{id:b.id,side:b.side,
+        completed:b.state !== 'constructing',source:b.campaignFatalSource}});
+      if (b.type === 'hq' && b.side === 'P' && b.campaignFatalSource)
+        this._observeCampaign({hqFatalSource:b.campaignFatalSource});
       this._emit('death', { side: b.side, kind: 'building', x: b.x, z: b.z });
       const cost = BUILDINGS[b.type].cost || {};
       const total = (cost.bio || 0) + (cost.min || 0);
@@ -2535,13 +2596,13 @@ export class Simulation {
         for (const u of this.units) {
           if (u.side === h.owner || u.hp <= 0 || !this.isTargetable(u)) continue;
           if (dist(u.x, u.z, h.x, h.z) <= h.r) {
-            this._dealDamage({ side: h.owner }, u, h.dps * 0.25, h.x, h.z, true, h.dtype);
+            this._dealDamage({ side: h.owner }, u, h.dps * 0.25, h.x, h.z, true, h.dtype, {sourceKind:'hazard',eventId:h.campaignEventId || null});
             if (h.slow > 0) { u.buff.spd = Math.min(u.buff.spd, 1 - h.slow); u.buff.t = Math.max(u.buff.t, 0.3); }
           }
         }
         for (const b of this.buildings) {
           if (b.side === h.owner || b.state === 'constructing') continue;
-          if (dist(b.x, b.z, h.x, h.z) <= h.r + b.size * 0.5) this._dealDamage({ side: h.owner }, b, h.dps * 0.25, h.x, h.z, true, h.dtype);
+          if (dist(b.x, b.z, h.x, h.z) <= h.r + b.size * 0.5) this._dealDamage({ side: h.owner }, b, h.dps * 0.25, h.x, h.z, true, h.dtype, {sourceKind:'hazard',eventId:h.campaignEventId || null});
         }
       }
       if (h.t <= 0) this.hazards.splice(i, 1);
@@ -2566,13 +2627,13 @@ export class Simulation {
         if (u.hp <= 0 || !this.isTargetable(u)) continue;
         if (u.domain === 'air') continue;               // 空域单位不触地，免疫地面危害
         if (dist(u.x, u.z, h.x, h.z) <= h.r + (u.size || 1)) {
-          this._dealDamage({ side: neutral }, u, h.dps * step, h.x, h.z, true, dtype);
+          this._dealDamage({ side: neutral }, u, h.dps * step, h.x, h.z, true, dtype, {sourceKind:'terrain'});
           if (dtype === 'acid' && u.corrodeT !== undefined) u.corrodeT = 3;
         }
       }
       for (const b of this.buildings) {
         if (b.hp <= 0 || b.state === 'constructing') continue;
-        if (dist(b.x, b.z, h.x, h.z) <= h.r + b.size * 0.5) this._dealDamage({ side: neutral }, b, h.dps * step, h.x, h.z, true, dtype);
+        if (dist(b.x, b.z, h.x, h.z) <= h.r + b.size * 0.5) this._dealDamage({ side: neutral }, b, h.dps * step, h.x, h.z, true, dtype, {sourceKind:'terrain'});
       }
       if (showFx) this._fx('ring', h.x, 0.4, h.z, { color: h.type === 'lava' ? 0xff7a3a : 0x9fe06a, r: h.r });
     }
@@ -2580,6 +2641,7 @@ export class Simulation {
 
   _checkEnd() {
     if (this.ended) return;
+    this._refreshCampaign();
     const pHQ = this.buildings.find(b => b.side === SIDES.PLAYER && b.type === 'hq');
     const eHQ = this.buildings.find(b => b.side === SIDES.ENEMY && b.type === 'hq');
     const win = (reason) => {
@@ -2587,11 +2649,13 @@ export class Simulation {
       this.ended = 'win';
       this._log(`作战目标达成：${reason}`, 'key');
       this._tl('victory', 0, 0, { side: SIDES.PLAYER, text: reason });
+      this._settleCampaign('win', !eHQ ? 'ENEMY_HQ_DESTROYED' : 'LEGACY_OBJECTIVE_COMPLETED');
       this._emit('end', { type: 'win', mode: this.mode, chapter: this.chapter, objective: this.objective ? this.objective.type : 'destroy', reason });
     };
     // 摧毁敌方蚁后巢永远是最高优先级胜利条件（所有目标共享）
     if (!eHQ) { win('敌方蚁后巢已被摧毁'); return; }
     if (!pHQ) { this.ended = 'lose'; this._tl('defeat', 0, 0, { side: SIDES.PLAYER, text: '我方蚁后巢已被摧毁' });
+      this._settleCampaign('lose','HQ_DESTROYED');
       this._emit('end', { type: 'lose', mode: this.mode, chapter: this.chapter }); return; }
     const o = this.objective;
     if (!o || o.type === 'destroy') return;   // 默认目标：逐字保持原判定

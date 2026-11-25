@@ -124,7 +124,7 @@ function validateState(s) {
     if (example instanceof Uint8Array) { if (!(value instanceof Uint8Array)) fail(); return; }
     if (!value || typeof value !== 'object' || Array.isArray(value)) fail();
     for (const key of Object.keys(example)) {
-      if (key === 'listeners' || key === 'campaignRuntime') continue;
+      if (key === 'listeners' || key === 'campaignRuntime' || key === 'battleId' || key === 'settlementId') continue;
       if (!Object.hasOwn(value,key)) fail();
       shape(value[key],example[key]);
     }

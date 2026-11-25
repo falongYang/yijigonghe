@@ -79,3 +79,77 @@ export function validateCampaignRuntime(runtime, mode, chapter) {
   const ids=runtime.evidence.towerIds;
   if (!Array.isArray(ids) || ids.some(id=>!Number.isSafeInteger(id)||id<=0) || new Set(ids).size!==ids.length || !nullableObject(runtime.evidence.hqFatalSource)) fail();
 }
+
+// Consume absolute counters and committed facts. Repeating a snapshot produces no
+// events; only this reducer advances seq. No effects, rewards or random draws.
+export function reduceCampaign(runtime, fact) {
+  if (!runtime || runtime.terminal) return [];
+  const events = [], { battleId, at } = fact;
+  const emit = (type, payload = {}) => events.push({type,battleId,seq:++runtime.seq,at,
+    chapterId:runtime.chapterId,rulesVersion:runtime.rulesVersion,...payload});
+  const defs = [runtime.definitions.main,...runtime.definitions.optional];
+  const progress = (metric, value) => {
+    if (!Number.isFinite(value) || value < 0) return;
+    for (const d of defs) {
+      const p = runtime.objectives[d.id];
+      if (d.metric !== metric) continue;
+      if (d.role === 'main' && p.status === 'unknown' && value >= d.target) {
+        p.status = 'active'; p.reasonCode = null;
+      }
+      if (!['active','succeeded'].includes(p.status)) continue;
+      if (value > p.value) {
+        p.value = value;
+        emit('objectiveProgress',{objectiveId:d.id,value,target:d.target});
+      }
+      if (p.status === 'active' && p.value >= d.target) {
+        p.status = 'succeeded'; p.reachedAt = at;
+        emit('objectiveSucceeded',{objectiveId:d.id,value:p.value,target:d.target,reachedAt:at});
+      }
+    }
+  };
+  if (fact.tower && runtime.source === 'fresh') {
+    const t = fact.tower;
+    if (t.side === 'E' && t.completed && t.source?.sourceSide === 'P' && t.source.sourceKind !== 'terrain'
+        && !runtime.evidence.towerIds.includes(t.id)) {
+      runtime.evidence.towerIds.push(t.id);
+      emit('enemyTowerDestroyed',{objectiveId:defs.find(d=>d.metric==='enemyTowerDestroyed')?.id,
+        entityId:t.id,source:t.source});
+      progress('enemyTowerDestroyed',runtime.evidence.towerIds.length);
+    }
+  }
+  if (fact.hqFatalSource) runtime.evidence.hqFatalSource = {...fact.hqFatalSource};
+  if (fact.echo && runtime.echo.status !== 'applied' && runtime.echo.status !== 'notReached') {
+    runtime.echo = {status:'applied',appliedAt:at,effectSummary:structuredClone(fact.echo.effectSummary)};
+    emit('campaignEventApplied',{eventId:runtime.definitions.echo.id,effectSummary:structuredClone(runtime.echo.effectSummary)});
+    if (fact.echo.hqAlive) progress('echoObservedHQAlive',1);
+  }
+  if (runtime.source === 'fresh') {
+    if (fact.delivery?.amount > 0) emit('harvestDelivered',{entityId:fact.delivery.entityId,
+      amount:fact.delivery.amount,res:fact.delivery.res,objectiveId:defs.find(d=>d.metric==='harvestDelivered')?.id});
+    if (fact.era !== undefined) emit('playerEraCompleted',{era:fact.era,objectiveId:defs.find(d=>d.metric==='playerEra')?.id});
+  }
+  for (const [metric,value] of Object.entries(fact.metrics || {})) {
+    if (runtime.source === 'fresh' || metric === 'enemyHQDestroyed') progress(metric,value);
+  }
+  if (fact.terminal) {
+    const {result,reasonCode,settlementId} = fact.terminal;
+    for (const d of defs) {
+      const p = runtime.objectives[d.id];
+      if (p.status === 'succeeded') continue;
+      if (p.status === 'unknown' && !(d.role === 'main' && result === 'lose')) {
+        emit('objectiveClosed',{objectiveId:d.id,status:'unknown',reasonCode:'LEGACY_UNTRACKED',value:p.value});
+        continue;
+      }
+      p.status = result === 'lose' ? 'failed' : 'incomplete';
+      p.reasonCode = result === 'lose' ? (d.role === 'main' ? 'HQ_DESTROYED' : 'BATTLE_LOST_BEFORE_TARGET')
+        : runtime.echo.status === 'pending' ? 'EARLY_VICTORY' : 'TARGET_NOT_MET';
+      emit(p.status === 'failed' ? 'objectiveFailed' : 'objectiveClosed',
+        {objectiveId:d.id,status:p.status,reasonCode:p.reasonCode,value:p.value,target:d.target});
+    }
+    if (runtime.echo.status === 'pending') runtime.echo.status = 'notReached';
+    runtime.terminal = {result,reasonCode,at};
+    emit('campaignSettled',{settlementId,terminal:{...runtime.terminal},
+      objectives:structuredClone(runtime.objectives),echo:structuredClone(runtime.echo)});
+  }
+  return events;
+}
