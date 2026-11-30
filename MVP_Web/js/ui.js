@@ -1806,11 +1806,11 @@ export class UI {
       const cls = i === s.era.P ? 'on' : (i < s.era.P ? 'past' : '');
       return `<div class="ep-node ${cls}"><b>${i + 1}</b><span>${e.name}</span></div>`;
     }).join('<span class="ep-arrow">›</span>');
-    // 本纪元可生产（tech <= 当前纪元、作战兵种）
+    // 本纪元可生产（tech <= 当前纪元、战斗/侦察/运输/攻城兵种 — 排除 worker 采集兵）
     const byDomain = { land: [], sea: [], air: [], underground: [] };
     for (const key in UNITS) {
       const u = UNITS[key];
-      if (u.role !== 'combat' || u.tech > s.era.P) continue;
+      if (u.role === 'worker' || u.tech > s.era.P) continue;
       byDomain[u.domain].push(u);
     }
     const dlabel = { land: '陆', sea: '海', air: '空', underground: '地' };

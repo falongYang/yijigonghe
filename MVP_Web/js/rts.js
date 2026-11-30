@@ -943,19 +943,6 @@ const CAMPAIGN_ECHO = [
   { at: 75,  type: 'boon',  text: '巨人回响·共振：全图资源点储量补满。' },
 ];
 
-export const CAMPAIGN = ERAS.map((e, i) => ({
-  no: i,
-  era: i,
-  name: e.name,
-  time: e.years,
-  objective: CAMPAIGN_OBJECTIVES[i],
-  intro: CAMPAIGN_INTROS[i],
-  archetype: ARCHETYPE_ORDER[i % ARCHETYPE_ORDER.length],
-  enemyEra: Math.min(MAX_ERA, i),            // 敌方起始纪元（越后越难）
-  echo: CAMPAIGN_ECHO[i],
-  mechanic: CHAPTER_MECHANICS[i],             // 章节专属机制（含目标变体）
-}));
-
 /* ----------------------------- 章节专属机制 ----------------------------- */
 // 六章差异化的核心玩法机制：每章一个独特机制 + 差异化目标
 // 遭遇战不启用（chapter=null 时 sim 跳过整段）；所有机制只在 campaign 模式生效
@@ -1015,6 +1002,19 @@ export const CHAPTER_MECHANICS = [
     bonusObjective: { type: 'no_tower', label: '不建造任何警戒塔（纯进攻）', requireZero: true, key: 'playerTowersBuilt' },
   },
 ];
+
+export const CAMPAIGN = ERAS.map((e, i) => ({
+  no: i,
+  era: i,
+  name: e.name,
+  time: e.years,
+  objective: CAMPAIGN_OBJECTIVES[i],
+  intro: CAMPAIGN_INTROS[i],
+  archetype: ARCHETYPE_ORDER[i % ARCHETYPE_ORDER.length],
+  enemyEra: Math.min(MAX_ERA, i),            // 敌方起始纪元（越后越难）
+  echo: CAMPAIGN_ECHO[i],
+  mechanic: CHAPTER_MECHANICS[i],             // 章节专属机制（含目标变体）
+}));
 
 export const ECHO_TYPES = {
   boon:  { name: '丰饶', desc: '资源点储量回升' },
