@@ -885,11 +885,13 @@ export class UI {
       setTimeout(() => { if (this.world && this.world.resize) this.world.resize(); }, 180);
     };
     document.addEventListener('fullscreenchange', () => { if (this.world && this.world.resize) this.world.resize(); });
-    // 生产队列：点 × 取消并退还资源（事件委托，避免进度刷新重绘时丢失监听）
+    // 生产队列：点 × 取消并退还资源；点 ↑ 置顶插队（事件委托，避免进度刷新重绘时丢失监听）
     $('#sel-body').addEventListener('click', e => {
+      const b = this.sim.selectedBuilding != null ? this.sim.getBuilding(this.sim.selectedBuilding) : null;
+      const top = e.target.closest('.q-top');
+      if (top) { if (b && this.hooks.onPrioritizeProduce) { this.hooks.onPrioritizeProduce(b.id, +top.dataset.q); this.selSig = ''; } return; }
       const btn = e.target.closest('.q-cancel');
       if (!btn) return;
-      const b = this.sim.selectedBuilding != null ? this.sim.getBuilding(this.sim.selectedBuilding) : null;
       if (b && this.hooks.onCancelProduce) { this.hooks.onCancelProduce(b.id, +btn.dataset.q); this.selSig = ''; }
     });
     $('#btn-help').onclick = () => $('#help').classList.remove('hidden');
@@ -1205,6 +1207,35 @@ export class UI {
         g.beginPath(); g.arc(x1, y1, 2.4, 0, 6.28); g.fill();
       }
       return;
+    }
+  }
+
+  /** 来袭预警：敌方单位逼近我方建筑（阈值内）时，在小地图对应位置绘制红色脉冲点，
+   *   并在顶边画一条脉冲告警条。纯读取 sim 状态，不做任何写入。 */
+  _drawIncomingWarning(g, s, toX, toY, W, H) {
+    const pb = (s.buildings || []).filter(b => b.side === SIDES.PLAYER && b.hp > 0);
+    if (!pb.length) return;
+    const now = performance.now() / 1000;
+    const R2 = 34 * 34;               // 世界距离阈值平方：敌单位进入此范围触发预警
+    let warned = false;
+    for (const e of (s.units || [])) {
+      if (e.side !== SIDES.ENEMY || e.hp <= 0) continue;
+      for (const b of pb) {
+        const dx = e.x - b.x, dz = e.z - b.z;
+        if (dx * dx + dz * dz <= R2) {
+          const pulse = 0.5 + 0.5 * Math.sin(now * 8 + (e.id || 0));
+          g.fillStyle = `rgba(255,80,64,${(0.30 + 0.45 * pulse).toFixed(2)})`;
+          g.beginPath(); g.arc(toX(e.x), toY(e.z), 2.6 + pulse * 2.2, 0, 6.28); g.fill();
+          warned = true;
+          break;
+        }
+      }
+    }
+    if (warned) {
+      const pulse = 0.35 + 0.4 * Math.sin(now * 6);
+      g.fillStyle = `rgba(255,70,54,${pulse.toFixed(2)})`;
+      g.fillRect(0, 0, W, 2);
+      g.fillRect(0, H - 2, W, 2);
     }
   }
 
@@ -2114,8 +2145,9 @@ export class UI {
         ? `<div class="queue-title">生产队列（点 × 取消并退还）</div><div class="queue-list">${b.queue.map((it, i) => {
           const total = UNITS[it.type].build || 1;
           const pct = Math.max(0, Math.min(100, (1 - it.t / total) * 100));
-          return `<div class="queue-item"><span>${UNITS[it.type].name}<small>${Math.max(0, Math.ceil(it.t))}s</small></span>
+          return `<div class="queue-item${i === 0 ? ' producing' : ''}"><span>${UNITS[it.type].name}<small>${Math.max(0, Math.ceil(it.t))}s</small></span>
               <div class="qbar"><i style="width:${pct.toFixed(0)}%"></i></div>
+              ${i > 0 ? `<button class="q-top" data-q="${i}" title="置顶该项（插队优先生产）">↑</button>` : ''}
               <button class="q-cancel" data-q="${i}" title="取消该项并退还资源">×</button></div>`;
         }).join('')}</div>`
         : (BUILDINGS[b.type].produces ? '<div class="muted">暂无生产</div>' : '');
@@ -2760,6 +2792,8 @@ export class UI {
     if (this.intelLayer) this._drawIntelLayer(g, s, toX, toY, W, H);
     // 战术图层（敌军/我军/资源/侦察/指令）：按 mmLayer 叠加
     this._drawMinimapLayer(g, s, toX, toY, W, H);
+    // 来袭预警：敌方单位逼近我方建筑时，小地图对应位置红点脉冲 + 顶边告警条
+    this._drawIncomingWarning(g, s, toX, toY, W, H);
     // 相机视野矩形（比原来的圆更贴近实际可视范围）
     const c = this.world.cam;
     const vw = Math.min(W * 0.96, (c.dist * 0.9) / (2 * HW) * W);
@@ -2909,6 +2943,15 @@ export class UI {
     b.textContent = badge.text;
     b.title = badge.hint;
     host.appendChild(b);
+    // 胜率预测条：由匹配关系折算为本局预估胜率（推荐 62% / 克制 40% / 五五开 50%），仅供参考
+    const rate = badge.cls === 'match-recommend' ? 62 : badge.cls === 'match-counter' ? 40 : 50;
+    const bar = document.createElement('span');
+    bar.className = 'match-rate match-' + (badge.cls.split('-')[1] || 'even');
+    bar.title = `按「专长域 × 敌方性格」习惯对比，预估本局胜率约 ${rate}%（仅供参考）`;
+    const fill = document.createElement('i'); fill.style.width = rate + '%';
+    const em = document.createElement('em'); em.textContent = rate + '%';
+    bar.appendChild(fill); bar.appendChild(em);
+    host.appendChild(bar);
   }
 
   /** 把热力图 / 匹配徽章挂到选种页。只在 showStart() 第一次调用时挂载 DOM，

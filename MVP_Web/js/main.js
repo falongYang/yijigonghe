@@ -40,6 +40,7 @@ function boot() {
       onBuild: type => beginBuild(type),
       onProduce: (bid, tid) => sim.produce(bid, tid),
       onCancelProduce: (bid, i) => sim.cancelProduce(bid, i),
+      onPrioritizeProduce: (bid, i) => sim.prioritizeProduce(bid, i),
       onResearch: bid => sim.research(bid),
       onAbility: key => beginAbility(key),
       onSwitchNearbyUnit: switchNearbyUnit,
@@ -473,6 +474,25 @@ function bindInput() {
     if (e.key === 'Shift') game.shift = false;
   });
   document.addEventListener('mousemove', e => { if (game.box) { game.box.x1 = e.clientX; game.box.y1 = e.clientY; drawBox(); } });
+  // 双击单位/建筑：镜头快速聚焦；双击己方单位自动开启跟随，一步进入追踪视角
+  canvas.addEventListener('dblclick', e => {
+    if (isSyntheticMouse(e) || game.paused || game.glLost) return;
+    const hit = world.pickEntity(e.clientX, e.clientY);
+    if (!hit) return;
+    if (hit.kind === 'unit') {
+      const u = sim.getUnit(hit.id);
+      if (!u) return;
+      world.focus(u.x, u.z);
+      if (u.side === SIDES.PLAYER) {
+        sim.selected.clear(); sim.selectedBuilding = null; sim.selected.add(u.id);
+        world.setFollow(true);
+        ui.toast('镜头追踪该单位（手动移动镜头即退出）');
+      }
+    } else if (hit.kind === 'building') {
+      const b = sim.getBuilding(hit.id);
+      if (b) world.focus(b.x, b.z);
+    }
+  });
 }
 
 /* ------------------------------------------------- 触屏手势的语义落点（B 侧） */
@@ -690,10 +710,24 @@ function finishBox() {
 }
 let boxDiv = null;
 function drawBox() {
-  if (!boxDiv) { boxDiv = document.createElement('div'); boxDiv.id = 'boxsel'; document.body.appendChild(boxDiv); }
+  if (!boxDiv) {
+    boxDiv = document.createElement('div'); boxDiv.id = 'boxsel'; document.body.appendChild(boxDiv);
+  }
   const b = game.box;
   const x = Math.min(b.x0, b.x1), y = Math.min(b.y0, b.y1), w = Math.abs(b.x1 - b.x0), h = Math.abs(b.y1 - b.y0);
-  boxDiv.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:1px solid #7ef0ff;background:rgba(126,240,255,0.12);pointer-events:none;z-index:50;`;
+  // 实时统计框内我方单位数量，跟随鼠标显示，让玩家框选前就知道会选中几只
+  let cnt = 0;
+  if (sim && sim.units) {
+    const x0 = Math.min(b.x0, b.x1), x1 = Math.max(b.x0, b.x1);
+    const y0 = Math.min(b.y0, b.y1), y1 = Math.max(b.y0, b.y1);
+    for (const u of sim.units) {
+      if (u.side !== SIDES.PLAYER || u.hp <= 0) continue;
+      const p = world.worldToScreen(u.x, u.domain === 'air' ? 9 : 4, u.z);
+      if (p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1) cnt++;
+    }
+  }
+  boxDiv.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:1px solid #7ef0ff;background:rgba(126,240,255,0.12);pointer-events:none;z-index:50;display:flex;align-items:flex-end;justify-content:flex-end;padding:3px;font:700 12px/1 ui-monospace,monospace;color:#bff4ff;text-shadow:0 1px 2px #000;`;
+  boxDiv.textContent = cnt > 0 ? String(cnt) : '';
 }
 function clearBox() { if (boxDiv) { boxDiv.remove(); boxDiv = null; } }
 

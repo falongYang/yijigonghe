@@ -878,6 +878,19 @@ export class Simulation {
     return true;
   }
 
+  /** 把生产队列中第 index 项置顶（index>0 才生效）。各项自身进度 t 保留，
+   *   仅交换先后顺序，让玩家能临时插队生产急需单位。 */
+  prioritizeProduce(buildingId, index) {
+    const b = this.getBuilding(buildingId);
+    if (!b || b.side !== SIDES.PLAYER) return false;
+    if (index == null || index <= 0 || index >= b.queue.length) return false;
+    const [item] = b.queue.splice(index, 1);
+    b.queue.unshift(item);
+    this._toast(`已置顶「${UNITS[item.type].name}」到生产队列首位`);
+    this._emit('queue', { id: b.id });
+    return true;
+  }
+
   research(buildingId) {
     const b = this.getBuilding(buildingId);
     if (!b || b.side !== SIDES.PLAYER || b.state !== 'idle' || !BUILDINGS[b.type].research) return false;
