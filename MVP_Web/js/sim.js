@@ -14,7 +14,7 @@ import {
   XP_PER_LEVEL, MAX_LEVEL, LEVEL_HP, LEVEL_DMG, ELITE_HP, ELITE_DMG,
   SPECIALTY, specialtyOf, rtsMods, effectiveUnit, effectiveCost,
   effectiveBuilding, effectiveBuildingCost, researchCost, ERA_NAMES, MAX_ERA, canEngage, pickEnemySpecies, dmgMult,
-  ENEMY_ARCHETYPES, DIFFICULTY, CAMPAIGN, CHAPTER_MECHANICS, applyArchetype, applyDifficulty,
+  ENEMY_ARCHETYPES, DIFFICULTY, CAMPAIGN, CHAPTER_MECHANICS, applyArchetype, applyDifficulty, resolveModifiers,
   getMapConfig, SKIRMISH_MAP, ARCHETYPE_UNITS, UNIT_ANIM,
   UNIT_FEEL, PROJECTILE_SPEC, projectileFor, TARGET_POLICIES,
   IMPACT_SPEC, impactFor, CORPSE_SPEC, corpseFor,
@@ -87,6 +87,7 @@ export class Simulation {
     this.peakPop = { P: 0, E: 0 };
     this.stats = null;   // 战局统计（reset 时初始化）
     this.mode = 'skirmish'; this.chapter = null; this.archetype = null; this.difficulty = null;
+    this.modifiers = resolveModifiers([]);   // 遭遇战对局修饰符（reset 时按 opts.modifiers 重取）
     this.echo = null; this.echoFired = false;
     this.climate = MAP_CLIMATES[0];   // 六章环境规则（reset 时按章节重取）
     this.weather = null;              // 逐章天气（reset 时按章节重取）
@@ -257,7 +258,7 @@ export class Simulation {
   }
 
   reset(playerId, opts = {}) {
-    const { mode = 'skirmish', chapter = null, archetype = null, difficulty = 'normal' } = opts;
+    const { mode = 'skirmish', chapter = null, archetype = null, difficulty = 'normal', modifiers = [] } = opts;
     const enemyId = pickEnemySpecies(playerId);
     this.mode = mode;
     this.chapter = chapter;
@@ -268,6 +269,8 @@ export class Simulation {
       this.settlementId = this.battleId + ':end';
     }
     this.difficulty = applyDifficulty(difficulty);
+    // 修饰符仅遭遇战可选：战役章节有专属机制，不叠加玩家自定义系数。
+    this.modifiers = resolveModifiers(mode === 'campaign' ? [] : modifiers);
     if (mode === 'campaign' && chapter != null) {
       const ch = CAMPAIGN[chapter];
       this.archetype = applyArchetype(ch.archetype);
@@ -428,7 +431,7 @@ export class Simulation {
       // ch2 预设锁定中心高台
       if (mech.id === 'ch2_resonance_lock') this._initRidgeCenter();
     }
-    this._emit('reset', { mode: this.mode, chapter: this.chapter, archetype: this.archetype.id, difficulty: this.difficulty.id });
+    this._emit('reset', { mode: this.mode, chapter: this.chapter, archetype: this.archetype.id, difficulty: this.difficulty.id, modifiers: this.modifiers.active.map(m => m.id) });
     this._updateVision();
   }
 
@@ -2180,7 +2183,8 @@ export class Simulation {
   _tickBuilding(b, dt) {
     if (b.repairGlow > 0) b.repairGlow = Math.max(0, b.repairGlow - dt);   // 维修光效衰减
     if (b.state === 'constructing') {
-      b.buildProg += dt / b.buildTime;
+      // 修饰符「急筑共振」：我方施工提速（敌方保持原节奏）。
+      b.buildProg += dt / b.buildTime * (b.side === SIDES.PLAYER ? (this.modifiers?.build ?? 1) : 1);
       b.hp = Math.max(1, b.maxHp * clamp(b.buildProg, 0, 1) * 0.9);
       if (b.buildProg >= 1) {
         b.state = 'idle'; b.buildProg = 1; b.hp = b.maxHp;
@@ -2207,7 +2211,7 @@ export class Simulation {
       const item = b.queue[0];
       const isWorker = UNITS[item.type].role === 'econ';
       const speedMul = isWorker ? this._workerSpeedMul(b.side) : 1;   // 育幼室多座叠加加速工蚁产能
-      item.t -= dt * speedMul;
+      item.t -= dt * speedMul * (b.side === SIDES.PLAYER ? (this.modifiers?.build ?? 1) : 1);
       if (item.t <= 0) {
         b.queue.shift();
         const a = this._random() * 6.28, r = b.size + 4;
@@ -2223,7 +2227,7 @@ export class Simulation {
       }
     }
     if (b.research) {
-      b.research.t -= dt;
+      b.research.t -= dt * (b.side === SIDES.PLAYER ? (this.modifiers?.build ?? 1) : 1);
       if (b.research.t <= 0) { const side = b.side, newEra = b.research.era; b.research = null; this._applyEra(side, newEra);
         if (side === 'P') this._observeCampaign({era:newEra,metrics:{playerEra:newEra}}); }
     }
@@ -2369,7 +2373,9 @@ export class Simulation {
     } else {
       // 敌方难度经济倍率只作用于采集卸货，避免放大退款、掠夺等入账。
       const ecoMul = u.side === SIDES.ENEMY ? (this.difficulty?.ecoMul ?? 1) : 1;
-      const haul = Math.round(u.carrying * ecoMul);
+      // 修饰符「丰饶潮汐」只放大玩家卸货，与难度 ecoMul 正交。
+      const modMul = u.side === SIDES.PLAYER ? (this.modifiers?.harvest ?? 1) : 1;
+      const haul = Math.round(u.carrying * ecoMul * modMul);
       const haulRes = u.carryRes;
       this.gainRes(u.side, haulRes, haul);
       if (this.stats) this.stats[u.side].harvested += haul;
@@ -2660,7 +2666,7 @@ export class Simulation {
     const st = this.stats && aSide ? this.stats[aSide] : null;
     let d = dmg;
     if (unitAtk) d *= opts.buffDamage ?? (attacker.buff?.dmg || 1);
-    if (aSide) d *= this.aura[aSide].dmg;
+    if (aSide) d *= this.aura[aSide].dmg * (this.modifiers?.damage ?? 1);
     if (tgt.buff) d *= tgt.buff.tank;
     const baseMult = dmgMult(dtype, armor);
     let mult = baseMult;

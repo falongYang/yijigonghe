@@ -915,6 +915,26 @@ export const DIFFICULTY = {
 };
 export const DIFFICULTY_ORDER = ['easy', 'normal', 'hard'];
 
+/* ----------------------------- 遭遇战对局修饰符 ----------------------------- */
+// 开始页可多选的轻量规则开关，只在遭遇战生效。
+// harvest / build 只惠及玩家（自选爽快度），damage 双方同享（交火更快见血）。
+export const SKIRMISH_MODIFIERS = [
+  { id: 'harvest', name: '丰饶潮汐', desc: '我方工蚁卸货 +40%（生物质与矿物同享）', color: '#9fe0c8', harvest: 1.4, build: 1, damage: 1 },
+  { id: 'rapid',   name: '急筑共振', desc: '我方建造、生产、研究速度 +35%', color: '#7fd4ff', harvest: 1, build: 1.35, damage: 1 },
+  { id: 'fierce',  name: '血战回响', desc: '双方全体伤害 +25%，交火更快见血', color: '#ff9d7a', harvest: 1, build: 1, damage: 1.25 },
+];
+/** 把修饰符 id 列表折算成系数与展示用徽章；非法 / 缺省输入一律回落 1.0。 */
+export function resolveModifiers(ids) {
+  const pick = Array.isArray(ids) ? ids : [];
+  const out = { harvest: 1, build: 1, damage: 1, active: [] };
+  for (const m of SKIRMISH_MODIFIERS) {
+    if (!pick.includes(m.id)) continue;
+    out.harvest *= m.harvest; out.build *= m.build; out.damage *= m.damage;
+    out.active.push({ id: m.id, name: m.name, color: m.color });
+  }
+  return out;
+}
+
 /* ----------------------------- 战役章节（六纪元） ----------------------------- */
 // 每章 = 一场战役；玩家从「泥土纪」推进到「共振纪」，敌方性格与起始纪元逐章升级。
 // echo = 巨人回响事件（在 at 秒触发），type 决定效果。

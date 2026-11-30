@@ -21,7 +21,7 @@ const game = {
   pendingPatrol: null,   // 巡逻布点：进行中为 { pts: [{x,z}...] }，落点用绿色 ping 标注
   groups: {},
   nearbySelection: null,
-  box: null, shift: false,
+  box: null, shift: false, boxAdditive: false,
 };
 // 主动能力的地面作用半径（用于落点准星大小）。范围/面积类按实际杀伤半径，
 // 自身增益类用其影响半径；a_resonance 为全局增益，仅作落点特效故给 0。
@@ -54,6 +54,7 @@ function boot() {
           c: String(sim.chapter ?? 0),
           a: sim.archetype.id,
           d: sim.difficulty.id,
+          mods: (sim.modifiers?.active || []).map(x => x.id).join(','),
         });
         history.replaceState(null, "", "#auto?" + q);
         location.reload();
@@ -118,6 +119,7 @@ function boot() {
         chapter: +(q.get('c') || 0),
         archetype: q.get('a') || null,
         difficulty: q.get('d') || 'normal',
+        modifiers: (q.get('mods') || '').split(',').filter(Boolean),
       };
       setTimeout(() => startGame(sp, sel), 150);
     }
@@ -184,9 +186,10 @@ function startGame(spId, sel = {}) {
   catch(error) { showBootError(error); }
 }
 function prepareBattle(spId, sel = {}) {
-  const { mode = 'skirmish', chapter = 0, archetype = null, difficulty = 'normal' } = sel;
+  const { mode = 'skirmish', chapter = 0, archetype = null, difficulty = 'normal', modifiers = [] } = sel;
   resetTransientInput(game, world, world.canvas);
   clearPendingAction(game, world, ui);
+  world.setHover(null); game._hoverAt = 0;
   ui.disarmMinimapOrder?.();
   document.getElementById('help')?.classList.add('hidden');
   document.getElementById('end')?.classList.add('hidden');
@@ -195,7 +198,7 @@ function prepareBattle(spId, sel = {}) {
   game.nearbySelection = null;
   lastPick = { t: 0, id: null };
   if (!sel.restored) {
-    sim.reset(spId, { mode, chapter, archetype, difficulty });
+    sim.reset(spId, { mode, chapter, archetype, difficulty, modifiers });
     sim.battleId = createBattleId();
     sim.settlementId = sim.battleId + ':end';
   }
@@ -384,7 +387,7 @@ function bindInput() {
     }
     // Alt + 左键：在地面放置战术标记（小地图同步显示，3.2s 后消失）
     if (button === 0 && e.altKey) { placePing(e.clientX, e.clientY); return; }
-    if (button === 0 && game.shift) { game.box = { x0: e.clientX, y0: e.clientY, x1: e.clientX, y1: e.clientY }; return; }
+    if (button === 0 && game.shift) { game.box = { x0: e.clientX, y0: e.clientY, x1: e.clientX, y1: e.clientY }; game.boxAdditive = true; return; }
     if (button === 0 || button === 2) pendingClick = { x: e.clientX, y: e.clientY, button };
   });
   // 拖拽监听挂在 window：鼠标滑出画布（滑到 HUD 上）时仍能连续跟手平移。
@@ -427,15 +430,32 @@ function bindInput() {
       const t = q ? TERRAIN[q.type] : null;
       ui.setTerrainHint(t ? `${t.name} · ${t.desc}` : '平地 · 无地形修正');
     }
+    // 悬停高亮：90ms 节流拾取，只在自由观察时生效（拖拽 / 建造 / 能力瞄准由各自光标预览接管）
+    if (game.running && !game.paused && !game.tutOpen && !down && !game.pendingBuild && !game.pendingAbility) {
+      const nowT = performance.now();
+      if (nowT - (game._hoverAt || 0) > 90) {
+        game._hoverAt = nowT;
+        world.setHover(world.pickEntity(e.clientX, e.clientY, 14), sim);
+      }
+    } else {
+      world.setHover(null);
+    }
     if (down && button === 1) {
       const dx = e.movementX || 0, dy = e.movementY || 0;
       world.rotate(dx, dy);
     }
     if (down && game.box) { game.box.x1 = e.clientX; game.box.y1 = e.clientY; drawBox(); }
   });
-  canvas.addEventListener('mouseleave', () => { world.setEdge(0, 0, false); ui.setTerrainHint(''); });
+  canvas.addEventListener('mouseleave', () => { world.setEdge(0, 0, false); ui.setTerrainHint(''); world.setHover(null); });
   window.addEventListener('mouseup', e => {
-    if (game.box) { finishBox(); game.box = null; clearBox(); }
+    if (game.box) {
+      const b = game.box;
+      const moved = Math.hypot(b.x1 - b.x0, b.y1 - b.y0);
+      // Shift 轻点（几乎无位移）= 加选/减选单只；Shift 拖框 = 把框内单位并入现有选择
+      if (game.boxAdditive && moved < 4) pickAt(b.x1, b.y1, true);
+      else finishBox(!!game.boxAdditive);
+      game.box = null; game.boxAdditive = false; clearBox();
+    }
     if (dragging) {
       dragging = false;
       world.setDragPan(false);
@@ -544,7 +564,7 @@ function closeTopOverlay() {
 }
 
 let lastPick = { t: 0, id: null };
-function pickAt(x, y) {
+function pickAt(x, y, additive = false) {
   const nearbyIds = [];
   game.nearbySelection = null;
   const hit = world.pickEntity(x, y, isTouchActive() ? 24 : 12, nearbyIds);
@@ -552,7 +572,17 @@ function pickAt(x, y) {
   let keepPick = null;
   if (hit && hit.kind === 'unit') {
     const u = sim.getUnit(hit.id);
-    if (u && u.side === SIDES.PLAYER) { sim.selected.clear(); sim.selected.add(u.id); sim.selectedBuilding = null; Sound.play('select'); }
+    if (u && u.side === SIDES.PLAYER) {
+      sim.selectedBuilding = null;
+      if (additive) {
+        // Shift 加选：已选则取消、未选则加入；不改建筑选择，也不触发双击全选
+        if (sim.selected.has(u.id)) sim.selected.delete(u.id); else sim.selected.add(u.id);
+        Sound.play('select');
+        lastPick = { t: 0, id: null };
+        return;
+      }
+      sim.selected.clear(); sim.selected.add(u.id); Sound.play('select');
+    }
     else if (u) { sim.selected.clear(); sim.selected.add(u.id); sim.selectedBuilding = null; }
     // 双击己方单位 → 全图选中同兵种，便于成批调度
     if (u && u.side === SIDES.PLAYER && lastPick.id === u.id && now - lastPick.t < 340) {
@@ -696,7 +726,7 @@ function placeBuild(x, y) {
   }
   if (sim.startBuild(game.pendingBuild, g.x, g.z)) { game.pendingBuild = null; world.hideCursor(); ui.setBuildHint(''); }
 }
-function finishBox() {
+function finishBox(additive = false) {
   const ids = [];
   for (const u of sim.units) {
     if (u.side !== SIDES.PLAYER) continue;
@@ -704,7 +734,8 @@ function finishBox() {
     const b = game.box;
     if (p.x >= Math.min(b.x0, b.x1) && p.x <= Math.max(b.x0, b.x1) && p.y >= Math.min(b.y0, b.y1) && p.y <= Math.max(b.y0, b.y1)) ids.push(u.id);
   }
-  sim.selected.clear(); sim.selectedBuilding = null;
+  if (!additive) sim.selected.clear();
+  sim.selectedBuilding = null;
   ids.forEach(id => sim.selected.add(id));
   if (!ids.length) sim.selectedBuilding = null;
 }
@@ -726,8 +757,10 @@ function drawBox() {
       if (p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1) cnt++;
     }
   }
-  boxDiv.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:1px solid #7ef0ff;background:rgba(126,240,255,0.12);pointer-events:none;z-index:50;display:flex;align-items:flex-end;justify-content:flex-end;padding:3px;font:700 12px/1 ui-monospace,monospace;color:#bff4ff;text-shadow:0 1px 2px #000;`;
-  boxDiv.textContent = cnt > 0 ? String(cnt) : '';
+  const add = !!game.boxAdditive;
+  boxDiv.classList.toggle('additive', add);
+  boxDiv.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:1px ${add ? 'dashed' : 'solid'} ${add ? '#ffd27f' : '#7ef0ff'};background:${add ? 'rgba(255,210,127,0.10)' : 'rgba(126,240,255,0.12)'};pointer-events:none;z-index:50;display:flex;align-items:flex-end;justify-content:flex-end;padding:3px;font:700 12px/1 ui-monospace,monospace;color:${add ? '#ffe6b0' : '#bff4ff'};text-shadow:0 1px 2px #000;`;
+  boxDiv.textContent = cnt > 0 ? (add ? `追加 ${cnt}` : String(cnt)) : (add ? '追加框选' : '');
 }
 function clearBox() { if (boxDiv) { boxDiv.remove(); boxDiv = null; } }
 
@@ -994,6 +1027,7 @@ function gotoMenu() {
   world.setFollow(false);
   world.setEdge(0, 0, false);
   world.hideCursor();
+  world.setHover(null);
   ui.showPause(false);
   ui.setBuildHint('');
   ui.setTerrainHint('');

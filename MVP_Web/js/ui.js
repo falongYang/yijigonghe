@@ -8,7 +8,7 @@ import {
   effectiveUnit, effectiveCost, effectiveBuildingCost, researchCost, RESOURCES, RES_ORDER, specialtyOf, DOMAINS,
   DETECTION, combatTags, WEAPONS, ARMOR_MULT, XP_PER_LEVEL, MAX_LEVEL,
   ENEMY_ARCHETYPES, DIFFICULTY, CAMPAIGN, DIFFICULTY_ORDER, CAMPAIGN_SAVE_KEY,
-  TERRAIN, HALF_W, HALF_H, mapZones, mapWells, terrainNoise,
+  TERRAIN, HALF_W, HALF_H, mapZones, mapWells, terrainNoise, SKIRMISH_MODIFIERS,
 } from './rts.js';
 import { SIDES, UNIT_INTENT } from './rts.js';
 import { Sound } from './audio.js';
@@ -18,7 +18,7 @@ import {unitVisualVisible,DOMAIN_MARKS} from './domain-visuals.js';
 import {CompactHUD} from './compact-hud.js';
 export function costShortfall(resources,cost) { return RES_ORDER.filter(r=>(cost[r]||0)>(resources[r]||0)).map(r=>`${RESOURCES[r].name}${Math.ceil(cost[r]-(resources[r]||0))}`).join('、'); }
 import { campaignSnapshot, campaignLines, campaignReason, objectiveLine } from './campaign-presentation.js';
-import { timelineHTML, victoryReason, escapeHTML } from './battle-report.js';
+import { timelineHTML, timelineOverviewHTML, victoryReason, escapeHTML } from './battle-report.js';
 import { Profile, cleanName, fmtTime, summary } from './profile.js';
 
 const $ = sel => document.querySelector(sel);
@@ -40,7 +40,7 @@ export class UI {
     this.hooks = hooks;
     this.selSig = '';
     this._unitKey = null;
-    this.sel = { mode: 'skirmish', chapter: 0, difficulty: 'normal', archetype: 'aggressive' };
+    this.sel = { mode: 'skirmish', chapter: 0, difficulty: 'normal', archetype: 'aggressive', modifiers: [] };
     this._campaignProgress = this._loadCampaign();
     this._grpSig = '';
     this._dmgLayer = document.getElementById('dmg-layer');
@@ -60,6 +60,7 @@ export class UI {
     this._buildChapters();
     this._buildDifficulty();
     this._buildArchTabs();
+    this._buildModTabs();
     this._buildButtons();
     this._wire();
     this._buildDomainHelp();
@@ -493,10 +494,51 @@ export class UI {
         this.sel.mode = t.dataset.mode;
         $('#campaign-opts').classList.toggle('hidden', this.sel.mode !== 'campaign');
         $('#arch-opts').classList.toggle('hidden', this.sel.mode !== 'skirmish');
+        $('#mod-opts').classList.toggle('hidden', this.sel.mode !== 'skirmish');
         if (this.sel.mode === 'campaign') this.centerChapterCarousel();
         this._refreshStartBtn();
       };
     });
+    // 首屏同步：默认遭遇战，性格与修饰符面板应与模式一致（此前只在点击模式页签后才显隐）
+    $('#arch-opts').classList.toggle('hidden', this.sel.mode !== 'skirmish');
+    $('#mod-opts').classList.toggle('hidden', this.sel.mode !== 'skirmish');
+  }
+
+  // 对局修饰符（仅遭遇战，可多选）：按钮由 SKIRMISH_MODIFIERS 生成，避免文案两处维护。
+  _buildModTabs() {
+    const wrap = $('#mod-tabs');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    for (const m of SKIRMISH_MODIFIERS) {
+      const b = el('button', 'modtab');
+      b.dataset.mod = m.id;
+      b.textContent = m.name;
+      b.title = m.desc;
+      b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => {
+        const on = !this.sel.modifiers.includes(m.id);
+        this.sel.modifiers = on ? [...this.sel.modifiers, m.id] : this.sel.modifiers.filter(id => id !== m.id);
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+        const hint = $('#mod-hint');
+        if (hint) {
+          const names = this.sel.modifiers.map(id => SKIRMISH_MODIFIERS.find(x => x.id === id)?.name).filter(Boolean);
+          hint.textContent = names.length ? `已启用 ${names.length} 项：${names.join(' · ')}` : '不选则按标准规则开局';
+        }
+        Sound.play('select');
+      };
+      wrap.appendChild(b);
+    }
+  }
+
+  /** 战场 HUD 修饰符徽章：只在启用时显示，悬停可看完整说明。 */
+  _updateModBadges(s) {
+    const box = document.getElementById('mod-badges');
+    if (!box) return;
+    const active = (s.modifiers && s.modifiers.active) || [];
+    const html = active.map(m => `<span class="mod-badge" style="color:${m.color}" title="${SKIRMISH_MODIFIERS.find(x => x.id === m.id)?.desc || ''}">${m.name}</span>`).join('');
+    if (box._yjHTML !== html) { box._yjHTML = html; box.innerHTML = html; }
+    box.classList.toggle('hidden', !active.length);
   }
 
   // ----------------------------------------------------------- 战役章节（封面流轮播，参照蚁种选种）
@@ -1507,6 +1549,9 @@ export class UI {
     this._battleReportText = this._buildBattleText(s, win, st0, bs);
     const chartBox = document.getElementById('end-chart');
     if (chartBox) this._setHTML(chartBox, this._battleChart(bs, st0, s));
+    // 战局时间线总览：整局事件按真实时长摊到一条时间轴，补足「列表能看到顺序、看不到节奏」的盲区
+    const tlBox = document.getElementById('end-timeline');
+    if (tlBox) this._setHTML(tlBox, timelineOverviewHTML(s.timeline || [], s.time));
     $('#end-stats').innerHTML = `
       <div><span>模式</span><b>${s.mode === 'campaign' ? '战役·第' + (s.chapter + 1) + '章' : '遭遇战'}</b></div>
       <div><span>我方纪元</span><b>${ERA_NAMES[s.era.P]}</b></div>
@@ -1994,6 +2039,7 @@ export class UI {
     this._setText($('#res-era'), s.era.P + 1);
     this._setText($('#res-era-name'), ERAS[s.era.P].name);
     this.setWellStatus(s.wells);
+    this._updateModBadges(s);
     const perf = $('#res-fps');
     if (perf && this.world) {
       const txt = `${this.world.fps}fps · ${this.world.qualityLabel}`;

@@ -47,6 +47,13 @@
         <button class="atab" data-arch="defensive">守城型</button>
       </div>
 
+      <!-- 对局修饰符（仅遭遇战，可多选；按钮由 SKIRMISH_MODIFIERS 生成） -->
+      <div id="mod-opts" class="hidden">
+        <span class="opt-label">对局修饰（可多选）：</span>
+        <div id="mod-tabs" class="mod-tabs"></div>
+        <span id="mod-hint" class="opt-hint">不选则按标准规则开局</span>
+      </div>
+
       <!-- 战役章节（封面流轮播，参照蚁种选种） -->
       <div id="campaign-opts" class="hidden">
         <p class="opt-label">选择章节（沿六纪元推进，逐章解锁）：</p>
@@ -122,6 +129,8 @@
       <div class="res-chip perf" title="实时帧率与自动画质档位"><span id="res-fps">60fps · 精细</span></div>
       <div class="res-chip clock" id="res-clock" title="战场时段 · 昼夜循环"><span id="clock-icon">☀</span><b id="clock-name">白昼</b></div>
     </div>
+    <!-- 对局修饰符徽章：仅在启用时显示，让玩家随时知道本局规则被改写过 -->
+    <div id="mod-badges" class="hidden"></div>
 
     <!-- 战役目标 / 敌方性格 -->
     <div id="mission" class="hidden">
@@ -330,6 +339,7 @@
       <p id="end-desc"></p>
       <div id="end-profile" class="end-profile"></div>
       <div id="end-chart"></div>
+      <div id="end-timeline"></div>
       <section id="end-highlights" aria-label="本局高光"></section>
       <div id="end-stats"></div>
       <div class="end-btns">

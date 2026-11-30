@@ -1203,11 +1203,51 @@ export class World {
     this.barBgGeo = new THREE.PlaneGeometry(3.0, 0.42);
     this.barFillGeo = new THREE.PlaneGeometry(3.0, 0.42);
     this.ringGeo = new THREE.RingGeometry(2.4, 3.0, 32);
+    // 悬停高亮环：贴地、关闭深度测试以保证不被单位/建筑遮挡；位置与颜色在 _updateHover 中更新
+    this.hoverRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.82, 1, 40),
+      new THREE.MeshBasicMaterial({ color: 0x7ef0c8, transparent: true, opacity: 0.7, side: THREE.DoubleSide, depthTest: false, depthWrite: false }),
+    );
+    this.hoverRing.rotation.x = -Math.PI / 2;
+    this.hoverRing.renderOrder = 5;
+    this.hoverRing.visible = false;
+    this.scene.add(this.hoverRing);
+    this.hoverTarget = null;
     this.factionGeos = { friendly: buildFactionRing(), enemy: buildFactionRing(true) };
     this.domainGeos = Object.fromEntries(['land','air','sea','underground'].flatMap(domain=>[false,true].map(enemy=>[`${domain}|${enemy}`,buildDomainRing(enemy,domain)])));
     const sign=new THREE.Shape([new THREE.Vector2(-.18,.8),new THREE.Vector2(.18,.8),new THREE.Vector2(.1,-.2),new THREE.Vector2(-.1,-.2)]);
     const dot=new THREE.Shape([new THREE.Vector2(-.16,-.4),new THREE.Vector2(.16,-.4),new THREE.Vector2(.16,-.7),new THREE.Vector2(-.16,-.7)]);
     this.revealGeo=new THREE.ShapeGeometry([sign,dot]);
+  }
+
+  /** 悬停目标（只读表现）：由 main.js 在节流拾取后写入，null 表示清除。 */
+  setHover(hit, sim = null) {
+    if (!hit || (hit.kind !== 'unit' && hit.kind !== 'building')) { this.hoverTarget = null; return; }
+    this.hoverTarget = { kind: hit.kind, id: hit.id };
+    this._hoverSim = sim;
+  }
+
+  /** 每帧把悬停环贴到目标脚底：己方青绿 / 敌方橙红，半径按单位体型或建筑尺寸，透明度呼吸。 */
+  _updateHover() {
+    const ring = this.hoverRing;
+    if (!ring) return;
+    const t = this.hoverTarget, sim = this._hoverSim;
+    if (!t || !sim) { ring.visible = false; return; }
+    let x, z, r, side;
+    if (t.kind === 'unit') {
+      const u = sim.getUnit(t.id);
+      if (!u || !unitVisualVisible(u)) { ring.visible = false; return; }
+      x = u.x; z = u.z; r = (RING_R[u.caste] || 2.6) * 1.02; side = u.side;
+    } else {
+      const b = sim.getBuilding(t.id);
+      if (!b) { ring.visible = false; return; }
+      x = b.x; z = b.z; r = (BUILDINGS[b.type]?.size || 5) * 0.78; side = b.side;
+    }
+    ring.visible = true;
+    ring.position.set(x, this._groundY(x, z) + 0.10, z);
+    ring.scale.setScalar(r);
+    ring.material.color.setHex(side === SIDES.PLAYER ? 0x7ef0c8 : 0xff8a6a);
+    ring.material.opacity = 0.55 + 0.25 * (0.5 + 0.5 * Math.sin(this.time * 4));
   }
 
   // ---------------------------------------------------------------- 品种/纪元
@@ -3321,6 +3361,8 @@ export class World {
     this._camFocusT = null;     // 换局清掉上一局未走完的聚焦缓动
     this.hideCursor();
     this.setEdge(0, 0, false);
+    this.hoverTarget = null;
+    if (this.hoverRing) this.hoverRing.visible = false;
     this._eraFade = null;   // 换局时取消未完成的纪元渐变
   }
 
@@ -3799,6 +3841,7 @@ export class World {
     this._tickWeatherFx(dt);        // 天气雾化 / 降水叠加（每帧在昼夜之后平滑过渡，读 A 侧 sim.weather 只读）
     this._updateAmbient(dt);
     this._updateFx();
+    this._updateHover();      // 悬停高亮环（只读表现，暂停时随帧冻结）
     this._updateDying(dt);     // 单位死亡倒地演出（独立于 sim 推进，暂停时随帧冻结）
     this.renderer.render(this.scene, this.camera);
     if (dt > 0) this._trackPerf();   // 暂停冻结时不参与帧率统计
