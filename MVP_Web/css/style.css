@@ -339,6 +339,13 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #11130d; f
 #mission-prog .mp-row small { color: #9fe06a; font-size: 11px; }
 #mission-prog .mp-bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; margin-top: 4px; }
 #mission-prog .mp-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#7ef0a0,#ffd27f); transition: width .25s linear; }
+/* 章节专属机制状态条 */
+#mission-prog .mp-mech-row { font-size: 11.5px; color: #cdd8b8; margin-bottom: 4px; padding: 3px 8px; background: rgba(14,20,10,.42); border-radius: 6px; border: 1px solid rgba(255,255,255,.08); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#mission-prog .mp-mech-row .mp-mech { font-weight: 700; letter-spacing: .5px; }
+#mission-prog .mp-mech-row .mp-warn { color: #ff9a5a; font-weight: 700; }
+#mission-prog .mp-mech-row small { color: #9fe06a; font-size: 11px; opacity: .85; }
+#mission-prog .mp-mech-row .mp-bonus { color: #7fd0e0; font-size: 10.5px; padding: 1px 6px; border-radius: 4px; background: rgba(127,208,224,.12); }
+#mission-prog .mp-mech-row .mp-bonus-done { color: #7ef0a0; font-size: 10.5px; padding: 1px 6px; border-radius: 4px; background: rgba(126,240,160,.15); }
 /* 经济/状态浮标：精炼巢室 + 资源贸易次数，战斗进行中常驻于资源栏下方 */
 #econ-status { position: fixed; top: 52px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 6; }
 #econ-status .es-chip { font-size: 11px; padding: 3px 9px; border-radius: 20px; background: rgba(14,20,10,.82); border: 1px solid rgba(255,210,127,.3); color: #ffd27f; letter-spacing: .5px; }

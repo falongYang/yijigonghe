@@ -1536,13 +1536,41 @@ export class UI {
     const el = document.getElementById('mission-prog');
     if (!el) return;
     const o = s.objective;
+    // 章节机制状态（六章差异化专属机制，只读 chapterInfo）
+    let mechHtml = '';
+    if (typeof s.chapterInfo === 'function') {
+      const ci = s.chapterInfo();
+      if (ci) {
+        let mRow = `<div class="mp-mech-row"><span class="mp-mech" style="color:#${ci.color.toString(16).padStart(6,'0')}">◈ ${ci.label}</span>`;
+        if (ci.id === 'ch0_sandstorm') {
+          if (ci.active) mRow += `<b class="mp-warn">⚠ 沙尘风暴中 · 剩余 ${ci.remaining.toFixed(1)}s</b>`;
+          else mRow += `<small>下次风暴倒计时 ${Math.max(0, ci.interval).toFixed(0)}s</small>`;
+        } else if (ci.id === 'ch1_fungus') {
+          mRow += `<small>菌圃产能 ${Math.round(ci.fungusProgress * 100)}%</small>`;
+        } else if (ci.id === 'ch2_resonance_lock') {
+          mRow += `<small>高台占领进度 ${Math.round((ci.ridgeProgress || 0) * 100)}%</small>`;
+        } else if (ci.id === 'ch3_bridge') {
+          mRow += `<small>浮桥标记 ${ci.bridgeMarkers || 0} 个</small>`;
+        } else if (ci.id === 'ch4_tide') {
+          if (ci.tideFlooded) mRow += `<b class="mp-warn">⚠ 潮汐淹没中 · 信息素井不可占领</b>`;
+          else mRow += `<small>下次大潮倒计时 ${Math.round((1 - (ci.tideProgress || 0)) * 100)}%</small>`;
+        } else if (ci.id === 'ch5_interfere') {
+          mRow += ci.interfered ? `<b style="color:#c7b3ff">◉ 敌方被地脉干扰中</b>` : `<small>下次干扰机会 ${Math.round((1 - (ci.interferenceProgress || 0)) * 100)}%</small>`;
+        }
+        if (ci.bonus && ci.bonus.label) {
+          mRow += ` · <span class="${ci.bonus.done ? 'mp-bonus-done' : 'mp-bonus'}">${ci.bonus.done ? '✓ ' : ''}额外目标：${ci.bonus.label}</span>`;
+        }
+        mRow += '</div>';
+        mechHtml = mRow;
+      }
+    }
     if (s.campaignRuntime) {
       const r = campaignSnapshot(s.campaignRuntime, s.echoFired);
       const legacy = s.campaignRuntime.source === 'legacy' ? [`旧局原目标：${o.label} · ${Math.round((s.objectiveProgress?.().ratio || 0) * 100)}%`] : [];
-      this._setHTML(el, [...legacy, objectiveLine(r.main, '主目标'), ...r.optional.map(d => objectiveLine(d, '支线')), '支线不阻止胜利，不增加奖励'].map(line => `<div>${escapeHTML(line)}</div>`).join(''));
+      this._setHTML(el, mechHtml + [...legacy, objectiveLine(r.main, '主目标'), ...r.optional.map(d => objectiveLine(d, '支线')), '支线不阻止胜利，不增加奖励'].map(line => `<div>${escapeHTML(line)}</div>`).join(''));
       return;
     }
-    if (!o || o.type === 'destroy') { this._setHTML(el, ''); return; }
+    if (!o || o.type === 'destroy') { this._setHTML(el, mechHtml); return; }
     const pr = (typeof s.objectiveProgress === 'function') ? s.objectiveProgress() : { type: o.type, ratio: 0 };
     let txt = '', sub = '';
     if (o.type === 'survive') {
@@ -1555,9 +1583,18 @@ export class UI {
       const holding = (s.wells && s.wells.length > 0 && s.wells.every(w => w.owner === SIDES.PLAYER));
       txt = `占领并守住全部信息素井 · ${Math.floor(o.holdT || 0)}/${o.dominateHold}s`;
       sub = holding ? '守住中…' : '尚未占满全部井';
+    } else if (o.type === 'hold_ridge') {
+      txt = `占住中心高台 · ${Math.round((pr.ratio || 0) * 100)}%`;
+      sub = '敌方也在争夺中';
+    } else if (o.type === 'defend_wells') {
+      const mine = (s.wells || []).filter(w => w.owner === SIDES.PLAYER).length;
+      txt = `守住信息素井 ${mine}/${o.defendWellCount || 2}`;
+    } else if (o.type === 'drive_enemy_berserk') {
+      txt = `让敌方进入狂暴 · ${Math.round((pr.ratio || 0) * 100)}%`;
+      sub = '连续挫败敌方';
     }
     const pct = Math.max(0, Math.min(100, Math.round((pr.ratio || 0) * 100)));
-    this._setHTML(el, `<div class="mp-row"><b>${txt}</b>${sub ? `<small>${sub}</small>` : ''}</div>
+    this._setHTML(el, mechHtml + `<div class="mp-row"><b>${txt}</b>${sub ? `<small>${sub}</small>` : ''}</div>
       <div class="mp-bar"><i style="width:${pct}%"></i></div>`);
   }
 

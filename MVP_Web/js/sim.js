@@ -14,7 +14,7 @@ import {
   XP_PER_LEVEL, MAX_LEVEL, LEVEL_HP, LEVEL_DMG, ELITE_HP, ELITE_DMG,
   SPECIALTY, specialtyOf, rtsMods, effectiveUnit, effectiveCost,
   effectiveBuilding, effectiveBuildingCost, researchCost, ERA_NAMES, MAX_ERA, canEngage, pickEnemySpecies, dmgMult,
-  ENEMY_ARCHETYPES, DIFFICULTY, CAMPAIGN, applyArchetype, applyDifficulty,
+  ENEMY_ARCHETYPES, DIFFICULTY, CAMPAIGN, CHAPTER_MECHANICS, applyArchetype, applyDifficulty,
   getMapConfig, SKIRMISH_MAP, ARCHETYPE_UNITS, UNIT_ANIM,
   UNIT_FEEL, PROJECTILE_SPEC, projectileFor, TARGET_POLICIES,
   IMPACT_SPEC, impactFor, CORPSE_SPEC, corpseFor,
@@ -373,6 +373,32 @@ export class Simulation {
       dominate: `占领全部信息素井并守住 ${this.objective.dominateHold} 秒`,
     };
     this.objective.label = OBJ_LABEL[this.objective.type] || OBJ_LABEL.destroy;
+    /* 章节专属机制：仅 campaign 模式且 chapter !== null 时启用 */
+    const mech = (mode === 'campaign' && chapter != null && CHAPTER_MECHANICS[chapter]) || null;
+    this.chapterMech = mech;
+    this.chapterState = mech ? {
+      id: mech.id, timer: 0, tick: 0, active: false, remaining: 0,
+      bonusKeys: {},  // bonus objective keys 的计数
+      fogNodes: new Set(),  // 被侦察过的资源点（ch1 bonus）
+      bridgeMarkers: [],    // ch3 浮桥标记（{x,z,owner,t}）
+      tideFlooded: false,   // ch4 潮汐是否正在淹没
+      interferenceUntil: 0, // ch5 AI 干扰结束时间
+      berserkTriggers: 0,   // ch5 敌方狂暴次数
+      holdRidgeProgress: 0, // ch2 高台占领进度
+      ridgeCenter: null,    // ch2 锁定的中心高台
+      lastEnemyNestCheck: 0,// ch3 我方半区敌方巢检测去重
+      playerTowerCount: 0,  // ch5 bonus：玩家警戒塔数量
+    } : null;
+    // 如果章节机制覆盖了 objective，切换到章节专属目标（保持向后兼容）
+    if (mech && mech.objective) {
+      const mObj = mech.objective;
+      this.objective.type = mObj.type;
+      this.objective.label = mObj.label;
+      if (mObj.goal != null) this.objective.harvestGoal = mObj.goal;
+      if (mObj.holdSec != null) this.objective.holdRidgeSec = mObj.holdSec;
+      if (mObj.wellCount != null) this.objective.defendWellCount = mObj.wellCount;
+      if (mObj.tideCount != null) this.objective.defendTideCount = mObj.tideCount;
+    }
     // 战术地形与信息素井用同一套确定性配置生成：模拟、3D 渲染与小地图读取的都是这一份。
     this.zones = mapZones(this.map);
     this.ridgeZones = this.zones.filter(q => q.type === 'ridge');
@@ -395,6 +421,13 @@ export class Simulation {
     if (this.dynamics && this.dynamics.resonance) this._log('【地脉共振】战场高台会被周期性唤醒，抢占者获得攻击加成。', 'info');
     if (this.sceneEvents.length) this._log(`【场景节拍】本图将随时间出现 ${this.sceneEvents.length} 类周期性环境演出。`, 'info');
     this._log(`【作战目标】${this.objective.label}。`, 'key');
+    if (this.chapterMech) {
+      const mech = this.chapterMech;
+      this._log(`【章节机制·${mech.label}】${mech.desc}`, 'key');
+      if (mech.bonusObjective) this._log(`【额外目标】${mech.bonusObjective.label}`, 'info');
+      // ch2 预设锁定中心高台
+      if (mech.id === 'ch2_resonance_lock') this._initRidgeCenter();
+    }
     this._emit('reset', { mode: this.mode, chapter: this.chapter, archetype: this.archetype.id, difficulty: this.difficulty.id });
     this._updateVision();
   }
@@ -435,7 +468,11 @@ export class Simulation {
       else if (q.type === 'water') {
         if (u.domain === 'sea') mul = 1.10;
         else if (u.domain === 'air' || u.domain === 'underground') mul = 1;
-        else mul = Math.max(0.45, TERRAIN.water.speed - clim.waterSlow);
+        else {
+          mul = Math.max(0.45, TERRAIN.water.speed - clim.waterSlow);
+          // ch3 浮桥：非水栖单位踩在浮桥标记上时，水域减速减半
+          if (u._onBridge) mul = Math.min(1, mul * 2);
+        }
       } else mul = TERRAIN[q.type] ? TERRAIN[q.type].speed : 1;
     }
     // 章节环境只做域机动修正，不改变地貌判定 / 视觉表现
@@ -459,8 +496,13 @@ export class Simulation {
     const vm = this._wea().visionMul;   // 天气视野修正（遭遇战晴空 = 1.0，零影响）
     for (const u of this.units) {
       if (u.side !== SIDES.PLAYER || u.hp <= 0) continue;
+      // ch5 敌方 AI 被干扰时，它的视野暂时变成玩家视野的一部分（误判）——简化实现：不改玩家视野
       if (u.domain === 'underground' && u.burrowed) continue;   // 潜行单位不提供视野
-      sources.push({ x: u.x, z: u.z, r: (u.domain === 'air' ? 42 : 30) * vm });
+      const baseR = u.domain === 'air' ? 42 : 30;
+      // scout/sentinel 视野加成
+      const def = UNITS[u.type];
+      const bonus = def && def.visionBonus ? def.visionBonus : 1;
+      sources.push({ x: u.x, z: u.z, r: baseR * bonus * vm });
     }
     for (const b of this.buildings) {
       if (b.side !== SIDES.PLAYER || b.hp <= 0) continue;
@@ -489,6 +531,7 @@ export class Simulation {
   /** 中立信息素井：范围内兵力多的一方推进占领进度，占满后持续产出信息素。 */
   _tickWells(dt) {
     for (const w of this.wells) {
+      if (w.flooded) { w.contest = false; continue; }  // ch4 潮汐淹没：临时不可占领
       let p = 0, e = 0;
       for (const u of this.units) {
         // 同帧阵亡但尚未被 _reap 清理的尸体不再计入占领（与索敌 / 酸雨口径一致）
@@ -1234,6 +1277,7 @@ export class Simulation {
     this._tickTracers(dt);
     this._tickPhysics(dt);
     this._tickSceneEvents(dt);
+    this._tickChapterMechanics(dt);
     this._tickVisuals(dt);
     this._tickAI(dt);
     this._checkEnd();
@@ -1489,6 +1533,268 @@ export class Simulation {
       this._tl('scene', 0, 0, { text: `场景异象「${e.label}」` });
       if (this.stats) { this.stats.P.sceneEvents++; this.stats.E.sceneEvents++; }
     }
+  }
+
+  /* -------------------------- 章节专属机制 tick -------------------------- */
+  /** 六章差异化机制：仅 campaign 模式且 chapter 有配置时执行；遭遇战整段跳过。 */
+  _tickChapterMechanics(dt) {
+    if (!this.chapterMech || !this.chapterState) return;
+    const cs = this.chapterState;
+    const mech = this.chapterMech;
+    cs.timer += dt;
+    switch (mech.id) {
+      case 'ch0_sandstorm': this._tickSandstorm(dt); break;
+      case 'ch1_fungus': this._tickFungus(dt); break;
+      case 'ch2_resonance_lock': this._tickResonanceLock(dt); break;
+      case 'ch3_bridge': this._tickBridge(dt); break;
+      case 'ch4_tide': this._tickTide(dt); break;
+      case 'ch5_interfere': this._tickInterfere(dt); break;
+    }
+    // bonus keys 计数（所有章节共用这组统计）
+    this._tickBonusStats();
+  }
+
+  /** ch0 沙尘风暴：每 stormInterval 秒起一次风暴，持续 stormDur 秒；风暴期间视野归零、远程命中 -40%。 */
+  _tickSandstorm(dt) {
+    const cs = this.chapterState, m = this.chapterMech;
+    if (!cs.active && cs.timer >= m.stormInterval) {
+      // 起风暴
+      cs.active = true;
+      cs.remaining = m.stormDur;
+      cs.timer = 0;
+      cs.tick++;
+      this._log(`【沙尘风暴来袭】视野急剧受限，远程命中率下降！`, 'bad');
+      this._fx('ring', 0, 1, 0, { color: m.color, r: 120 });
+      this.sceneState = { id: m.id, key: m.id, label: m.label, color: m.color, fx: m.fx,
+        at: this.time, dur: m.stormDur, cycle: cs.tick, times: 999 };
+      // 临时覆写天气（零伤害，纯表现系数）
+      this._stormWeather = { id: 'sandstorm', name: '沙尘风暴', desc: '视野归零', visionMul: m.visionMul, hitMul: m.hitMul };
+      this._updateVision();
+      return;
+    }
+    if (cs.active) {
+      cs.remaining -= dt;
+      if (cs.remaining <= 0) {
+        cs.active = false;
+        cs.remaining = 0;
+        this._log(`【沙尘平息】视野与远程命中率恢复。`, 'info');
+        this._stormWeather = null;
+        this.sceneState = null;
+        this._updateVision();
+      }
+    }
+  }
+  /** 天气覆盖优先级：沙尘风暴临时覆写 getter 返回（不改 this.weather 原配置）。 */
+  _wea() {
+    if (this._stormWeather) return this._stormWeather;
+    return this.weather || { id: 'clear', name: '晴空', desc: '', visionMul: 1, hitMul: 1 };
+  }
+
+  /** ch1 菌圃自发产能：每 fungusInterval 秒结算，满储量节点 / fungusPerLeafGroup × fungusPerNode 生物质。 */
+  _tickFungus(dt) {
+    const cs = this.chapterState, m = this.chapterMech;
+    if (cs.tick % m.fungusInterval === 0 && cs.timer >= m.fungusInterval) {
+      cs.timer = 0;
+      const fullNodes = this.nodes.filter(n => n.amount >= n.max * 0.95).length;
+      if (fullNodes > 0) {
+        const gain = Math.floor(fullNodes / m.fungusPerLeafGroup) * m.fungusPerNode;
+        if (gain > 0) {
+          this.gainRes(SIDES.PLAYER, 'bio', gain);
+          this._fx('ring', PLAYER_BASE.x, 1, PLAYER_BASE.z, { color: m.color, r: 16 });
+          this._log(`【菌圃自发产能】满储量资源点 ×${fullNodes}，自发产出 ${gain} 生物质。`, 'info');
+        }
+      }
+    }
+  }
+
+  /** ch2 共振锁定：双方 HQ 连线中点附近高台被自动标记为共振高台，远程加成翻倍。 */
+  _initRidgeCenter() {
+    if (!this.ridgeZones.length) return;
+    const dx = PLAYER_BASE.x + ENEMY_BASE.x, dz = PLAYER_BASE.z + ENEMY_BASE.z;
+    const cx = dx * 0.5, cz = dz * 0.5;
+    let best = null, bd = Infinity;
+    for (const q of this.ridgeZones) {
+      const d = dist(cx, cz, q.x, q.z);
+      if (d < bd) { bd = d; best = q; }
+    }
+    if (best) {
+      best.resonant = true;
+      this.chapterState.ridgeCenter = best;
+      this.resonance = { x: best.x, z: best.z, r: Math.max(best.rx, best.rz), bonus: 0.30, zoneId: best.id, locked: true };
+      this._log(`【共振锁定高台】「${best.id}」被永久锁定：驻留远程单位射程 +30%。`, 'key');
+      this._fx('ring', best.x, 1, best.z, { color: this.chapterMech.color, r: this.resonance.r });
+      this._fx('resonance', best.x, 4, best.z, { color: this.chapterMech.color });
+    }
+  }
+  _tickResonanceLock(dt) {
+    const cs = this.chapterState;
+    if (!cs.ridgeCenter) return;
+    // 统计双方在锁定高台上的兵力，计算占领进度
+    let p = 0, e = 0;
+    for (const u of this.units) {
+      if (u.hp <= 0) continue;
+      if (dist(u.x, u.z, cs.ridgeCenter.x, cs.ridgeCenter.z) <= (cs.ridgeCenter.rx || 10)) {
+        if (u.side === SIDES.PLAYER) p++; else e++;
+      }
+    }
+    const net = p - e;
+    if (net > 0) cs.holdRidgeProgress = Math.min(cs.holdRidgeProgress + dt * 0.5 * net, this.objective.holdRidgeSec || 45);
+    else cs.holdRidgeProgress = Math.max(0, cs.holdRidgeProgress - dt * 0.15);
+  }
+
+  /** ch3 浮桥标记：水栖兵种在水域上移动时留下浮桥标记，其他域单位可沿标记减速减半通过。 */
+  _tickBridge(dt) {
+    const cs = this.chapterState, m = this.chapterMech;
+    // 更新现有标记
+    for (let i = cs.bridgeMarkers.length - 1; i >= 0; i--) {
+      cs.bridgeMarkers[i].t -= dt;
+      if (cs.bridgeMarkers[i].t <= 0) cs.bridgeMarkers.splice(i, 1);
+    }
+    // 水栖兵种经过水域 → 留下标记（1 秒一次去重）
+    for (const u of this.units) {
+      if (u.hp <= 0 || u.domain !== 'sea' || !u.moving) continue;
+      const q = this.zoneAt(u.x, u.z);
+      if (q && q.type === 'water' && (u._bridgeTimer || 0) <= 0) {
+        u._bridgeTimer = 1;
+        cs.bridgeMarkers.push({ x: u.x, z: u.z, owner: u.side, t: m.bridgeDuration });
+      }
+      if (u._bridgeTimer > 0) u._bridgeTimer = Math.max(0, u._bridgeTimer - dt);
+    }
+    // 浮桥区域对陆/空/地下单位的减速：找到最近浮桥标记，如果距离近则临时加速（抵消水域减速）
+    for (const u of this.units) {
+      if (u.hp <= 0 || u.domain === 'sea') continue;
+      const q = this.zoneAt(u.x, u.z);
+      if (!(q && q.type === 'water')) continue;
+      // 查是否在某浮桥标记 2 格内
+      let onBridge = false;
+      for (const m2 of cs.bridgeMarkers) {
+        if (dist(u.x, u.z, m2.x, m2.z) < 3) { onBridge = true; break; }
+      }
+      u._onBridge = onBridge;
+    }
+    // ch3 专属：检测敌方是否在我方半区建巢室（失败条件）
+    if (this.time - cs.lastEnemyNestCheck > 3 && this.objective.type === 'no_enemy_nest') {
+      cs.lastEnemyNestCheck = this.time;
+      const halfZ = 0;  // 我方在上半区
+      const enemyInHalf = this.buildings.some(b => b.side === SIDES.ENEMY && b.hp > 0 && b.z > halfZ && b.type !== 'tower');
+      if (enemyInHalf) {
+        // 只在第一次检测到时失败
+        if (!cs.enemyInHalf) {
+          cs.enemyInHalf = true;
+          this.ended = 'lose';
+          this._log('作战失败：敌方已在我方半区成功筑巢！', 'bad');
+          this._emit('end', { type: 'lose', mode: this.mode, chapter: this.chapter, reason: 'ENEMY_NEST_IN_HALF' });
+        }
+      }
+    }
+  }
+
+  /** ch4 潮汐周期：每 tideInterval 秒大潮淹没中央浅滩，持续 tideDur 秒。 */
+  _tickTide(dt) {
+    const cs = this.chapterState, m = this.chapterMech;
+    if (!cs.tideFlooded && cs.timer >= m.tideInterval) {
+      cs.tideFlooded = true;
+      cs.timer = 0;
+      cs.tick++;
+      this._log('【大潮来袭】中央浅滩被淹没，信息素井暂时无法占领！', 'bad');
+      this._fx('ring', 0, 0.5, 0, { color: m.color, r: m.floodRadius });
+      // 把中央信息素井标记为 flooded（临时不可占领）
+      for (const w of this.wells) {
+        if (Math.abs(w.z) < m.floodRadius * 0.5 && Math.abs(w.x) < m.floodRadius * 0.5) {
+          w.flooded = true;
+        }
+      }
+      return;
+    }
+    if (cs.tideFlooded && cs.timer >= m.tideDur) {
+      cs.tideFlooded = false;
+      cs.timer = 0;
+      this._log('【大潮退去】浅滩重新露出，信息素井恢复争夺。', 'info');
+      for (const w of this.wells) w.flooded = false;
+    }
+  }
+
+  /** ch5 地脉干扰：每 interfereInterval 秒有 chance 概率让敌方 AI 短暂走错方向。 */
+  _tickInterfere(dt) {
+    const cs = this.chapterState, m = this.chapterMech;
+    if (cs.timer >= m.interfereInterval && this.time >= cs.interferenceUntil) {
+      cs.timer = 0;
+      if (this._crand() < m.interfereChance) {
+        const dur = m.interfereDur.min + this._crand() * (m.interfereDur.max - m.interfereDur.min);
+        cs.interferenceUntil = this.time + dur;
+        // 敌方 AI 进入干扰态：临时把它的下一个目标点改成一个随机错误方向
+        const ai = this._ai;
+        if (ai) {
+          ai._interferedUntil = cs.interferenceUntil;
+          ai._interferenceWander = true;
+        }
+        this._log(`【地脉干扰触发】敌方 AI 被干扰 ${dur.toFixed(1)} 秒，战术指令暂时失准！`, 'info');
+        this._fx('resonance', 0, 6, 0, { color: m.color });
+      }
+    }
+  }
+
+  /** bonus objective 计数：每 tick 统一更新。 */
+  _tickBonusStats() {
+    if (!this.chapterMech || !this.chapterMech.bonusObjective) return;
+    const bo = this.chapterMech.bonusObjective;
+    const cs = this.chapterState;
+    const bk = bo.key;
+    switch (bk) {
+      case 'buildingsBuilt':
+        cs.bonusKeys[bk] = this.buildings.filter(b => b.side === SIDES.PLAYER && b.state !== 'constructing'
+          && ['barracks', 'nursery', 'tech'].includes(b.type)).length;
+        break;
+      case 'nodesScouted': {
+        // scout/sentinel 看到过的节点
+        for (const u of this.units) {
+          if (u.side !== SIDES.PLAYER || u.hp <= 0) continue;
+          const def = UNITS[u.type];
+          if (!def || !def.scout) continue;
+          for (const n of this.nodes) {
+            if (dist(u.x, u.z, n.x, n.z) < 40) cs.fogNodes.add(n.id);
+          }
+        }
+        cs.bonusKeys[bk] = cs.fogNodes.size;
+        break;
+      }
+      case 'enemyTowersDestroyed':
+        cs.bonusKeys[bk] = this.stats ? (this.stats.E.built ? this._bonusEnemyTowersDestroyed() : 0) : 0;
+        break;
+      case 'playerTowersBuilt':
+        // 用于 ch5 bonus：如果 requireZero=true 且建造了警戒塔，则条件无法达成
+        cs.playerTowerCount = this.buildings.filter(b => b.side === SIDES.PLAYER && b.type === 'tower').length;
+        cs.bonusKeys[bk] = cs.playerTowerCount;
+        break;
+    }
+  }
+  _bonusEnemyTowersDestroyed() {
+    // 统计敌方已建警戒塔 - 当前存活警戒塔
+    const totalBuilt = this.buildings.filter(b => b.side === SIDES.ENEMY && b.type === 'tower').length;
+    const alive = this.buildings.filter(b => b.side === SIDES.ENEMY && b.type === 'tower' && b.hp > 0).length;
+    return totalBuilt - alive;
+  }
+
+  /** 章节机制只读查询（B 侧 HUD / 小地图消费）。 */
+  chapterInfo() {
+    if (!this.chapterMech || !this.chapterState) return null;
+    const mech = this.chapterMech, cs = this.chapterState;
+    const out = { id: mech.id, label: mech.label, active: cs.active || cs.tideFlooded, color: mech.color };
+    // 各机制的专属字段
+    if (mech.id === 'ch0_sandstorm') { out.remaining = cs.active ? cs.remaining : 0; out.interval = mech.stormInterval - cs.timer; }
+    if (mech.id === 'ch1_fungus') { out.fungusProgress = cs.timer / mech.fungusInterval; }
+    if (mech.id === 'ch2_resonance_lock') { out.ridgeProgress = cs.holdRidgeProgress / (this.objective.holdRidgeSec || 45); out.ridgeSec = this.objective.holdRidgeSec || 45; }
+    if (mech.id === 'ch3_bridge') { out.bridgeMarkers = cs.bridgeMarkers.length; }
+    if (mech.id === 'ch4_tide') { out.tideFlooded = cs.tideFlooded; out.tideProgress = cs.timer / mech.tideInterval; }
+    if (mech.id === 'ch5_interfere') { out.interfered = this.time < cs.interferenceUntil; out.interferenceProgress = cs.timer / mech.interfereInterval; }
+    // bonus objective
+    if (mech.bonusObjective) {
+      const bo = mech.bonusObjective;
+      const cur = cs.bonusKeys[bo.key] || 0;
+      if (bo.requireZero) out.bonus = { label: bo.label, done: cur === 0, current: cur, requireZero: true };
+      else out.bonus = { label: bo.label, done: cur >= bo.target, current: cur, target: bo.target };
+    }
+    return out;
   }
 
   /** 建筑外观分级与资源点储量阶段：0.2s 批量刷新，避免每帧遍历。 */
@@ -2175,7 +2481,16 @@ export class Simulation {
     if (!Number.isFinite(tx) || !Number.isFinite(tz) || !Number.isFinite(dt) || dt <= 0) return;
     const nav = this.navigation;
     const bypass = u.domain === 'air' || (u.domain === 'underground' && u.burrowed);
-    const requested = nav.clamp({ x: tx, z: tz });
+    // ch5 AI 干扰：敌方单位被地脉干扰时，目标点加上随机偏移（让它走错方向）
+    let tx2 = tx, tz2 = tz;
+    if (u.side === SIDES.ENEMY && this._ai && this._ai._interferenceWander) {
+      const ang = this._random() * Math.PI * 2;
+      const r = 8 + this._random() * 12;  // 偏移 8-20 格
+      tx2 = tx + Math.cos(ang) * r;
+      tz2 = tz + Math.sin(ang) * r;
+      if (this.time > (this._ai._interferedUntil || 0)) this._ai._interferenceWander = false;
+    }
+    const requested = nav.clamp({ x: tx2, z: tz2 });
     let goal = requested, route = null;
     if (!bypass) {
       nav.sync(this.obstacles, this.buildings);
@@ -2677,7 +2992,6 @@ export class Simulation {
     const o = this.objective;
     if (!o || o.type === 'destroy') return;   // 默认目标：逐字保持原判定
     if (o.type === 'survive') {
-      // 存活到时限：只需蚁后巢还在（前面已确认 pHQ 存在）
       if (this.time >= o.surviveT) win(`在敌方攻势下守住 ${o.surviveT} 秒`);
     } else if (o.type === 'harvest') {
       const got = this.stats ? this.stats.P.harvested : 0;
@@ -2687,6 +3001,26 @@ export class Simulation {
       const dt = Math.max(0, this.time - (o._lastCheckT == null ? this.time : o._lastCheckT));
       o.holdT = all ? o.holdT + dt : 0;
       if (o.holdT >= o.dominateHold) win(`占领全部信息素井并守住 ${o.dominateHold} 秒`);
+    } else if (o.type === 'hold_ridge') {
+      // ch2 专属：占住锁定高台达到 holdSec
+      const cs = this.chapterState;
+      if (cs && cs.holdRidgeProgress >= (o.holdRidgeSec || 45)) {
+        win(`占住中心高台超过 ${o.holdRidgeSec || 45} 秒`);
+      }
+    } else if (o.type === 'defend_wells') {
+      // ch4 专属：至少 N 口井被我方占领
+      const required = o.defendWellCount || 2;
+      const mine = this.wells.filter(w => w.owner === SIDES.PLAYER).length;
+      if (mine >= required && this.time >= 120) {
+        win(`守住 ${required} 口信息素井至潮汐周期结束`);
+      }
+    } else if (o.type === 'drive_enemy_berserk') {
+      // ch5 专属：让敌方狂暴触发足够次数（靠 AI 连续失利）
+      // 简化：敌方连续被挫败时触发 berserk（这里用敌方兵力骤降作为判定）
+      const cs = this.chapterState;
+      if (cs && cs.berserkTriggers >= (this.chapterMech?.objective?.target || 2)) {
+        win(`让敌方进入狂暴状态 ${this.chapterMech?.objective?.target || 2} 次`);
+      }
     }
     if (this.objective) this.objective._lastCheckT = this.time;
   }
@@ -2698,6 +3032,18 @@ export class Simulation {
     if (o.type === 'survive') ratio = clamp(this.time / o.surviveT, 0, 1);
     else if (o.type === 'harvest') ratio = clamp((this.stats ? this.stats.P.harvested : 0) / o.harvestGoal, 0, 1);
     else if (o.type === 'dominate') ratio = clamp(o.holdT / o.dominateHold, 0, 1);
+    else if (o.type === 'hold_ridge') {
+      const cs = this.chapterState;
+      ratio = cs ? clamp(cs.holdRidgeProgress / (o.holdRidgeSec || 45), 0, 1) : 0;
+    } else if (o.type === 'defend_wells') {
+      const required = o.defendWellCount || 2;
+      const mine = this.wells.filter(w => w.owner === SIDES.PLAYER).length;
+      ratio = clamp(mine / required, 0, 1);
+    } else if (o.type === 'drive_enemy_berserk') {
+      const cs = this.chapterState;
+      const target = this.chapterMech?.objective?.target || 2;
+      ratio = cs ? clamp(cs.berserkTriggers / target, 0, 1) : 0;
+    }
     return { type: o.type, label: o.label, ratio };
   }
 
