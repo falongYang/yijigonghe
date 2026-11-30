@@ -1134,3 +1134,38 @@ button:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focu
 }
 
 /* ===================== 小地图图层切换（单按钮循环，样式见 .mm-layer-btn） ===================== */
+
+/* ===================== 图鉴 / 成就 / 挑战 面板 ===================== */
+#codex-panel { position: fixed; inset: 0; z-index: 106; display: flex; align-items: center; justify-content: center; background: rgba(6,9,4,.55); backdrop-filter: blur(2px); }
+#codex-panel.hidden { display: none; }
+#codex-panel .cx-inner { width: min(680px, 94vw); max-height: 88vh; overflow-y: auto; background: rgba(12,16,9,.96); border: 1px solid rgba(126,240,160,.35); border-radius: 16px; padding: 20px 26px; box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 30px rgba(126,240,160,.12); }
+.cx-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.cx-head h2 { margin: 0; color: #ffd27f; font-size: 19px; letter-spacing: 1px; }
+.cx-tabs { display: flex; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: 10px; }
+.cx-tab { background: transparent; border: 1px solid rgba(255,255,255,.14); color: #cdd8b8; border-radius: 8px; padding: 6px 16px; font-size: 13px; cursor: pointer; }
+.cx-tab.on { border-color: #7ef0a0; color: #7ef0a0; background: rgba(126,240,160,.1); }
+.cx-body { max-height: 62vh; overflow-y: auto; padding-right: 4px; }
+.cx-sec { margin-bottom: 16px; }
+.cx-sec-h { font-size: 12px; color: #7ef0a0; letter-spacing: 1px; margin-bottom: 8px; border-left: 3px solid #7ef0a0; padding-left: 8px; }
+.cx-count { color: #9aa489; font-weight: 400; margin-left: 6px; }
+.cx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+.cx-cell { padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(126,240,160,.25); background: rgba(126,240,160,.08); }
+.cx-cell b { display: block; color: #e8e8d8; font-size: 13px; font-weight: 500; }
+.cx-cell small { display: block; color: #9aa489; font-size: 11px; margin-top: 2px; }
+.cx-cell.locked { border-color: rgba(255,255,255,.12); background: rgba(255,255,255,.03); }
+.cx-cell.locked b { color: #6a7060; }
+.cx-cell.locked small { color: #4a5040; }
+.cx-ach { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); margin-bottom: 8px; }
+.cx-ach-icon { width: 34px; height: 34px; flex: 0 0 34px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: rgba(255,255,255,.06); color: #9aa489; font-size: 18px; font-style: normal; }
+.cx-ach.on { border-color: rgba(255,210,127,.4); background: rgba(255,210,127,.08); }
+.cx-ach.on .cx-ach-icon { background: rgba(255,210,127,.18); color: #ffd27f; }
+.cx-ach-body { flex: 1; min-width: 0; }
+.cx-ach-body b { display: block; color: #e8e8d8; font-size: 13px; font-weight: 500; }
+.cx-ach-body small { display: block; color: #9aa489; font-size: 12px; margin-top: 2px; }
+.cx-ach.on .cx-ach-body b { color: #ffd27f; }
+.cx-ach-cat { flex: 0 0 auto; color: #6a7060; font-size: 11px; padding: 2px 8px; border-radius: 12px; background: rgba(255,255,255,.05); }
+.cx-foot { color: #6a7060; font-size: 11px; margin: 12px 0 0; text-align: center; }
+@media (max-width: 560px) {
+  #codex-panel .cx-inner { padding: 14px 16px; }
+  .cx-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+}

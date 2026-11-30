@@ -84,6 +84,7 @@
       <div class="start-actions">
         <button id="btn-start" class="primary" disabled>进入战场</button>
         <button id="btn-help" class="ghost">玩法说明</button>
+        <button id="btn-codex" class="ghost">图鉴与成就</button>
       </div>
     </div>
 
@@ -167,6 +168,7 @@
       <button id="btn-atlas" class="ghost sm" title="战术全图与战场纪事 (L)">战术图</button>
       <button id="btn-camera-view" class="ghost sm" type="button" title="切换镜头视角 (Shift + 空格)" aria-keyshortcuts="Shift+Space">视角 <strong id="camera-view-label">标准</strong></button>
       <button id="btn-era" class="ghost sm" title="纪元演进面板 (Y)">纪元谱</button>
+      <button id="btn-codex-hud" class="ghost sm" title="图鉴 / 成就 / 挑战">图鉴</button>
       <button id="btn-menu" class="ghost sm" title="暂停 / 菜单 (P)">⏸ 菜单</button>
       <button id="btn-restart" class="ghost sm">重开</button>
     </div>
@@ -230,6 +232,25 @@
       <div class="ep-sec"><div class="ep-h">本纪元可生产</div><div id="ep-units"></div></div>
       <div class="ep-sec"><div class="ep-h">进化潜力</div><div id="ep-evo"></div></div>
       <button id="btn-era-close" class="primary">关闭</button>
+    </div>
+  </div>
+
+  <!-- 图鉴 / 成就 / 挑战 面板（本地持久化，跨对局累计解锁） -->
+  <div id="codex-panel" class="hidden" role="dialog" aria-modal="true" aria-labelledby="codex-title">
+    <div class="cx-inner">
+      <header class="cx-head">
+        <h2 id="codex-title">图鉴 · 成就 · 挑战</h2>
+        <button id="btn-codex-close" class="ghost sm">关闭 (Esc)</button>
+      </header>
+      <nav class="cx-tabs">
+        <button class="cx-tab on" data-cx="codex">图鉴</button>
+        <button class="cx-tab" data-cx="achieve">成就</button>
+        <button class="cx-tab" data-cx="challenge">挑战</button>
+      </nav>
+      <div id="cx-codex" class="cx-body"></div>
+      <div id="cx-achieve" class="cx-body hidden"></div>
+      <div id="cx-challenge" class="cx-body hidden"></div>
+      <p id="cx-foot" class="cx-foot">解锁进度保存在本机浏览器，与指挥官档案相互独立。</p>
     </div>
   </div>
 

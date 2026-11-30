@@ -421,6 +421,12 @@ export class World {
     this.scene.add(this.decorGroup);
     this.scene.add(this.featureGroup);
     this.scene.add(this.gridGroup);
+    // 信息素路线：经济单位搬运留下的贴地点阵（读 A 侧 sim.trails 只读），强化蚁群主题。
+    this.trailGroup = new THREE.Group();
+    this.trailGroup.frustumCulled = false;
+    this.scene.add(this.trailGroup);
+    this._trailPoints = null;
+    this._trailCap = 900;
     this._buildScatter();
     this._buildCursor();
     this._initBar();
@@ -2993,6 +2999,7 @@ export class World {
     this._syncObstacles(sim);
     this._syncRally(sim);
     this._syncOrders(sim);
+    this._syncTrails(sim);
     if (!frozen) {
       // 脚步统一由_syncUnit按真实位移节流，避免旧抽样循环重复生成水波。
       // 受损冒烟：血量偏低的单位/建筑间歇飘出烟粒，作为持续受损反馈
@@ -3263,6 +3270,55 @@ export class World {
     }
   }
 
+  // ---------------------------------------------------------------- 信息素路线
+  /** 经济单位搬运时留下的可衰减地面信息素点阵（读 A 侧 sim.trails 只读，纯视觉）。
+   *  满载返回（carrying）路线更醒目；随 strength 淡出；点位置随 terrainHeight 贴地。 */
+  _syncTrails(sim) {
+    const trails = sim.trails;
+    if (!trails || !trails.length) {
+      if (this._trailPoints) this._trailPoints.visible = false;
+      return;
+    }
+    if (!this._trailPoints) {
+      const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64;
+      const g = cv.getContext('2d');
+      const grd = g.createRadialGradient(32, 32, 0, 32, 32, 30);
+      grd.addColorStop(0, 'rgba(255,255,255,1)');
+      grd.addColorStop(0.4, 'rgba(255,255,255,0.7)');
+      grd.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+      const tex = new THREE.CanvasTexture(cv);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(this._trailCap * 3), 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(this._trailCap * 3), 3));
+      const mat = new THREE.PointsMaterial({
+        size: 1.1, map: tex, transparent: true, opacity: 0.55,
+        vertexColors: true, depthWrite: false, sizeAttenuation: true,
+      });
+      this._trailPoints = new THREE.Points(geo, mat);
+      this._trailPoints.frustumCulled = false;
+      this._trailPoints.renderOrder = 5;
+      this.trailGroup.add(this._trailPoints);
+    }
+    const n = Math.min(trails.length, this._trailCap);
+    const pos = this._trailPoints.geometry.attributes.position;
+    const col = this._trailPoints.geometry.attributes.color;
+    const cPlayer = new THREE.Color(0x7ef0c8);   // 己方：蚁绿
+    const cEnemy = new THREE.Color(0xd88a5a);    // 敌方：暗橙（搬运路径可见但区分阵营）
+    const cCarry = new THREE.Color(0xffd27f);    // 满载返回：纪元金，更醒目
+    for (let i = 0; i < n; i++) {
+      const t = trails[i];
+      pos.setXYZ(i, t.x, this._groundY(t.x, t.z) + 0.14, t.z);
+      const base = t.side === SIDES.PLAYER ? cPlayer : cEnemy;
+      const c = t.carrying ? cCarry : base;
+      const k = 0.35 + 0.65 * (t.strength || 1);
+      col.setXYZ(i, c.r * k, c.g * k, c.b * k);
+    }
+    pos.needsUpdate = true; col.needsUpdate = true;
+    this._trailPoints.geometry.setDrawRange(0, n);
+    this._trailPoints.visible = true;
+  }
+
   // ---------------------------------------------------------------- 地面危险区
   _syncHazards(sim) {
     const hz = sim.hazards;
@@ -3352,6 +3408,7 @@ export class World {
     // 地形区与信息素井会在 loadMap 时按新章节重建，这里先释放上一局的几何与贴图
     this._clearGroup(this.zoneGroup); this.zoneVisuals = [];
     this._clearGroup(this.wellGroup); this.wellVisuals = [];
+    if (this._trailPoints) this._trailPoints.visible = false;   // 信息素路线随换局清空（点云复用，不 dispose）
     this._clearDecor();                 // 换局清掉上一章装饰点位（新图会由 buildDecor 重建）
     this._clearFeatures();              // 大尺度地标同理，loadMap 会按新章节重建
     this._features = null; this._waterVisuals = null; this._elevFn = null;

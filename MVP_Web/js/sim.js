@@ -122,6 +122,7 @@ export class Simulation {
     this.timeline = [];               // 战场时间线（关键叙事事件，只读，上限 80 条）
     this._tlSeq = 0;                  // 时间线自增序号（不用 RNG）
     this._tlState = null;             // 时间线去重 / 连杀 / 优势方状态（reset 时重建）
+    this.trails = [];                 // 信息素路线（经济单位搬运时留下的可衰减地面标记，纯视觉只读）
   }
 
   _random() { let x = this._rng; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; this._rng = x >>> 0; return this._rng / 4294967296; }
@@ -331,6 +332,7 @@ export class Simulation {
     // 战场时间线状态：全部为叙事去重 / 窗口计数器，不参与任何结算、不消耗随机流。
     this.timeline = [];
     this._tlSeq = 0;
+    this.trails = [];
     this._tlState = {
       firstBlood: false,
       streak: { P: { id: 0, n: 0, at: -99 }, E: { id: 0, n: 0, at: -99 } },
@@ -1306,6 +1308,7 @@ export class Simulation {
     this._tickSceneEvents(dt);
     this._tickChapterMechanics(dt);
     this._tickVisuals(dt);
+    this._tickTrails(dt);
     this._tickAI(dt);
     this._checkEnd();
     // 实战累计秒数：仅在有真实伤害发生的 tick 累加（驱动结算 battleTime 叙事）。
@@ -2231,6 +2234,20 @@ export class Simulation {
       if (b.research.t <= 0) { const side = b.side, newEra = b.research.era; b.research = null; this._applyEra(side, newEra);
         if (side === 'P') this._observeCampaign({era:newEra,metrics:{playerEra:newEra}}); }
     }
+    // 育幼循环：育幼室周期性完成一批「孵化」，短暂小幅提升该方工蚁产能（可见的育幼潮）。
+    // 纯增量、不改既有 _workerSpeedMul 基础叠加；每座育幼室独立计时，被拆即停。
+    if (b.type === 'nursery') {
+      b.broodT = (b.broodT || 0) + dt;
+      const interval = 26;
+      if (b.broodT >= interval) {
+        b.broodT = 0;
+        b.broodPulse = 8;   // 8 秒育幼潮窗口（产能 +20%，见 _workerSpeedMul）
+        this._fx('ring', b.x, 0.4, b.z, { color: 0xffd27f });
+        if (b.side === SIDES.PLAYER) this._toast('育幼室完成一轮孵化，工蚁产能短暂提升');
+        this._log(`${b.side === SIDES.PLAYER ? '我方' : '敌方'}「育幼室」完成一轮孵化，工蚁产能短暂提升。`, b.side === SIDES.PLAYER ? 'good' : 'info');
+      }
+      if (b.broodPulse > 0) b.broodPulse = Math.max(0, b.broodPulse - dt);
+    }
     if (b.attack) {
       b.cooldown = Math.max(0, b.cooldown - dt);   // 长期无目标时不让冷却累积成巨大负数
       if (b.cooldown <= 0) {
@@ -2580,6 +2597,42 @@ export class Simulation {
     u.heading = Math.atan2(next.z - u.z, next.x - u.x);
     u.moving = dist(u.x, u.z, next.x, next.z) > 1e-6;
     u.x = next.x; u.z = next.z;
+    this._leaveTrail(u);
+  }
+
+  /** 信息素路线：经济单位搬运 / 采集移动时在地面留下可衰减标记，纯视觉只读。
+   *  只在真实位移后调用；按单位上次落点距离节流，避免逐帧堆积；上限保护防长局无限增长。 */
+  _leaveTrail(u) {
+    if (!this.trails || !u.moving) return;
+    if (!(UNITS[u.type] && UNITS[u.type].role === 'econ')) return;
+    if (u.state !== 'harvest' && u.state !== 'return') return;
+    const last = u._trailAt;
+    const d2 = last ? (u.x - last.x) * (u.x - last.x) + (u.z - last.z) * (u.z - last.z) : 1e9;
+    if (d2 < 3.0) return;                 // 至少移动约 1.7 格再落一点
+    u._trailAt = { x: u.x, z: u.z };
+    const carrying = u.carrying > 0;
+    this.trails.push({
+      x: u.x, z: u.z, side: u.side,
+      carrying,                             // 满载返回路径更醒目
+      strength: 1,                          // 0..1，随衰减递减
+      age: 0,
+    });
+    if (this.trails.length > 900) this.trails.splice(0, this.trails.length - 900);
+  }
+
+  /** 信息素路线衰减：寿命约 22s，满载返回痕略久；超期回收。纯视觉，不参与结算。 */
+  _tickTrails(dt) {
+    if (!this.trails || !this.trails.length) return;
+    const life = 22;
+    let w = 0;
+    for (let i = 0; i < this.trails.length; i++) {
+      const t = this.trails[i];
+      t.age += dt;
+      t.strength = clamp(1 - t.age / life, 0, 1);
+      if (t.strength <= 0) continue;
+      this.trails[w++] = t;
+    }
+    this.trails.length = w;
   }
 
   _nearestEnemyEntity(side, x, z, radius, opts = {}) {
@@ -3401,10 +3454,13 @@ export class Simulation {
     return { x: clamp(b.x + o.x, -HALF_W + 6, HALF_W - 6), z: clamp(b.z + o.z, -HALF_H + 6, HALF_H - 6) };
   }
 
-  // 育幼室多座叠加加速：每多一座育幼室，工蚁（经济兵种）产能 +25%。
+  // 育幼室多座叠加加速：每多一座育幼室，工蚁（经济兵种）产能 +25%；
+  // 育幼潮窗口（broodPulse>0）额外 +20%，把「育幼」做成可感知的周期性机制。
   _workerSpeedMul(side) {
-    const n = this.buildings.filter(b => b.side === side && b.type === 'nursery').length;
-    return 1 + 0.25 * Math.max(0, n - 1);
+    const nurseries = this.buildings.filter(b => b.side === side && b.type === 'nursery');
+    let mul = 1 + 0.25 * Math.max(0, nurseries.length - 1);
+    if (nurseries.some(b => b.broodPulse > 0)) mul += 0.20;
+    return mul;
   }
 
   _makeAIBuilding(type, x, z) {

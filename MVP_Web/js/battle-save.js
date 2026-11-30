@@ -124,7 +124,7 @@ function validateState(s) {
     if (example instanceof Uint8Array) { if (!(value instanceof Uint8Array)) fail(); return; }
     if (!value || typeof value !== 'object' || Array.isArray(value)) fail();
     for (const key of Object.keys(example)) {
-      if (key === 'listeners' || key === 'campaignRuntime' || key === 'battleId' || key === 'settlementId') continue;
+      if (key === 'listeners' || key === 'campaignRuntime' || key === 'battleId' || key === 'settlementId' || key === 'trails') continue;
       if (!Object.hasOwn(value,key)) fail();
       shape(value[key],example[key]);
     }
@@ -137,6 +137,7 @@ function validateState(s) {
 export function serializeBattle(sim) {
   if (!(sim instanceof Simulation) || !sim.sp) throw new BattleSaveError('INVALID_DATA');
   const state = {...sim}; delete state.listeners;
+  delete state.trails;   // 信息素路线为纯视觉瞬态，不入档；恢复时由 restoreBattle 补空
   validateState(state);
   return JSON.stringify({format:'yijigonghe.battle', version:2, state:pack(state)});
 }
@@ -152,6 +153,8 @@ export function restoreBattle(text) {
       if (Object.hasOwn(state,'campaignRuntime')) throw Error();
       state.campaignRuntime = state.mode === 'campaign' ? createCampaignRuntime(state.chapter,'legacy') : null;
     }
+    // 纯视觉瞬态字段（信息素路线）不入档；旧存档缺省补空，保证与 baseline 结构对齐。
+    if (!Object.hasOwn(state, 'trails')) state.trails = [];
     for (const k of Object.keys(sim)) if (k !== 'listeners' && !Object.hasOwn(state,k)) throw Error();
     for (const k of Object.keys(state)) if (typeof Simulation.prototype[k] === 'function' || k === 'listeners') throw Error();
     if (!state.sp?.P || !state.sp?.E || !Number.isFinite(state.time) || state.time < 0 || !(state.selected instanceof Set)) throw Error();

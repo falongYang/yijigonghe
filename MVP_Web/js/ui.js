@@ -20,6 +20,7 @@ export function costShortfall(resources,cost) { return RES_ORDER.filter(r=>(cost
 import { campaignSnapshot, campaignLines, campaignReason, objectiveLine } from './campaign-presentation.js';
 import { timelineHTML, timelineOverviewHTML, victoryReason, escapeHTML } from './battle-report.js';
 import { Profile, cleanName, fmtTime, summary } from './profile.js';
+import { Codex, ACHIEVEMENTS, CHALLENGES, CODEX } from './codex.js';
 
 const $ = sel => document.querySelector(sel);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -328,6 +329,11 @@ export class UI {
       difficulty: String((s.difficulty && s.difficulty.name) || ''),
     });
     if (rec.persisted === false) this.toast('战绩存储失败，本次仅保留于当前页面；请检查本机存储权限或空间');
+    // 图鉴 / 成就 / 挑战判定：只读快照，解锁状态独立持久化，绝不影响档案与结算。
+    try {
+      const ev = Codex.evaluate(s, st, win, this._profile);
+      if (ev.newAch.length || ev.doneCh.length) rec.unlocks = ev;
+    } catch (_) { /* 判定异常绝不阻断结算 */ }
     this._endRecSig = sig;
     this._endRec = rec;
     this._profile = rec.profile;
@@ -943,6 +949,12 @@ export class UI {
     $('#btn-menu').onclick = () => this.hooks.onPause();
     $('#btn-era').onclick = () => this.toggleEraPanel();
     $('#btn-era-close').onclick = () => $('#era-panel').classList.add('hidden');
+    $('#btn-codex').onclick = () => this.toggleCodexPanel();
+    $('#btn-codex-hud').onclick = () => this.toggleCodexPanel();
+    $('#btn-codex-close').onclick = () => $('#codex-panel').classList.add('hidden');
+    document.querySelectorAll('.cx-tab').forEach(t => {
+      t.onclick = () => this._switchCodexTab(t.dataset.cx);
+    });
     $('#pause-resume').onclick = () => this.hooks.onPause();
     $('#pause-help').onclick = () => $('#help').classList.remove('hidden');
     $('#pause-restart').onclick = () => this.hooks.onRestart();
@@ -1577,6 +1589,11 @@ export class UI {
         if (s.mode === 'campaign' && win) bits.push(unlockOK === true ? (s.chapter === 5 ? '六章通关记录已保存' : '下一章解锁已保存') : '章节解锁未持久化');
         if (rec.newBestWin) bits.push('<span class="ep-hl">★ 最快取胜新纪录</span>');
         if (rec.rankUp) bits.push(`<span class="ep-hl">✦ 徽记晋升 · ${rec.badge.label}</span>`);
+        if (rec.unlocks) {
+          const byId = id => ACHIEVEMENTS.find(a => a.id === id);
+          for (const id of rec.unlocks.newAch) { const a = byId(id); if (a) bits.push(`<span class="ep-hl">${a.icon} 成就解锁 · ${a.name}</span>`); }
+          for (const id of rec.unlocks.doneCh) { const c = CHALLENGES.find(x => x.id === id); if (c) bits.push(`<span class="ep-hl">${c.icon} 挑战达成 · ${c.name}</span>`); }
+        }
         ep.innerHTML = bits.join('<span class="ep-sep">·</span>');
         if (rec.persisted === false || unlockOK !== true) {
           const retry = document.createElement('button'); retry.id = 'end-save-retry'; retry.textContent = '重试保存';
@@ -2027,6 +2044,68 @@ export class UI {
     target.textContent = `对空：${antiAir.join('、')}；其他武器只能对地。侦测：${detectors.join('、')}；非潜行单位贴身 ${DETECTION.contact} 距离嗅探。离开侦测后 ${DETECTION.linger} 秒撤销揭示；出手解除潜行。`;
   }
 
+  // ----------------------------------------------------------- 图鉴 / 成就 / 挑战
+  toggleCodexPanel() {
+    const box = document.getElementById('codex-panel');
+    if (!box) return;
+    if (box.classList.contains('hidden')) this._buildCodexPanel();
+    box.classList.toggle('hidden');
+  }
+  _switchCodexTab(key) {
+    document.querySelectorAll('.cx-tab').forEach(t => t.classList.toggle('on', t.dataset.cx === key));
+    document.getElementById('cx-codex').classList.toggle('hidden', key !== 'codex');
+    document.getElementById('cx-achieve').classList.toggle('hidden', key !== 'achieve');
+    document.getElementById('cx-challenge').classList.toggle('hidden', key !== 'challenge');
+  }
+  _buildCodexPanel() {
+    const st = Codex.get();
+    const has = (cat, id) => ({ species: st.seenSpecies, unit: st.seenUnits, building: st.seenBuildings, era: st.seenEras })[cat].includes(id);
+    // —— 图鉴页 ——
+    const sec = (title, list, render) => {
+      const seen = list.filter(x => render(x).seen).length;
+      return `<div class="cx-sec"><div class="cx-sec-h">${title} <span class="cx-count">${seen}/${list.length}</span></div>` +
+        `<div class="cx-grid">${list.map(x => render(x).html).join('')}</div></div>`;
+    };
+    const lock = (seen, html) => `<div class="cx-cell ${seen ? '' : 'locked'}">${html}</div>`;
+    const codexHtml =
+      sec('蚁种', CODEX.species, s => ({
+        seen: has('species', s.id),
+        html: lock(has('species', s.id), `<b>${escapeHTML(s.name)}</b><small>${escapeHTML(s.role)}</small>`) ,
+      })) +
+      sec('兵种', CODEX.units, u => ({
+        seen: has('unit', u.id),
+        html: lock(has('unit', u.id), `<b>${escapeHTML(u.name)}</b><small>${escapeHTML({ land: '陆', sea: '海', air: '空', underground: '地' }[u.domain])} · ${escapeHTML(u.role)}</small>`),
+      })) +
+      sec('建筑', CODEX.buildings, b => ({
+        seen: has('building', b.id),
+        html: lock(has('building', b.id), `<b>${escapeHTML(b.name)}</b><small>${escapeHTML(b.role)}</small>`),
+      })) +
+      sec('纪元', CODEX.eras, e => ({
+        seen: has('era', e.id),
+        html: lock(has('era', e.id), `<b>${escapeHTML(e.no)} ${escapeHTML(e.name)}</b><small>${escapeHTML(e.years)}</small>`),
+      }));
+    const codexBox = document.getElementById('cx-codex');
+    if (codexBox) this._setHTML(codexBox, codexHtml);
+    // —— 成就页 ——
+    const achHtml = ACHIEVEMENTS.map(a => {
+      const on = st.achievements.includes(a.id);
+      return `<div class="cx-ach ${on ? 'on' : ''}"><i class="cx-ach-icon">${a.icon}</i>` +
+        `<div class="cx-ach-body"><b>${escapeHTML(a.name)}</b><small>${escapeHTML(a.desc)}</small></div>` +
+        `<span class="cx-ach-cat">${escapeHTML(a.cat)}</span></div>`;
+    }).join('');
+    const achBox = document.getElementById('cx-achieve');
+    if (achBox) this._setHTML(achBox, `<div class="cx-sec-h">已解锁 ${st.achievements.length} / ${ACHIEVEMENTS.length}</div>` + achHtml);
+    // —— 挑战页 ——
+    const chHtml = CHALLENGES.map(c => {
+      const on = st.challenges.includes(c.id);
+      return `<div class="cx-ach ${on ? 'on' : ''}"><i class="cx-ach-icon">${c.icon}</i>` +
+        `<div class="cx-ach-body"><b>${escapeHTML(c.name)}</b><small>${escapeHTML(c.desc)}</small></div>` +
+        `<span class="cx-ach-cat">${on ? '已达成' : '未达成'}</span></div>`;
+    }).join('');
+    const chBox = document.getElementById('cx-challenge');
+    if (chBox) this._setHTML(chBox, `<div class="cx-sec-h">挑战是自我约束的可复现规则，不影响对局结算。</div>` + chHtml);
+  }
+
   // ----------------------------------------------------------- 每帧刷新
   refresh() {
     const s = this.sim;
@@ -2084,6 +2163,22 @@ export class UI {
     this.compact?.refresh();
     // +增量 hook: 资源栏 sparkline（只追加一行，不改既有）
     this._refreshAllSparklines();
+    this._sampleCodex(s);
+  }
+
+  /** 图鉴解锁采样（1s 节流）：把玩家已见品种/兵种/建筑/纪元标记进本地图鉴，纯只读。 */
+  _sampleCodex(s) {
+    const now = performance.now();
+    if (this._codexAt && now - this._codexAt < 1000) return;
+    this._codexAt = now;
+    try {
+      if (s.sp && s.sp.P) Codex.see('species', s.sp.P.id);
+      if (s.sp && s.sp.E) Codex.see('species', s.sp.E.id);
+      const era = Number(s.era && s.era.P);
+      if (Number.isInteger(era) && era >= 0) Codex.see('era', 'era' + era);
+      for (const u of s.units) if (u.side === 'P') Codex.see('unit', u.type);
+      for (const b of s.buildings) if (b.side === 'P') Codex.see('building', b.type);
+    } catch (_) { /* 采样异常绝不影响 HUD */ }
   }
 
   /** 资源净速率：每 1 秒窗口结算一次，显示每秒入账/支出的实时净值（正绿 / 负橙）。
@@ -2150,7 +2245,7 @@ export class UI {
     const currentIndex = candidates.indexOf(currentId);
     const nextId = candidates.length > 1 && currentIndex >= 0 ? candidates[(currentIndex + 1) % candidates.length] : null;
     let sig;
-    if (b) sig = `B${b.id}:${b.queue.length}:${b.queue.map(it => Math.ceil(it.t * 2)).join('.')}:${b.research ? 1 : 0}:${b.state}:${Math.round((b.buildProg || 0) * 20)}:${b.rally ? Math.round(b.rally.x) + ',' + Math.round(b.rally.z) : '-'}:${Math.ceil(b.hp / 8)}:${s.units.filter(u => u.repairId === b.id).length}`;
+    if (b) sig = `B${b.id}:${b.queue.length}:${b.queue.map(it => Math.ceil(it.t * 2)).join('.')}:${b.research ? 1 : 0}:${b.state}:${Math.round((b.buildProg || 0) * 20)}:${b.rally ? Math.round(b.rally.x) + ',' + Math.round(b.rally.z) : '-'}:${Math.ceil(b.hp / 8)}:${s.units.filter(u => u.repairId === b.id).length}:${Math.round((b.broodPulse || 0) * 2)}`;
     else {
       const ids = [...s.selected];
       const wp = ids.reduce((a, id) => { const u = s.getUnit(id); return a + (u && u.waypoints ? u.waypoints.length : 0); }, 0);
@@ -2203,6 +2298,7 @@ export class UI {
         <div class="kv"><span>耐久</span><b>${Math.ceil(b.hp)}/${b.maxHp}</b></div>
         <div class="kv"><span>状态</span><b>${b.state === 'constructing' ? '施工中 ' + Math.round(b.buildProg * 100) + '%' : (b.research ? '研究中' : '就绪')}</b></div>
         <div class="kv"><span>维修</span><b>${repairers ? `${repairers} 只工蚁维修中` : (damaged ? '受损 · 可派工蚁维修' : '完好')}</b></div>
+        ${b.type === 'nursery' ? `<div class="kv"><span>育幼</span><b>${(b.broodPulse || 0) > 0 ? `孵化潮 · 工蚁产能 +20%（${Math.ceil(b.broodPulse)}s）` : '孵化中 · 周期性提升工蚁产能'}</b></div>` : ''}
         ${BUILDINGS[b.type].produces ? `<div class="rally-info">集结点：<b>${b.rally ? `(${Math.round(b.rally.x)}, ${Math.round(b.rally.z)})` : '未设置'}</b><br>选中建筑后右键地面设置，新出作战单位自动前往。</div>` : ''}${queueHtml}<div class="unit-weapon">${combatTags(BUILDINGS[b.type]).join(" / ")}</div>`;
       const role = BUILDINGS[b.type];
       if (damaged) this._addCtx(ctx, '派工蚁维修 (耗矿)', () => { if (this.hooks.onRepair) this.hooks.onRepair(b.id); }, s.res.P.min < 1);
