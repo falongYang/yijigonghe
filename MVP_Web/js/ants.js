@@ -76,7 +76,8 @@ export function buildAntGeometry(sp, caste = 'worker', carry = false, domain = '
 
   // 兵种体型倍率
   const castScale = { worker: 1.0, soldier: 1.22, soldier2: 1.18, soldier3: 1.5, queen: 1.7 }[caste] || 1.0;
-  const S = size * castScale;
+  /* + 表现层增量 */
+  const S = size * castScale * (carry ? 1.25 : 1);
 
   const parts = [];
   const hinged = (geometry, pivot, code) => {

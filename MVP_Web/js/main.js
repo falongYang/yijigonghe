@@ -588,6 +588,8 @@ function confirmBattleOrder(ids, x, z, action, dir = 0) {
   game.operationGuide?.confirmOrder(sim, UNITS, ids);
   ui.toast(`${label} · ${ids.length} 只单位已接令`);
   orderFx(x, z, color, effect, dir);
+  // 主视图下令也同步小地图标记，让玩家在小地图上看到指令落点（原先仅小地图下令才标记）
+  if (ui.markMapOrder) ui.markMapOrder(x, z, action === 'attack' ? 'attack' : action);
   if (action !== 'attack') Sound.play('move', { x, z });
   return true;
 }
@@ -726,6 +728,8 @@ function onKey(e) {
   if (k === 'y') { ui.toggleEraPanel(); return; }
   // M：切换小地图情报图层（暂停时也可用，方便复盘查看敌方聚簇）
   if (k === 'm') { ui.toggleIntelLayer(); Sound.play('select'); return; }
+  // L：循环切换小地图战术图层（敌军 / 我军 / 资源 / 侦察 / 指令）
+  if (k === 'l') { const l = ui.cycleMinimapLayer(); Sound.play('select'); if (l > 0) ui.toast(`小地图层：${['','敌军密度','我军密度','资源储量','侦察覆盖','指令队列'][l]}`); return; }
   if (game.paused) return;   // 暂停时屏蔽战场指令，仅 P / Esc / Y / 回车(确认巡逻) 可恢复
   // G：进入巡逻布点；V：循环切换阵型
   if (k === 'g') { e.preventDefault(); beginPatrol(); return; }

@@ -509,12 +509,21 @@ export class UI {
       const card = el('div', 'ch-card' + (locked ? ' locked' : ''));
       card.dataset.ch = i;
       const arch = ENEMY_ARCHETYPES[ch.archetype];
+      const mech = ch.mechanic;
+      const mechHtml = mech
+        ? `<div class="ch-mech" style="border-color:#${mech.color.toString(16).padStart(6, '0')}55">
+             <span class="ch-mech-badge" style="background:#${mech.color.toString(16).padStart(6, '0')}22;color:#${mech.color.toString(16).padStart(6, '0')}">◈ ${escapeHTML(mech.label)}</span>
+             <span class="ch-mech-desc">${escapeHTML(mech.desc)}</span>
+           </div>
+           ${mech.bonusObjective ? `<div class="ch-bonus">额外目标：${escapeHTML(mech.bonusObjective.label)}</div>` : ''}`
+        : '';
       card.innerHTML = `
         <div class="ch-no">第 ${i + 1} 章</div>
         <div class="ch-era">${ERAS[i].name}</div>
         <div class="ch-time">${ch.time}</div>
-        <div class="ch-arch" style="color:#${arch.color.toString(16).padStart(6,'0')}">敌·${arch.name}</div>
-        <div class="ch-obj">${ch.objective}<br>支线：${escapeHTML(campaignRules(i).optional[0].label)}<br>支线不阻止胜利，不增加奖励</div>
+        <div class="ch-arch" style="color:#${arch.color.toString(16).padStart(6, '0')}">敌·${arch.name}</div>
+        ${mechHtml}
+        <div class="ch-obj">主目标：${escapeHTML(mech ? mech.objective.label : ch.objective)}<br>支线：${escapeHTML(campaignRules(i).optional[0].label)}</div>
         ${locked ? '<div class="ch-lock">🔒 未解锁</div>' : ''}`;
       if (!locked) card.onclick = () => this.selectChapter(i);
       track.appendChild(card);
@@ -746,6 +755,8 @@ export class UI {
     $('#pick-hint').textContent = `${sp.name} · ${sp.tagline}（专长 ${DOMAINS[specialtyOf(sp.id)].key}）`;
     $('#btn-start').classList.add('ready');
     this._refreshStartBtn();
+    // +增量 hook: 渲染 4 域热力图 + 胜率匹配徽章（只追加一行，不改既有）
+    this._ensureSpeciesOverlayHosts(); this._renderHeatmap(sp); this._renderMatchBadge(sp);
   }
 
   stepSp(d) {
@@ -792,6 +803,9 @@ export class UI {
         document.querySelectorAll('.atab').forEach(x => x.classList.remove('on'));
         t.classList.add('on');
         this.sel.archetype = t.dataset.arch;
+        // +增量 hook: 性格变更时重绘匹配徽章（只追加一行，不改既有）
+        const pickedIdx = SPECIES.findIndex(s => s.id === this._picked);
+        if (pickedIdx >= 0) this._renderMatchBadge(SPECIES[pickedIdx]);
       };
     });
   }
@@ -1038,6 +1052,10 @@ export class UI {
     this.intelLayer = false;
     const intelBtn = document.getElementById('mm-intel');
     if (intelBtn) intelBtn.onclick = () => this.toggleIntelLayer();
+    // 小地图战术图层：0 关闭 / 1 敌军密度 / 2 我军密度 / 3 资源储量 / 4 侦察覆盖 / 5 指令队列
+    this.mmLayer = 0;
+    const layerBtn = document.getElementById('mm-layer');
+    if (layerBtn) layerBtn.onclick = () => this.cycleMinimapLayer();
     // 触屏 / 平板没有右键：点「下令」进入一次性下令态，再轻点小地图即可下达指令
     const orderBtn = document.getElementById('mm-order');
     if (orderBtn) orderBtn.onclick = () => {
@@ -1098,9 +1116,100 @@ export class UI {
     return on;
   }
 
+  /** 循环切换小地图战术图层：0 关闭 → 1 敌军 → 2 我军 → 3 资源 → 4 侦察 → 5 指令 → 0。 */
+  cycleMinimapLayer() {
+    this.mmLayer = (this.mmLayer + 1) % 6;
+    return this._setMinimapLayer(this.mmLayer);
+  }
+  _setMinimapLayer(n) {
+    this.mmLayer = Math.max(0, Math.min(5, n | 0));
+    const names = ['', '敌军密度', '我军密度', '资源储量', '侦察覆盖', '指令队列'];
+    const btn = document.getElementById('mm-layer');
+    if (btn) {
+      btn.classList.toggle('on', this.mmLayer > 0);
+      btn.textContent = this.mmLayer > 0 ? names[this.mmLayer] : '图层 L';
+    }
+    const tip = document.getElementById('mm-tip');
+    if (tip && this.mmLayer > 0) tip.textContent = `战术图层：${names[this.mmLayer]}`;
+    return this.mmLayer;
+  }
+
+  /** 图层叠加绘制：在主小地图上按当前 mmLayer 叠加一层态势信息。 */
+  _drawMinimapLayer(g, s, toX, toY, W, H) {
+    const L = this.mmLayer;
+    if (!L) return;
+    const HW = HALF_W, HH = HALF_H;
+    const cols = 10, rows = 7, cw = W / cols, ch = H / rows;
+    if (L === 1 || L === 2) {
+      // 敌军 / 我军密度热区
+      const side = L === 1 ? SIDES.ENEMY : SIDES.PLAYER;
+      const col = L === 1 ? '255,110,80' : '126,240,160';
+      const heat = new Float32Array(cols * rows);
+      let max = 1;
+      for (const u of (s.units || [])) {
+        if (u.hp <= 0 || u.side !== side) continue;
+        const i = Math.min(cols - 1, Math.max(0, Math.floor((u.x + HW) / (2 * HW) * cols)));
+        const j = Math.min(rows - 1, Math.max(0, Math.floor((u.z + HH) / (2 * HH) * rows)));
+        heat[j * cols + i] += 1; if (heat[j * cols + i] > max) max = heat[j * cols + i];
+      }
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const v = heat[j * cols + i]; if (v <= 0) continue;
+        g.fillStyle = `rgba(${col},${(0.12 + 0.5 * (v / max)).toFixed(2)})`;
+        g.fillRect(i * cw + 1, j * ch + 1, cw - 2, ch - 2);
+      }
+      return;
+    }
+    if (L === 3) {
+      // 资源储量：按剩余比例着色的圆点，大小随储量
+      for (const n of (s.nodes || [])) {
+        const k = Math.max(0.2, Math.min(1, n.amount / n.max));
+        const col = resHex(n.res);
+        const r = 1.5 + k * 3.5;
+        g.globalAlpha = 0.85; g.fillStyle = col;
+        g.beginPath(); g.arc(toX(n.x), toY(n.z), r, 0, 6.28); g.fill();
+        g.globalAlpha = 1;
+      }
+      return;
+    }
+    if (L === 4) {
+      // 侦察覆盖：白框=当前视野，灰=已探索，虚线=最后目击
+      for (const u of (s.units || [])) {
+        if (u.side !== SIDES.PLAYER || u.hp <= 0) continue;
+        const rr = (u.domain === 'air' ? 42 : 30) / (2 * HW) * W;
+        g.strokeStyle = 'rgba(230,240,220,0.20)'; g.lineWidth = 1;
+        g.setLineDash([2, 3]);
+        g.beginPath(); g.arc(toX(u.x), toY(u.z), rr, 0, 6.28); g.stroke();
+        g.setLineDash([]);
+      }
+      // 最后目击/敌方建筑：红点
+      for (const b of (s.buildings || [])) {
+        if (b.side !== SIDES.ENEMY || b.hp <= 0) continue;
+        g.fillStyle = 'rgba(255,120,90,0.8)';
+        g.beginPath(); g.arc(toX(b.x), toY(b.z), 2.6, 0, 6.28); g.fill();
+      }
+      return;
+    }
+    if (L === 5) {
+      // 指令队列：选中单位的当前目标点，黄色箭头
+      const sel = (s.selected && s.selected.size) ? [...s.selected] : [];
+      for (const id of sel) {
+        const u = (typeof s.getUnit === 'function') ? s.getUnit(id) : (s.units || []).find(x => x.id === id);
+        if (!u || u.hp <= 0 || !u.target) continue;
+        const tx = u.target.x, tz = u.target.z;
+        if (u.side !== SIDES.PLAYER) continue;
+        if (!Number.isFinite(tx) || !Number.isFinite(tz)) continue;
+        const x0 = toX(u.x), y0 = toY(u.z), x1 = toX(tx), y1 = toY(tz);
+        g.strokeStyle = 'rgba(255,215,120,0.85)'; g.lineWidth = 1.6;
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+        g.fillStyle = 'rgba(255,215,120,0.95)';
+        g.beginPath(); g.arc(x1, y1, 2.4, 0, 6.28); g.fill();
+      }
+      return;
+    }
+  }
+
   /** 图例按 A 侧 minimapSpec() 的中文 label / 配色生成，不硬编码类别名。 */
-  _renderIntelLegend() {
-    const el = document.getElementById('mm-intel-legend');
+  _renderIntelLegend() {    const el = document.getElementById('mm-intel-legend');
     if (!el) return;
     let spec = null;
     try { if (this.sim && typeof this.sim.minimapSpec === 'function') spec = this.sim.minimapSpec(); } catch (_) { spec = null; }
@@ -1427,8 +1536,8 @@ export class UI {
       bars += `<text x="8" y="${y + 13}" class="ec-label">${r.label}</text>`
         + `<rect x="${X}" y="${y}" width="${W}" height="9" rx="4" class="ec-track"/>`
         + `<rect x="${X}" y="${y + 14}" width="${W}" height="9" rx="4" class="ec-track"/>`
-        + `<rect x="${X}" y="${y}" width="${wa}" height="9" rx="4" fill="${r.ca}"/>`
-        + `<rect x="${X}" y="${y + 14}" width="${wb}" height="9" rx="4" fill="${r.cb}"/>`
+        + `<rect x="${X}" y="${y}" width="${wa}" height="9" rx="4" fill="${r.ca}" class="ec-bar" style="animation-delay:${i * 90}ms"/>`
+        + `<rect x="${X}" y="${y + 14}" width="${wb}" height="9" rx="4" fill="${r.cb}" class="ec-bar" style="animation-delay:${i * 90 + 45}ms"/>`
         + `<text x="436" y="${y + 8}" text-anchor="end" class="ec-val">${fa}</text>`
         + `<text x="436" y="${y + 22}" text-anchor="end" class="ec-val">${fb}</text>`;
     });
@@ -1896,6 +2005,8 @@ export class UI {
     this._refreshGroups();
     this.atlas?.render();
     this.compact?.refresh();
+    // +增量 hook: 资源栏 sparkline（只追加一行，不改既有）
+    this._refreshAllSparklines();
   }
 
   /** 资源净速率：每 1 秒窗口结算一次，显示每秒入账/支出的实时净值（正绿 / 负橙）。
@@ -2647,6 +2758,8 @@ export class UI {
     }
     // 情报图层（可选开关）：敌方聚簇热区 + 危害/共振/事件点标
     if (this.intelLayer) this._drawIntelLayer(g, s, toX, toY, W, H);
+    // 战术图层（敌军/我军/资源/侦察/指令）：按 mmLayer 叠加
+    this._drawMinimapLayer(g, s, toX, toY, W, H);
     // 相机视野矩形（比原来的圆更贴近实际可视范围）
     const c = this.world.cam;
     const vw = Math.min(W * 0.96, (c.dist * 0.9) / (2 * HW) * W);
@@ -2655,4 +2768,260 @@ export class UI {
     g.strokeRect(toX(c.tx) - vw / 2, toY(c.tz) - vh / 2, vw, vh);
     this.drawMapOrderMark(g, toX, toY, 5);
   }
+
+  /* ==========================================================
+   * 以下为增量功能：全部新方法 / 新字段，不改既有
+   * ========================================================== */
+
+  // ---------- 改动 1a: 选种页 4 域 × N 属性热力图 ----------
+  /** 品种 mods(10 维) → 四域系数的映射表：
+   *   land       = dig + trail     （挖掘 + 路径 = 陆面基础设施）
+   *   sea        = forage + budget （采集 + 预算 = 水域经济）
+   *   air        = alarm + mobility（警戒 + 机动 = 空域远程）
+   *   underground= defend + hardiness（防御 + 耐受 = 地下工事）
+   *  专长域额外 +0.12（对应 rtsMods 里的 specMul 加成）。 */
+  _domainModFromSpecies(sp) {
+    const m = (sp && sp.mods) || {};
+    const base = {
+      land:        ((m.dig || 1.0) + (m.trail || 1.0)) / 2,
+      sea:         ((m.forage || 1.0) + (m.budget || 1.0)) / 2,
+      air:         ((m.alarm || 1.0) + (m.mobility || 1.0)) / 2,
+      underground: ((m.defend || 1.0) + (m.hardiness || 1.0)) / 2,
+    };
+    const spec = specialtyOf(sp.id);
+    base[spec] = (base[spec] || 1.0) * 1.12;   // 专长域加成
+    return base;
+  }
+  /** 色阶：值 0.5→红, 0.8→黄, 1.0→绿, 1.3→紫；
+   *   线性插值到 #ff3a3a, #ffe24a, #7ef0a0, #c7b3ff */
+  _heatColor(v) {
+    const stops = [
+      { v: 0.5, c: [0xff, 0x3a, 0x3a] },
+      { v: 0.8, c: [0xff, 0xe2, 0x4a] },
+      { v: 1.0, c: [0x7e, 0xf0, 0xa0] },
+      { v: 1.3, c: [0xc7, 0xb3, 0xff] },
+    ];
+    if (v <= stops[0].v) return `rgb(${stops[0].c.join(',')})`;
+    if (v >= stops[3].v) return `rgb(${stops[3].c.join(',')})`;
+    for (let i = 0; i < stops.length - 1; i++) {
+      const a = stops[i], b = stops[i + 1];
+      if (v >= a.v && v <= b.v) {
+        const k = (v - a.v) / (b.v - a.v);
+        const rgb = a.c.map((c, j) => Math.round(c + (b.c[j] - c) * k));
+        return `rgb(${rgb.join(',')})`;
+      }
+    }
+    return 'rgb(200,200,200)';
+  }
+  /** 选种时渲染 4 域热力图：挂在 #pick-hint 旁边，选中后每次切换都重绘。
+   *   DOM 只创建一次，后续更新 textContent / style。 */
+  _renderHeatmap(sp) {
+    const host = document.getElementById('sp-heatmap-host');
+    if (!sp || !host) return;
+    host.innerHTML = '';
+    const mods = this._domainModFromSpecies(sp);
+    // 域顺序固定为 DOMAIN_ORDER，与游戏内其他地方一致
+    const domainRows = ['land', 'sea', 'air', 'underground'];
+    const domainLabels = { land: '陆', sea: '海', air: '空', underground: '地' };
+    // 每域下展示：综合系数 + 两个来源 mod（dig+trail 这类），共 3 格 → 4×3
+    const rowSources = {
+      land:        ['dig', 'trail'],
+      sea:         ['forage', 'budget'],
+      air:         ['alarm', 'mobility'],
+      underground: ['defend', 'hardiness'],
+    };
+    const spTag = document.createElement('div');
+    spTag.className = 'sp-heatmap';
+    for (const d of domainRows) {
+      const row = document.createElement('div');
+      row.className = 'sp-heatmap-row';
+      const lbl = document.createElement('span');
+      lbl.className = 'sp-heatmap-label';
+      lbl.textContent = domainLabels[d];
+      row.appendChild(lbl);
+      // 第 1 格：域综合系数（加粗边框）
+      const c0 = document.createElement('span');
+      c0.className = 'heatmap-cell';
+      const v0 = Math.max(0.4, Math.min(1.4, mods[d] || 1.0));
+      c0.style.background = this._heatColor(v0);
+      c0.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,0.25)';
+      c0.title = `${domainLabels[d]}域 综合系数 ${v0.toFixed(2)}${specialtyOf(sp.id) === d ? ' · 专长域 +12%' : ''}`;
+      row.appendChild(c0);
+      // 第 2/3 格：来源 mod 原始值
+      const m = sp.mods || {};
+      for (const key of rowSources[d]) {
+        const c = document.createElement('span');
+        c.className = 'heatmap-cell';
+        const v = Math.max(0.4, Math.min(1.4, m[key] != null ? m[key] : 1.0));
+        c.style.background = this._heatColor(v);
+        c.title = `${key} = ${v.toFixed(2)}`;
+        row.appendChild(c);
+      }
+      spTag.appendChild(row);
+    }
+    host.appendChild(spTag);
+  }
+
+  // ---------- 改动 1b: 胜率 / 匹配徽章 ----------
+  /** 敌方性格 → 域权重表：
+   *   弱项域 = 我方专长域若命中则「推荐」；强项域 = 我方专长域若命中则「克制」。
+   *   基于任务描述：rusher 怕远程(air)，turtle 怕爆破(underground)，aggressive 怕稳(sea)，defensive 怕钻(underground)。 */
+  _ARCHETYPE_DOMAIN = {
+    aggressive:   { weak: ['air'],         strong: ['land'] },
+    expansionist: { weak: ['sea'],         strong: ['sea'] },
+    defensive:    { weak: ['underground'], strong: ['land'] },
+    rusher:       { weak: ['air'],         strong: ['land'] },
+    turtle:       { weak: ['underground'], strong: ['sea', 'land'] },
+    balanced:     { weak: [],              strong: [] },
+  };
+  /** 计算「己方品种 × 敌方性格」匹配徽章；返回 { cls, text, hint }。
+   *   playerDomain 从 specialtyOf(spId) 读，archId 为遭遇战 / 战役章节的敌方性格 key。 */
+  _calcMatchBadge(spId, archId) {
+    const playerDomain = specialtyOf(spId);
+    const archInfo = this._ARCHETYPE_DOMAIN[archId] || this._ARCHETYPE_DOMAIN.balanced;
+    if (archInfo.weak && archInfo.weak.includes(playerDomain)) {
+      return { cls: 'match-recommend', text: '推荐',
+        hint: `我方专长域「${playerDomain}」克制 ${archId} 的弱项域` };
+    }
+    if (archInfo.strong && archInfo.strong.includes(playerDomain)) {
+      return { cls: 'match-counter', text: '克制',
+        hint: `我方专长域「${playerDomain}」正好撞在 ${archId} 的强项域上` };
+    }
+    return { cls: 'match-even', text: '五五开',
+      hint: `专长域「${playerDomain}」与 ${archId} 无明显克制关系` };
+  }
+  /** 渲染匹配徽章：挂在 #pick-hint 旁边；archId 从 sel.archetype 读，
+   *   战役模式下从 CAMPAIGN[sel.chapter].archetype 读。 */
+  _renderMatchBadge(sp) {
+    const host = document.getElementById('sp-match-host');
+    if (!sp || !host) return;
+    host.innerHTML = '';
+    // 遭遇战用用户选的 arch tab，战役用当前章节 arch
+    let archId;
+    if (this.sel.mode === 'campaign' && CAMPAIGN[this.sel.chapter]) {
+      archId = CAMPAIGN[this.sel.chapter].archetype;
+    } else {
+      archId = this.sel.archetype || 'balanced';
+    }
+    const badge = this._calcMatchBadge(sp.id, archId);
+    const b = document.createElement('span');
+    b.className = 'match-badge ' + badge.cls;
+    b.textContent = badge.text;
+    b.title = badge.hint;
+    host.appendChild(b);
+  }
+
+  /** 把热力图 / 匹配徽章挂到选种页。只在 showStart() 第一次调用时挂载 DOM，
+   *   后续 selectSpecies / arch tab 切换时只重绘内容。 */
+  _ensureSpeciesOverlayHosts() {
+    const hint = document.getElementById('pick-hint');
+    if (!hint) return;
+    // 热力图 host
+    if (!document.getElementById('sp-heatmap-host')) {
+      const h = document.createElement('span');
+      h.id = 'sp-heatmap-host';
+      hint.parentElement.appendChild(h);
+    }
+    // 匹配徽章 host
+    if (!document.getElementById('sp-match-host')) {
+      const h = document.createElement('span');
+      h.id = 'sp-match-host';
+      hint.parentElement.appendChild(h);
+    }
+  }
+
+  // ---------- 改动 2: 资源栏 Sparkline ----------
+  /** 构造函数里初始化：30 点滑窗，每 500ms 采一次样 ≈ 15s。 */
+  _initResourceBuffer() {
+    if (this._resBuffer) return;
+    this._resBuffer = { bio: [], min: [], ph: [] };
+    this._resLastTick = 0;
+    // 首次采样写入初始基线，避免开局全 0 造成误导
+    const c = this.sim && this.sim.res && this.sim.res.P ? this.sim.res.P : { bio: 0, min: 0, ph: 0 };
+    for (const r of RES_ORDER) {
+      for (let i = 0; i < 30; i++) this._resBuffer[r].push(c[r] || 0);
+    }
+  }
+  /** 每次 refresh() 采样一次；30 点已满时 shift 最旧。 */
+  _sampleResourceBuffer() {
+    if (!this._resBuffer) this._initResourceBuffer();
+    const now = performance.now();
+    if (now - (this._resLastTick || 0) < 500) return;   // 500ms 节流
+    this._resLastTick = now;
+    const c = this.sim.res.P;
+    for (const r of RES_ORDER) {
+      this._resBuffer[r].push(c[r] || 0);
+      if (this._resBuffer[r].length > 30) this._resBuffer[r].shift();
+    }
+  }
+  /** 渲染单条 sparkline：80×20 SVG，折线按「上升绿、下降红」分段着色。
+   *   挂在 res-chip 数字容器旁边；复用已有 DOM 避免每帧重创建。 */
+  _renderSparkline(resKey) {
+    const slotId = 'spark-' + resKey;
+    let svg = document.getElementById(slotId);
+    if (!svg) {
+      svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.id = slotId;
+      svg.setAttribute('class', 'sparkline');
+      svg.setAttribute('viewBox', '0 0 80 20');
+      svg.setAttribute('width', '80');
+      svg.setAttribute('height', '20');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      const host = document.getElementById('res-' + resKey);
+      if (host && host.parentElement) host.parentElement.appendChild(svg);
+    }
+    const data = this._resBuffer && this._resBuffer[resKey] || [];
+    if (data.length < 2) { svg.innerHTML = ''; return; }
+    // 做归一化，避免不同资源量级差过大
+    let mn = Infinity, mx = -Infinity;
+    for (const v of data) { if (v < mn) mn = v; if (v > mx) mx = v; }
+    if (mn === mx) mn = mx - 1;   // 避免除零
+    const W = 80, H = 20, N = data.length;
+    const pt = (v, i) => {
+      const x = (i / (N - 1)) * W;
+      const y = H - ((v - mn) / (mx - mn)) * H;
+      return [x, y];
+    };
+    // 按相邻两点涨跌着色：升段绿 / 降段红
+    const segs = [];
+    for (let i = 0; i < N - 1; i++) {
+      const [x1, y1] = pt(data[i], i);
+      const [x2, y2] = pt(data[i + 1], i + 1);
+      const up = data[i + 1] >= data[i];
+      const col = up ? '#7ef0a0' : '#ff6a6a';
+      segs.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="1.2" />`);
+    }
+    // 背景淡灰底线 + 路径
+    svg.innerHTML = `<rect width="80" height="20" fill="rgba(0,0,0,0.05)"/>` + segs.join('')
+      + `<circle cx="${pt(data[N - 1], N - 1)[0].toFixed(1)}" cy="${pt(data[N - 1], N - 1)[1].toFixed(1)}" r="1.8" fill="#ffffff"/>`;
+  }
+  /** 刷新三种资源 sparkline；在 refresh() 末尾调一次。 */
+  _refreshAllSparklines() {
+    if (!this._resBuffer) this._initResourceBuffer();
+    this._sampleResourceBuffer();
+    for (const r of RES_ORDER) this._renderSparkline(r);
+  }
+
+  // ---------- 改动 3: 建造按钮造价 Tooltip ----------
+  /** 叠加到 _buildButtons 里 attachTip 的悬浮层：除了原有造价，
+   *   再追加「总成本数字汇总 + 回本期估算 ≈ cost_bio / 4 秒」。
+   *   任务约定 worker 采集速率 ≈ 4/s/bio（经验常量，直接硬编码，不改既有数据）。 */
+  _buildCostTip(type) {
+    const b = BUILDINGS[type];
+    if (!b) return '';
+    const cost = b.cost || {};
+    const parts = [];
+    for (const r of RES_ORDER) {
+      if (cost[r]) parts.push(`${RESOURCES[r].name} ${cost[r]}`);
+    }
+    const bioCost = cost.bio || 0;
+    const PAYRATE = 4;   // 每 worker 生物质采集速率（经验值）
+    const paybackSec = Math.round(bioCost / PAYRATE);
+    return `<br><span class="tip-cost">造价：${parts.join(' · ') || '无'}</span>`
+      + `<br><span class="tip-cost" style="color:#cfe2b0">回本期 ≈ ${paybackSec}s</span>`;
+  }
+
+  // ---------- 改动 4: 小地图 5 层图层切换 ----------
+  // 注：图层切换的 DOM 按钮与绘制逻辑已统一到 index.html 的 #mm-layer 单按钮 +
+  //     cycleMinimapLayer()/_setMinimapLayer()/_drawMinimapLayer()，此处不再保留重复实现。
 }

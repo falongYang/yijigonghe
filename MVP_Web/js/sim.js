@@ -1012,6 +1012,7 @@ export class Simulation {
       }
       accepted.push(id);
     });
+    if (accepted.length) this._emit('fx:orderImmediate', { /* + 阶段2/3增量 */ side: SIDES.PLAYER, x, z, type: 'move' });
     return accepted;
   }
   commandAttack(ids, targetId) {
@@ -1027,6 +1028,7 @@ export class Simulation {
       if (u.domain === 'underground') u.burrowed = false;
       accepted.push(id);
     }
+    if (accepted.length) this._emit('fx:orderImmediate', { /* + 阶段2/3增量 */ side: SIDES.PLAYER, x: tgt.x, z: tgt.z, type: 'attack' });
     return accepted;
   }
   commandAttackMove(ids, x, z, opts = {}) {
@@ -1039,13 +1041,19 @@ export class Simulation {
       u.waypoints = []; u.advanceGoal = { ...p }; u.state = 'attackmove'; u.order = 'manual'; u.target = p;
       accepted.push(id);
     });
+    if (accepted.length) this._emit('fx:orderImmediate', { /* + 阶段2/3增量 */ side: SIDES.PLAYER, x, z, type: 'attackmove' });
     return accepted;
   }
   commandHarvest(ids, nodeId) {
     const n = this.nodes.find(x => x.id === nodeId);
     for (const id of ids) { const u = this.getUnit(id); if (!u || UNITS[u.type].role !== 'econ') continue; if (n) { u.repairId = null; u.nodeId = n.id; u.state = 'harvest'; u.order = 'manual'; u.target = { x: n.x, z: n.z }; } }
+    if (n) this._emit('fx:orderImmediate', { /* + 阶段2/3增量 */ side: SIDES.PLAYER, x: n.x, z: n.z, type: 'harvest' });
   }
-  commandStop(ids) { for (const id of ids) { const u = this.getUnit(id); if (!u) continue; u.repairId = null; u.strike = null; u.advanceGoal = null; u.cmdFlash = 1; u.state = 'idle'; u.order = 'auto'; u.target = null; u.waypoints = []; u.patrol = null; } }
+  commandStop(ids) {
+    let stopped = 0;
+    for (const id of ids) { const u = this.getUnit(id); if (!u) continue; u.repairId = null; u.strike = null; u.advanceGoal = null; u.cmdFlash = 1; u.state = 'idle'; u.order = 'auto'; u.target = null; u.waypoints = []; u.patrol = null; stopped++; }
+    if (stopped) this._emit('fx:orderImmediate', { /* + 阶段2/3增量 */ side: SIDES.PLAYER, x: 0, z: 0, type: 'stop' });
+  }
 
   /** 驻守：原地守住当前位置，只攻击 HOLD_LEASH 内的目标，绝不追击出圈（守住隘口/巢口）。 */
   commandHold(ids) {
@@ -1057,6 +1065,7 @@ export class Simulation {
       this._fx('ring', u.x, 0.3, u.z, { color: 0x7ef0c8, r: 3 });
     }
     if (n) this._toast(`${n} 只单位进入驻守：只打防区内目标，不追击。`);
+    if (n) this._emit('fx:orderImmediate', { /* + 阶段2/3增量 */ side: SIDES.PLAYER, x: 0, z: 0, type: 'hold' });
     return n;
   }
   /** 巡逻：在给定点之间循环往返，途中遇敌则交战，脱离后自动回到巡逻路线。 */
@@ -1072,6 +1081,7 @@ export class Simulation {
       this._fx('ring', pts[0].x, 0.3, pts[0].z, { color: 0x7ec8f0, r: 3 });
     }
     if (n) this._toast(`${n} 只单位开始巡逻（${pts.length} 个路径点）。`);
+    if (n) this._emit('fx:orderImmediate', { /* + 阶段2/3增量 */ side: SIDES.PLAYER, x: pts[0].x, z: pts[0].z, type: 'patrol' });
     return n;
   }
   /** 阵型：设置选中单位后续行军落点的散布形态，并立刻以该阵型重排到指定点。 */
@@ -1089,6 +1099,7 @@ export class Simulation {
         u.burrowed = false;
       }
     });
+    if (applied && Number.isFinite(x) && Number.isFinite(z)) this._emit('fx:orderImmediate', { /* + 阶段2/3增量 */ side: SIDES.PLAYER, x, z, type: 'formation' });
     return applied;
   }
   /** 集结：把选中的建筑集结点统一设到某点（与 setRally 等价，批量版）。 */
@@ -2331,6 +2342,7 @@ export class Simulation {
     } else {
       const take = Math.min(GATHER_RATE * this._clim().gatherMul * dt, u.carryCap - u.carrying, n.amount);
       u.carrying += take; u.carryRes = n.res; n.amount -= take;
+      u._carrying = true; /* + 阶段2/3增量 */
       n.owner = u.side; n.glow = 1;   // 采集热度：地图底座环按归属方着色
       if (u.carrying >= u.carryCap - 0.01) u.state = 'return';
     }
@@ -2356,6 +2368,7 @@ export class Simulation {
         this._emit('gain', { x: d.x, z: d.z, y: (d.size || 5) + 2, amount: haul, res: haulRes });
       }
       u.carrying = 0; u.carryRes = 'bio';
+      u._carrying = false; /* + 阶段2/3增量 */
       this._reassignNode(u);
     }
   }
@@ -2394,6 +2407,7 @@ export class Simulation {
     const windup = u.melee ? 0.16 : 0.2;
     u.strike = { targetId: target.id, remaining: windup, state: u.state };
     u.atkTimer = u.atkcd;
+    u._chargeTimer = 0.35; /* + 阶段2/3增量 */
     this._strikeFeel(u);
     if (u.feel) u.feel.windup = windup;
   }
@@ -2404,6 +2418,7 @@ export class Simulation {
     strike.remaining -= dt;
     if (strike.remaining > 1e-6) return;
     u.strike = null;
+    u._chargeTimer = 0; /* + 阶段2/3增量 */
     const target = this.getUnit(strike.targetId) || this.getBuilding(strike.targetId) || this.getObstacle(strike.targetId);
     if (!this.canAttack(u, target)) return;
     const reach = u.range * this._terrainRangeMul(u) + (target.r || (target.size || 0) * 0.5);

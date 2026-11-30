@@ -401,6 +401,12 @@ export class World {
     this._shadowGeo = new THREE.CircleGeometry(1, 20);
 
     this._buildLights();
+    /* + 表现层增量：moon 方向光（夜幕相位才启用，平时可见度 0） */
+    this.moon = new THREE.DirectionalLight(0x8090b0, 0.0);
+    this.moon.position.set(-120, -180, -90);   // 与 sun (120,180,90) 反向
+    this.scene.add(this.moon);
+    this._phaseDayTime = 0;                    // 四相位 600s 周期（0~600 循环）
+    this._waterShaders = [];                   // 水面 ShaderMaterial 引用池（每帧推 uTime）
     this._buildTerrain();
     this.scene.add(this.scatterGroup);
     this.scene.add(this.waterGroup);
@@ -1171,6 +1177,26 @@ export class World {
     this.buildPreview.position.y = 0.26;
     this.buildPreview.visible = false;
     this.scene.add(this.buildPreview);
+    // 分层建造幽灵：占地环 + 半透明柱体 + 3 道层叠环 + 顶盖，预览建筑体量与层数
+    this.buildGhost = new THREE.Group();
+    this.buildGhost.visible = false;
+    this.buildGhost.renderOrder = 3;
+    this._ghostMats = [];
+    const gmat = () => {
+      const mt = new THREE.MeshBasicMaterial({ color: 0x7ef0a0, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false });
+      this._ghostMats.push(mt); return mt;
+    };
+    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 2, 22, 1, true), gmat());
+    cyl.position.y = 1; this.buildGhost.add(cyl);
+    for (let i = 0; i < 3; i++) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.035, 6, 28), gmat());
+      ring.rotation.x = Math.PI / 2; ring.position.y = 0.5 + i * 0.5;
+      this.buildGhost.add(ring);
+    }
+    const cap = new THREE.Mesh(new THREE.RingGeometry(0.66, 1, 26), gmat());
+    cap.rotation.x = -Math.PI / 2; cap.position.y = 2; cap.material.opacity = 0.2;
+    this.buildGhost.add(cap);
+    this.scene.add(this.buildGhost);
   }
 
   _initBar() {
@@ -2779,6 +2805,12 @@ export class World {
       m.mesh.material.emissiveIntensity = 0;
       m.ring.visible = selected;
       if (selected) m.ring.material.color.set(m.side === SIDES.PLAYER ? 0x7ef0ff : 0xffb070);
+      // 生产中的既视感：未选中但有出兵队列时，底座环持续绿色脉冲（层叠建筑"正在孕育"）
+      if (!selected && b.queue && b.queue.length) {
+        m.ring.visible = true;
+        m.ring.material.color.set(m.side === SIDES.PLAYER ? 0x7ef0ff : 0xffb070);
+        m.ring.scale.setScalar((BUILDINGS[b.type].size || 5) / 2.6 * (1 + 0.06 * Math.sin(this.time * 5 + b.id)));
+      }
       // —— 建筑外观分级（读 A 侧 b.visual，纯表现）：焦痕 / 裂痕染色 + 余烬脉冲 ——
       const vs = b.visual;
       if (vs && m.baseColor) {
@@ -3606,16 +3638,33 @@ export class World {
   hideCursor() { this.cursor.visible = false; this.hideBuildPreview(); }
 
   // ---------------------------------------------------------------- 放置预览 / 设置接口
-  /** 建造占地幽灵盘：ok 决定青(可建)/红(不可建)，size 为巢室占地半径。 */
+  /** 建造占地幽灵盘：ok 决定青(可建)/红(不可建)，size 为巢室占地半径。
+   *  同时驱动分层建造幽灵（半透明柱体 + 层叠环），直观预览建筑体量与层高。 */
   setBuildPreview(x, z, size, ok) {
     const m = this.buildPreview;
-    if (!m) return;
-    m.visible = true;
-    m.position.set(x, this._groundY(x,z) + 0.26, z);
-    m.scale.setScalar(Math.max(0.5, size || 4));
-    m.material.color.set(ok ? 0x7ef0a0 : 0xff6a5a);
+    const sz = Math.max(0.5, size || 4);
+    const gy = this._groundY(x, z);
+    if (m) {
+      m.visible = true;
+      m.position.set(x, gy + 0.26, z);
+      m.scale.setScalar(sz);
+      m.material.color.set(ok ? 0x7ef0a0 : 0xff6a5a);
+    }
+    const gh = this.buildGhost;
+    if (gh) {
+      gh.visible = true;
+      gh.position.set(x, gy + 0.08, z);
+      // 柱体高约 size*1.6，横向半径贴合占地半径；轻微脉动强调可放置
+      gh.scale.set(sz, sz, sz);
+      const col = ok ? 0x7ef0a0 : 0xff6a5a;
+      for (const mt of this._ghostMats) mt.color.set(col);
+      gh.position.y = gy + 0.08 + Math.sin(this.time * 3) * 0.04;
+    }
   }
-  hideBuildPreview() { if (this.buildPreview) this.buildPreview.visible = false; }
+  hideBuildPreview() {
+    if (this.buildPreview) this.buildPreview.visible = false;
+    if (this.buildGhost) this.buildGhost.visible = false;
+  }
   setEdgePan(on) { this.edgePan = !!on; if (!on) this.edge.active = false; }
   setEdge(x, y, active) { this.edge.x = x; this.edge.y = y; this.edge.active = !!active; }
   /** 画质模式：auto 由帧率自适应调档；手动档位固定为 q(0省电/1均衡/2精细)。 */

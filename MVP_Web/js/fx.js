@@ -245,9 +245,61 @@ export const FX_BUILDERS = {
     world.fx.push({ t0, obj: m, update: (t) => {
       const k = clamp(t / 0.22, 0, 1);
       m.position.y = ((opts.from ? opts.from.y : pos.y) + 18) * (1 - k) + pos.y * k;
-      if (k >= 1) { world.addEffect('hit', pos, { color: 0xff9a5a }); return false; }
+      if (k >= 1) { world.addEffect('hit', pos, { color: 0xff9a5a }); FX_BUILDERS.blast(world, pos, opts, t0); return false; }
       return true;
     }, dispose: () => { m.geometry.dispose(); m.material.dispose(); } });
+  },
+
+  // 三层爆炸冲击：①快速膨胀的橙红核心球 ②向外飞散带重力的碎片 ③上升黑烟柱
+  blast(world, pos, opts = {}, t0) {
+    const y = (pos.y || 0) + 0.5;
+    // ① 核心球：从 0.4 膨胀到 ~4，0.35s 内淡出
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.4, 12, 10),
+      new THREE.MeshBasicMaterial({ color: 0xffd27f, transparent: true, opacity: 0.95, depthWrite: false }));
+    core.position.set(pos.x, y, pos.z); world.scene.add(core);
+    world.fx.push({ t0, obj: core, update: (t) => {
+      if (t > 0.35) return false;
+      const k = t / 0.35;
+      core.scale.setScalar(0.4 + k * 4.2);
+      core.material.opacity = 0.95 * (1 - k);
+      core.material.color.setHSL(0.08 - k * 0.05, 1, 0.55 + k * 0.2);
+      return true;
+    }, dispose: () => { core.geometry.dispose(); core.material.dispose(); } });
+    // ② 碎片：12 个橙红小块向外飞散 + 重力下坠
+    const n = 12, debris = new THREE.Group();
+    const parts = [];
+    for (let i = 0; i < n; i++) {
+      const c = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5),
+        new THREE.MeshBasicMaterial({ color: 0xff7a3a, transparent: true, opacity: 1 }));
+      c.position.set(pos.x, y, pos.z); debris.add(c);
+      const a = Math.random() * 6.28, sp = 6 + Math.random() * 8;
+      parts.push({ mesh: c, v: new THREE.Vector3(Math.cos(a) * sp, Math.random() * 10 + 4, Math.sin(a) * sp) });
+    }
+    world.scene.add(debris);
+    world.fx.push({ t0, obj: debris, update: (t) => {
+      if (t > 0.8) return false;
+      for (const p of parts) {
+        p.mesh.position.addScaledVector(p.v, 0.04); p.v.y -= 0.6;
+        p.mesh.material.opacity = 1 - t / 0.8; p.mesh.rotation.x += 0.3; p.mesh.rotation.z += 0.2;
+      }
+      return true;
+    }, dispose: () => debris.children.forEach(c => c.geometry.dispose()) });
+    // ③ 黑烟柱：三段错峰上升的暗烟球
+    if (world.fx.length < 130) {
+      [0, 0.12, 0.24].forEach((d, i) => {
+        const sm = new THREE.Mesh(new THREE.SphereGeometry(1.2 + i * 0.4, 8, 6),
+          new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.55, depthWrite: false }));
+        sm.position.set(pos.x + (Math.random() - 0.5) * 1.4, y + 1 + i * 0.6, pos.z + (Math.random() - 0.5) * 1.4);
+        world.scene.add(sm);
+        world.fx.push({ t0, obj: sm, update: (t) => {
+          const tt = t - d; if (tt < 0) return true; if (tt > 2) return false;
+          const k = tt / 2;
+          sm.position.y += 0.05; sm.scale.setScalar(1 + k * 1.8);
+          sm.material.opacity = 0.55 * (1 - k);
+          return true;
+        }, dispose: () => { sm.geometry.dispose(); sm.material.dispose(); } });
+      });
+    }
   },
 
   // 敌方能力来袭预警：两道错峰扩张的红环 + 地面红闪，配合 world.addPing 的红色光柱，
@@ -572,3 +624,171 @@ FX_BUILDERS.harvest = (world, pos, opts, t0) => {
       return true;
     }, dispose: () => grp.children.forEach(c => { c.geometry.dispose(); c.material.dispose(); }) });
   };
+
+/* + 表现层增量 —— 以下 6 个新特效 */
+
+/** corrosion — 酸液地面腐蚀烟雾：acid 武器命中地面后，持续 3 秒从该点不断喷射 green 小粒子（Point 系统 + emitter） */
+FX_BUILDERS.corrosion = (world, pos, opts, t0) => {
+  if (world.fx.length > 140) return;
+  const DUR = 3.0;
+  const MAX_PTS = 20;
+  const g = new THREE.BufferGeometry();
+  const arr = new Float32Array(MAX_PTS * 3);
+  g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+  g.setDrawRange(0, 0);  // 逐帧填充，动态增长
+  const mat = new THREE.PointsMaterial({
+    color: 0xaef06a, size: 0.65, transparent: true, opacity: 0.85,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  });
+  const pts = new THREE.Points(g, mat);
+  world.scene.add(pts);
+  const buf = [];   // { x, y, z, vx, vy, vz, life }
+  let acc = 0;
+  world.fx.push({ t0, obj: pts, update: (t) => {
+    if (t > DUR) return false;
+    acc += 1;
+    const rate = 0.8;   // 每 N 帧发射一个新粒子（约 60fps 下 0.8×60 ≈ 每 48 帧一个 → 慢）
+    if (acc >= rate && buf.length < MAX_PTS) {
+      acc = 0;
+      const a = Math.random() * Math.PI * 2;
+      const r = Math.random() * 0.4;
+      buf.push({
+        x: pos.x + Math.cos(a) * r,
+        y: 0.4 + Math.random() * 0.2,
+        z: pos.z + Math.sin(a) * r,
+        vx: (Math.random() - 0.5) * 0.8,
+        vy: 1.2 + Math.random() * 1.6,
+        vz: (Math.random() - 0.5) * 0.8,
+        life: 0,
+        age: 0.9 + Math.random() * 0.6,
+      });
+    }
+    const p = g.attributes.position.array;
+    for (let i = buf.length - 1; i >= 0; i--) {
+      const q = buf[i];
+      q.life += 0.016;
+      q.x += q.vx * 0.02; q.y += q.vy * 0.02; q.z += q.vz * 0.02;
+      q.vy -= 0.2;
+      if (q.life >= q.age) {
+        buf.splice(i, 1);
+      } else {
+        p[i * 3] = q.x; p[i * 3 + 1] = q.y; p[i * 3 + 2] = q.z;
+      }
+    }
+    g.setDrawRange(0, buf.length);
+    g.attributes.position.needsUpdate = true;
+    mat.opacity = 0.85 * clamp(1 - t / DUR, 0, 1);
+    return true;
+  }, dispose: () => { g.dispose(); mat.dispose(); } });
+};
+
+/** charge — 兵蚁攻击前蓄力：0.35 秒内 Torus 从扁平 x=0 缩到 x=0.8（z 轴保持 0.8），模拟"即将扑击"的聚气感 */
+FX_BUILDERS.charge = (world, pos, opts, t0) => {
+  const DUR = 0.35;
+  const col = opts.color || 0xff9a5a;
+  const tor = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.18, 8, 20),
+    new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.85, depthWrite: false }));
+  tor.rotation.x = -Math.PI / 2;
+  tor.position.set(pos.x, 0.5, pos.z);
+  world.scene.add(tor);
+  world.fx.push({ t0, obj: tor, update: (t) => {
+    if (t > DUR) return false;
+    const k = t / DUR;
+    const sx = 1 - k * 0.2;     // x 从 1.0 → 0.8
+    tor.scale.set(sx, sx, sx);
+    tor.material.opacity = 0.85 * (1 - k);
+    return true;
+  }, dispose: () => { tor.geometry.dispose(); tor.material.dispose(); } });
+};
+
+/** reveal — 侦察揭示新情报：快速扩张的白色小环，复用 world 辅助方法 */
+FX_BUILDERS.reveal = (world, pos, opts, t0) => {
+  world._expandRing(pos, 0xffffff, 3, 0.4);
+};
+
+/** berserk — 敌方狂暴触发：橙红色爆环 + 上升粒子（多层错峰 + 共享光尘） */
+FX_BUILDERS.berserk = (world, pos, opts = {}, t0) => {
+  const DUR = 0.85;
+  const col = 0xff6a2a;
+  const hot = 0xffcc60;
+  // 双层错峰爆环
+  [0, 0.1].forEach((delay, i) => {
+    const r = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.3, 8, 28),
+      new THREE.MeshBasicMaterial({ color: i ? hot : col, transparent: true, opacity: 0.95, depthWrite: false }));
+    r.rotation.x = -Math.PI / 2; r.position.set(pos.x, 0.45 + i * 0.15, pos.z);
+    world.scene.add(r);
+    world.fx.push({ t0, obj: r, update: (t) => {
+      const tt = t - delay;
+      if (tt < 0) return true;
+      if (tt > DUR) return false;
+      const k = tt / DUR;
+      r.scale.setScalar(1 + k * 6);
+      r.material.opacity = 0.95 * (1 - k);
+      return true;
+    }, dispose: () => { r.geometry.dispose(); r.material.dispose(); } });
+  });
+  // 上升橙红光尘
+  const n = 14;
+  const pg = new THREE.BoxGeometry(0.3, 0.3, 0.3);
+  const pm = new THREE.MeshBasicMaterial({ color: hot, transparent: true, opacity: 0.9, depthWrite: false });
+  const grp = new THREE.Group();
+  const parts = [];
+  for (let i = 0; i < n; i++) {
+    const c = new THREE.Mesh(pg, pm);
+    const a = (i / n) * Math.PI * 2 + Math.random() * 0.3;
+    c.position.set(pos.x + Math.cos(a) * 1.5, 0.5, pos.z + Math.sin(a) * 1.5);
+    grp.add(c);
+    parts.push({ m: c, vy: 4 + Math.random() * 4, vx: Math.cos(a) * 1.2, vz: Math.sin(a) * 1.2 });
+  }
+  world.scene.add(grp);
+  world.fx.push({ t0, obj: grp, update: (t) => {
+    if (t > 1.0) return false;
+    for (const q of parts) {
+      q.m.position.x += q.vx * 0.02; q.m.position.z += q.vz * 0.02;
+      q.m.position.y += q.vy * 0.02; q.m.rotation.y += 0.15;
+    }
+    pm.opacity = 0.9 * (1 - t / 1.0);
+    return true;
+  }, dispose: () => { pg.dispose(); pm.dispose(); } });
+};
+
+/** bridge — 浮桥标记：蓝紫色半透明圆盘（指示可通行水面 / 临时通路） */
+FX_BUILDERS.bridge = (world, pos, opts = {}, t0) => {
+  const col = opts.color || 0x9fa0ff;
+  const r = opts.r != null ? opts.r : 4.5;
+  const DUR = 1.6;
+  const mesh = new THREE.Mesh(new THREE.CircleGeometry(r, 32),
+    new THREE.MeshBasicMaterial({
+      color: col, transparent: true, opacity: 0.45,
+      side: THREE.DoubleSide, depthWrite: false,
+    }));
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.set(pos.x, 0.38, pos.z);
+  world.scene.add(mesh);
+  world.fx.push({ t0, obj: mesh, update: (t) => {
+    if (t > DUR) return false;
+    // 持续缓慢呼吸 + 外圈微弱脉动
+    mesh.material.opacity = 0.42 + 0.08 * Math.sin(t * 3.0);
+    return true;
+  }, dispose: () => { mesh.geometry.dispose(); mesh.material.dispose(); } });
+};
+
+/** tide — 潮汐周期波纹：大圆扩张 + 轻微上升高度，每次触发代表潮汐周期切换 */
+FX_BUILDERS.tide = (world, pos, opts = {}, t0) => {
+  const DUR = 3.0;
+  const col = 0x6fc8e0;
+  // 贴地大圆环从 r=1 扩张到 r=20
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.25, 8, 40),
+    new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.75, depthWrite: false }));
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.set(pos.x, 0.4, pos.z);
+  world.scene.add(ring);
+  world.fx.push({ t0, obj: ring, update: (t) => {
+    if (t > DUR) return false;
+    const k = t / DUR;
+    ring.scale.setScalar(1 + k * 20);
+    ring.position.y = 0.4 + k * 1.6;    // 同步轻微上升高度感
+    ring.material.opacity = 0.75 * (1 - k);
+    return true;
+  }, dispose: () => { ring.geometry.dispose(); ring.material.dispose(); } });
+};

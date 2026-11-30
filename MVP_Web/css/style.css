@@ -197,6 +197,10 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #11130d; f
 /* 小地图下令按钮：琥珀色区别于情报图层的绿色，开启态一眼可辨 */
 .mm-order-btn { color: #ffe0a8; border-color: rgba(255,205,120,.42); }
 .mm-order-btn:hover { color: #fff0cf; border-color: rgba(255,205,120,.75); }
+/* 小地图战术图层按钮：蓝色系，切换态与文案同步 */
+.mm-layer-btn { color: #a8d8ff; border-color: rgba(140,200,255,.38); }
+.mm-layer-btn:hover { color: #d6ecff; border-color: rgba(140,200,255,.72); }
+.mm-layer-btn.on { color: #06121e; background: #7fd0ff; border-color: #7fd0ff; font-weight: 700; }
 .mm-order-btn.on { color: #241703; background: #ffd27f; border-color: #ffd27f; font-weight: 700; }
 #mm-intel-legend { display: flex; flex-wrap: wrap; gap: 3px 8px; justify-content: center; margin-top: 4px;
   padding-top: 4px; border-top: 1px solid rgba(255,255,255,.10); font-size: 10px; color: #cdd8b8; }
@@ -259,6 +263,10 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #11130d; f
 .ec-label { fill: #9aa489; font-size: 10.5px; }
 .ec-val { fill: #dfe6d2; font-size: 10px; font-variant-numeric: tabular-nums; }
 .ec-track { fill: rgba(255,255,255,.07); }
+/* 对比条生长动画：从左端展开，逐条错峰 */
+.ec-bar { transform-box: fill-box; transform-origin: left center; animation: ecGrow .6s cubic-bezier(.22,1,.36,1) both; }
+@keyframes ecGrow { from { transform: scaleX(0); opacity: .35; } to { transform: scaleX(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ec-bar { animation: none; } }
 .ec-meta { color: #9aa489; font-size: 10.5px; text-align: right; margin-top: 2px; }
 
 /* 框选 */
@@ -289,6 +297,11 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #11130d; f
 .ch-time { font-size: 10px; color: #8a9678; font-style: italic; margin-top: 1px; }
 .ch-arch { font-size: 11px; margin: 3px 0 2px; font-weight: 600; }
 .ch-obj { font-size: 11px; line-height: 1.35; color: #c4cdb4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* 章节专属机制徽章 */
+.ch-mech { margin: 5px 0 4px; padding: 4px 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,.14); background: rgba(0,0,0,.22); display: flex; flex-direction: column; gap: 2px; }
+.ch-mech-badge { align-self: flex-start; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 4px; letter-spacing: .4px; }
+.ch-mech-desc { font-size: 10px; line-height: 1.3; color: #a8b496; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ch-bonus { font-size: 10px; color: #7fd0e0; margin-bottom: 3px; }
 .ch-lock { font-size: 12px; color: #d98a8a; margin-top: 6px; }
 #difficulty { margin: 6px 0 12px; }
 .dtab { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: #cdd8b8; padding: 6px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; }
@@ -994,3 +1007,85 @@ button:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focu
   #hud[data-compact-panel=map] #minimap-wrap { top:132px; }
   #toast { bottom:156px; }
 }
+
+/* ===================== 新增：选种页热力图 ===================== */
+.sp-heatmap {
+  /* 四域 × N 属性的容器，叠加在选种卡下方预览区 */
+  display: inline-block;
+  padding: 4px 6px;
+  background: rgba(10, 18, 8, 0.55);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 4px;
+  line-height: 0;
+  margin-top: 4px;
+  vertical-align: middle;
+}
+.sp-heatmap-row {
+  white-space: nowrap;
+  margin: 1px 0;
+}
+.sp-heatmap-label {
+  display: inline-block;
+  width: 18px;
+  font-size: 10px;
+  color: rgba(220,230,210,0.75);
+  text-align: left;
+  margin-right: 3px;
+  vertical-align: middle;
+  line-height: 14px;
+}
+.heatmap-cell {
+  /* 色阶：红(0.5) → 黄(0.8) → 绿(1.0) → 紫(1.3)；
+     由 JS 写入 background-color 内联，这里只给尺寸和 inline-block */
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  margin: 1px;
+  border-radius: 2px;
+  box-sizing: border-box;
+  border: 1px solid rgba(0,0,0,0.18);
+}
+
+/* ===================== 新增：胜率/匹配徽章 ===================== */
+.match-badge {
+  /* 选种页右下角显示「推荐/克制/五五开」，与敌方性格联动 */
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  vertical-align: middle;
+  display: inline-block;
+}
+.match-recommend { background: rgba(126,240,160,.18); color: #7ef0a0; }
+.match-counter   { background: rgba(255,106,106,.18); color: #ff6a6a; }
+.match-even       { background: rgba(255,210,127,.18); color: #ffd27f; }
+
+/* ===================== 新增：资源栏 Sparkline ===================== */
+.sparkline {
+  /* 资源数字下方的 80×20 SVG 折线；JS 用 sim 资源采样填充 */
+  width: 80px;
+  height: 20px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  opacity: 0.85;
+}
+
+/* ===================== 新增：建造按钮造价 Tooltip ===================== */
+.build-tooltip {
+  /* 叠加在 hud-tip 之上或独立悬浮层；JS 绝对定位 */
+  position: absolute;
+  background: rgba(8,14,6,.95);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  z-index: 500;
+  pointer-events: none;
+  color: #e8e8d8;
+  line-height: 1.5;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* ===================== 小地图图层切换（单按钮循环，样式见 .mm-layer-btn） ===================== */
