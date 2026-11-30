@@ -257,8 +257,8 @@ export const BUILDINGS = {
   },
   barracks: {
     id: 'barracks', name: '兵营', hp: 760, size: 5.4, cost: { bio: 240 }, build: 9,
-    role: '生产陆战兵种', domain: 'land', produces: ['s1', 's2', 's3'],
-    color: 0x7a5a3e, desc: '生产陆面兵种（兵蚁/酸蚁/巨颚卫），随纪元解锁更高级。',
+    role: '生产陆战兵种', domain: 'land', produces: ['scout', 's1', 's2', 's3'],
+    color: 0x7a5a3e, desc: '生产陆面兵种（侦察蚁/兵蚁/酸蚁/巨颚卫），随纪元解锁更高级。',
   },
   tower: {
     detectRadius: 26, id: 'tower', name: '警戒塔', hp: 190, size: 3.4, cost: { bio: 150, min: 40 }, build: 6,
@@ -273,18 +273,18 @@ export const BUILDINGS = {
   // —— 四域巢室：解锁对应域的采集与作战兵种 ——
   seanest: {
     id: 'seanest', name: '水栖巢室', hp: 600, size: 4.6, cost: { bio: 200, min: 60 }, build: 8,
-    role: '水域 · 产桨蚁', domain: 'sea', depot: true, produces: ['sw', 'sA', 'sB'],
-    color: 0x3f7e8c, desc: '建在水域附近，生产桨蚁（采集藻）与桨卫/潜袭蚁（海战）。',
+    role: '水域 · 产桨蚁', domain: 'sea', depot: true, produces: ['sw', 'sA', 'sB', 'transport'],
+    color: 0x3f7e8c, desc: '建在水域附近，生产桨蚁（采集藻）与桨卫/潜袭蚁（海战）及潜袭运输艇。',
   },
   airnest: {
     id: 'airnest', name: '空中蜂巢', hp: 560, size: 4.6, cost: { bio: 200, min: 80 }, build: 8,
-    role: '空域 · 产飞蚁', domain: 'air', depot: true, produces: ['aw', 'aA', 'aB'],
-    color: 0x7d8bb0, desc: '悬于低空，生产浮蚁（空域采集）与飞蚁/滑翔蚁（空袭）。',
+    role: '空域 · 产飞蚁', domain: 'air', depot: true, produces: ['aw', 'sentinel', 'aA', 'aB'],
+    color: 0x7d8bb0, desc: '悬于低空，生产浮蚁（空域采集）与渡鸦哨飞/飞蚁/滑翔蚁（空袭）。',
   },
   ugnest: {
     id: 'ugnest', name: '地下菌核', hp: 580, size: 4.6, cost: { bio: 180, min: 60 }, build: 8,
-    role: '地下 · 产掘蚁', domain: 'underground', depot: true, produces: ['uw', 'uA', 'uB'],
-    color: 0x5a4a36, desc: '深入土层，生产掘蚁（采矿物）与隧道蚁/钻地刺蚁（钻地突袭）。',
+    role: '地下 · 产掘蚁', domain: 'underground', depot: true, produces: ['uw', 'uA', 'uB', 'driller'],
+    color: 0x5a4a36, desc: '深入土层，生产掘蚁（采矿物）与隧道蚁/钻地刺蚁/钻地攻城车（钻地突袭）。',
   },
   refinery: {
     id: 'refinery', name: '精炼巢室', hp: 520, size: 4.4, cost: { bio: 220, min: 80 }, build: 9,
@@ -391,6 +391,33 @@ export const UNITS = {
     visual: { fx: 'hit', color: 0xc0a060, size: 1.4 },
     cost: { bio: 300 }, build: 13, role: 'combat', pop: 4, archetypeOnly: 'defensive', sig: 'defensive',
     desc: '守城型专属：重甲近战压制，破甲 35%、甲壳硬化，与塔阵构成核心防线。' },
+
+  /* —— 四域侦察/运输/战略单位（玩家可生产，纪元门槛 + 造价偏高，战术级单位）—— */
+  scout: { id: 'scout', name: '侦察蚁', caste: 'scout', domain: 'land', hp: 55, speed: 16, dmg: 4,
+    weapon: 'w_bite', armor: 'soft', ability: null, tech: 0,
+    visual: { fx: 'hit', color: 0xc8d4f0, size: 0.9 },
+    cost: { bio: 80 }, build: 5, role: 'scout', pop: 1,
+    visionBonus: 1.6, detectBurrowed: true,
+    desc: '全域通用侦察，视野 +60%，能揭示潜行中的地下单位，生命值低无战斗能力。' },
+  transport: { id: 'transport', name: '潜袭运输艇', caste: 'transport', domain: 'sea', hp: 140, speed: 13, dmg: 0,
+    weapon: null, armor: 'shell', ability: null, tech: 1,
+    visual: { fx: 'whirl', color: 0x6fd0e0, size: 1.3 },
+    cost: { bio: 160, min: 30 }, build: 8, role: 'transport', pop: 3,
+    carryCap: 3, noAttack: true,
+    desc: '水域战略运输，可装载 3 只友军跨域投送敌后，速度快但无战斗能力。' },
+  sentinel: { id: 'sentinel', name: '渡鸦哨飞', caste: 'scout', domain: 'air', hp: 45, speed: 18, dmg: 0,
+    weapon: null, armor: 'flying', ability: null, tech: 0,
+    visual: { fx: 'hit', color: 0xffd27f, size: 0.9 },
+    cost: { bio: 70 }, build: 4, role: 'scout', pop: 1,
+    visionBonus: 1.8, globalIntel: true, noAttack: true,
+    desc: '空中高空侦察，悬停时为全军提供区域全图视野，造价低但无战斗能力。' },
+  driller: { id: 'driller', name: '钻地攻城车', caste: 'siege', domain: 'underground', hp: 260, speed: 6, dmg: 32,
+    weapon: 'w_burrow', armor: 'armored', ability: 'a_burrow', tech: 2,
+    pierce: 0.20,
+    visual: { fx: 'ambush', color: 0xb8a06a, size: 1.5 },
+    cost: { bio: 220, min: 70 }, build: 16, role: 'combat', pop: 4,
+    ambushDamage: 25,
+    desc: '地下后期攻城单位，破土而出时造成范围伏击伤害，建筑克星。' },
 };
 
 /* 单位视觉规格（聚合 UNITS 上的 visual 字段，便于 B 侧一次性读取）。
@@ -668,7 +695,7 @@ export function timelineSpec(key) {
 export const ARCHETYPE_UNITS = { aggressive: 'charger', expansionist: 'brood', defensive: 'siege' };
 // 兵营/各域巢可产兵种（按纪元解锁）
 export const SOLDIER_TIERS = ['s1', 's2', 's3'];
-export const UNIT_ORDER = ['worker', 's1', 's2', 's3', 'sw', 'sA', 'sB', 'aw', 'aA', 'aB', 'uw', 'uA', 'uB'];
+export const UNIT_ORDER = ['worker', 'scout', 's1', 's2', 's3', 'sw', 'sA', 'sB', 'transport', 'aw', 'sentinel', 'aA', 'aB', 'uw', 'uA', 'uB', 'driller'];
 
 /* 成长系统：经验阈值与每级加成 */
 export const XP_PER_LEVEL = [0, 60, 150, 300, 520, 800];   // 索引=目标等级
@@ -926,7 +953,68 @@ export const CAMPAIGN = ERAS.map((e, i) => ({
   archetype: ARCHETYPE_ORDER[i % ARCHETYPE_ORDER.length],
   enemyEra: Math.min(MAX_ERA, i),            // 敌方起始纪元（越后越难）
   echo: CAMPAIGN_ECHO[i],
+  mechanic: CHAPTER_MECHANICS[i],             // 章节专属机制（含目标变体）
 }));
+
+/* ----------------------------- 章节专属机制 ----------------------------- */
+// 六章差异化的核心玩法机制：每章一个独特机制 + 差异化目标
+// 遭遇战不启用（chapter=null 时 sim 跳过整段）；所有机制只在 campaign 模式生效
+export const CHAPTER_MECHANICS = [
+  /* 0 焦土平原 — 沙尘风暴周期：每 90 秒起一次风暴，视野归零 8 秒、远程命中 -40% */
+  {
+    id: 'ch0_sandstorm', label: '沙尘风暴',
+    desc: '每 90 秒起一次风暴，视野归零、远程命中率 -40%，持续 8 秒。',
+    color: 0xc4a060, fx: 'sandstorm',
+    stormInterval: 90, stormDur: 8, visionMul: 0, hitMul: 0.6,
+    objective: { type: 'destroy', label: '抵御掠食敌群的沙尘风暴，摧毁敌方蚁后巢' },
+    bonusObjective: { type: 'build', label: '建造 ≥4 座作战建筑（兵营/巢室/史官堂）', target: 4, key: 'buildingsBuilt' },
+  },
+  /* 1 阡陌沃野 — 菌圃自发产能：每 3 片未采集叶片，每 20 秒自发产出 1 生物质 */
+  {
+    id: 'ch1_fungus', label: '菌圃自发产能',
+    desc: '场上每有 3 片资源点处于满储量状态，每 20 秒自发产出 1 生物质。',
+    color: 0x8fe06a, fx: 'fungus',
+    fungusInterval: 20, fungusPerNode: 1, fungusPerLeafGroup: 3,
+    objective: { type: 'harvest', label: '累计采集 2000 生物质', goal: 2000 },
+    bonusObjective: { type: 'scout_all', label: '派侦察蚁揭示全部 6 个资源点', target: 6, key: 'nodesScouted' },
+  },
+  /* 2 壁垒荒原 — 地脉共振锁定：强制锁定双方 HQ 连线中段高台，射程加成翻倍至 +30% */
+  {
+    id: 'ch2_resonance_lock', label: '共振锁定高台',
+    desc: '地脉共振强制锁定双方 HQ 连线中段高台，该高台远程加成翻倍至 +30%。',
+    color: 0x9a6cff, fx: 'resonance',
+    ridgeBonusMul: 2.0, ridgeRidgeBonus: 0.30,
+    objective: { type: 'hold_ridge', label: '占住中心高台 ≥45 秒', holdSec: 45 },
+    bonusObjective: { type: 'destroy_tower', label: '摧毁敌方 1 座警戒塔', target: 1, key: 'enemyTowersDestroyed' },
+  },
+  /* 3 通津泽国 — 浮桥临时通行：水栖兵种经过的水域留下 3 秒浮桥标记，其他域单位减速减半通过 */
+  {
+    id: 'ch3_bridge', label: '浮桥临时通行',
+    desc: '水栖兵种经过的水域留下 3 秒浮桥标记，其他域单位沿浮桥通过减速减半。',
+    color: 0x6fc8e0, fx: 'bridge',
+    bridgeDuration: 3, bridgeSlowMul: 0.5,
+    objective: { type: 'no_enemy_nest', label: '不允许敌方在我方半区建造巢室', failKey: 'enemyNestInHalf' },
+    bonusObjective: { type: 'break_bridge', label: '派潜袭蚁破坏敌方浮桥计划', target: 3, key: 'enemyBridgesBroken' },
+  },
+  /* 4 怒涛海岸 — 潮汐淹水周期：每 120 秒大潮淹没中央 3 格浅滩，临时淹没一口信息素井 */
+  {
+    id: 'ch4_tide', label: '潮汐周期',
+    desc: '每 120 秒大潮淹没中央浅滩，临时淹没一口信息素井。',
+    color: 0x3f7e8c, fx: 'tide',
+    tideInterval: 120, tideDur: 15, floodRadius: 18,
+    objective: { type: 'defend_wells', label: '守住 2 口信息素井至潮汐周期结束', wellCount: 2, tideCount: 1 },
+    bonusObjective: { type: 'destroy_scout', label: '摧毁敌方侦察艇 ≥3 次', target: 3, key: 'enemyScoutsDestroyed' },
+  },
+  /* 5 回响虚空 — 地脉干扰 AI：每 25 秒 30% 概率让敌方 AI 走错方向 4-6 秒 */
+  {
+    id: 'ch5_interfere', label: '地脉干扰',
+    desc: '地脉信号周期性干扰敌方 AI，约 30% 概率让走错方向 4-6 秒。',
+    color: 0xc7b3ff, fx: 'interfere',
+    interfereInterval: 25, interfereChance: 0.30, interfereDur: { min: 4, max: 6 },
+    objective: { type: 'drive_enemy_berserk', label: '让敌方进入狂暴状态 ≥2 次', target: 2, key: 'enemyBerserkTriggers' },
+    bonusObjective: { type: 'no_tower', label: '不建造任何警戒塔（纯进攻）', requireZero: true, key: 'playerTowersBuilt' },
+  },
+];
 
 export const ECHO_TYPES = {
   boon:  { name: '丰饶', desc: '资源点储量回升' },

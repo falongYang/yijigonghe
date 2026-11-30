@@ -685,6 +685,7 @@ export class World {
       mist:      { tint: 0xcfe2f0, vis: 0.55 },
       storm:     { tint: 0x6f7fa8, vis: 0.62 },
       resonance: { tint: 0xc7b3ff, vis: 0.06 },
+      sandstorm: { tint: 0xc4a060, vis: 0.80 },
     })[id] || { tint: 0xffffff, vis: 0.0 };
   }
   /** 天气 → 独立降水/气流粒子层参数（clear/mist/resonance 无额外粒子，由静态层或纯雾色表达）。 */
@@ -693,9 +694,10 @@ export class World {
       clear:     { n: 0 },
       rain:      { n: 420, color: 0xaecbe0, op: 0.50, size: 1.4, add: false, y: [2, 44], vel: { x: 0.4, y: -26, z: 0.3 } },
       wind:      { n: 280, color: 0xcfe6d8, op: 0.32, size: 1.7, add: false, y: [1, 32], vel: { x: 20, y: 0.6, z: 2.4 } },
-      mist:      { n: 0 },   // 薄雾由 map-art 静态粒子层表现
+      mist:      { n: 0 },
       storm:     { n: 620, color: 0x9fb2dc, op: 0.62, size: 1.8, add: true,  y: [2, 50], vel: { x: 1.4, y: -34, z: 1.0 } },
       resonance: { n: 0 },
+      sandstorm: { n: 800, color: 0xc4a060, op: 0.72, size: 2.0, add: false, y: [1, 38], vel: { x: 16, y: -0.8, z: 10 } },
     })[id] || { n: 0 };
   }
   /** 每帧从 sim 读取当前天气（只读）；天气 id 变化时才重建独立粒子层，避免逐帧重建。 */
